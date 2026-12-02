@@ -57,3 +57,22 @@ describe('달력 응답', () => {
     expect(await availabilityState(new Response(body, { status: 200 }))).toEqual({ kind: 'calendar', availability: { from: '2026-12-02', to: '2027-03-02', closed: ['2026-12-10'] } })
   })
 })
+
+describe('시간 초과 신호', () => {
+  it('AbortSignal.timeout이 없는 브라우저(구형 Safari)에서도 시간이 지나면 끊긴다', async () => {
+    const { timeoutSignal } = await import('./inquiry')
+    vi.useFakeTimers()
+    const original = AbortSignal.timeout
+    // @ts-expect-error — 구형 브라우저 흉내
+    AbortSignal.timeout = undefined
+    try {
+      const signal = timeoutSignal(9000)
+      expect(signal.aborted).toBe(false)
+      vi.advanceTimersByTime(9000)
+      expect(signal.aborted).toBe(true)
+    } finally {
+      AbortSignal.timeout = original
+      vi.useRealTimers()
+    }
+  })
+})

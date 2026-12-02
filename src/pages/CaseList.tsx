@@ -4,7 +4,7 @@ import { CtaBand } from '../components/CtaBand'
 import { CASE_CARDS } from '../content/cases'
 
 export const caseListCopy = {
-  title: 'AI 기업교육 고객 사례 — 대기업 9곳의 교육과 결과물 | native campus',
+  title: 'AI 기업교육 고객 사례 — 기업·기관 9곳의 교육과 결과물 | native campus',
   description: '한화솔루션, 삼성전자 DS부문, 넥슨코리아, 네이버페이, SK E&S 등 9곳에서 진행한 AI 기업교육 사례. 누가, 얼마 동안, 무엇을 만들었는지 회사별로 정리했습니다.',
   h1: '다른 회사는 이렇게 했습니다.',
   lede: '회사마다 대상도, 기간도, 남은 것도 달랐습니다. 공통점은 하나입니다. 상담한 강사가 직접 짜고 직접 가르쳤습니다.',

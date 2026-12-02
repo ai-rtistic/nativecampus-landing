@@ -26,6 +26,11 @@ describe('프리렌더 산출물', () => {
     }
   })
 
+  it.each(ROUTES.map((r) => r.path))('%s — 운영 조직(Organization) 노드가 있어 @id 참조가 끊기지 않는다', (path) => {
+    const blocks = [...read(path).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
+    expect(blocks.some((b) => b['@id'] === `${SITE}/#organization`)).toBe(true)
+  })
+
   it('페이지마다 제목이 다르다', () => {
     const titles = ROUTES.map((r) => r.title)
     expect(new Set(titles).size).toBe(titles.length)

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { quote as copy } from '../content/home'
 import { won } from '../lib/estimate'
 import { quoteFor, LIMITS, type QuoteInput } from '../lib/quote'
-import { availabilityState, type AvailabilityState } from '../lib/inquiry'
+import { availabilityState, timeoutSignal, type AvailabilityState } from '../lib/inquiry'
 import { dayStatus, firstOpenDay, formatDay, monthCells, monthOf, shiftMonth, type Availability } from '../lib/availability'
 
 export type Carry = { quote: QuoteInput | null; days: string[]; manual: string }
@@ -23,7 +23,7 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
 
   useEffect(() => {
     let alive = true
-    fetch('/api/availability', { signal: AbortSignal.timeout(9000) })
+    fetch('/api/availability', { signal: timeoutSignal(9000) })
       .then((res) => availabilityState(res), () => availabilityState(null))
       .then((s) => alive && setCal(s))
     return () => {

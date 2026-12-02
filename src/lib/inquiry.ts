@@ -57,3 +57,11 @@ export async function availabilityState(res: Response | null): Promise<Availabil
     return { kind: 'manual' }
   }
 }
+
+/** ms 뒤에 끊기는 신호 — AbortSignal.timeout이 없는 브라우저(Safari 16 미만)는 setTimeout으로 대신한다 */
+export function timeoutSignal(ms: number): AbortSignal {
+  if (typeof AbortSignal.timeout === 'function') return AbortSignal.timeout(ms)
+  const controller = new AbortController()
+  setTimeout(() => controller.abort(), ms)
+  return controller.signal
+}

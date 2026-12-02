@@ -1,9 +1,11 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
+import { startReveal } from '../lib/reveal'
 import { Nav } from './Nav'
 import { Footer } from './Footer'
 
 /** 모든 페이지의 틀 — 본문 바로가기, 머리줄, 본문, 푸터 */
 export function Page({ tone, current, children }: { tone: 'stage' | 'paper'; current?: string; children: ReactNode }) {
+  useEffect(() => startReveal(), [])
   return (
     <>
       <a className="skip-link" href="#main">

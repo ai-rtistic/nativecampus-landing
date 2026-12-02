@@ -22,7 +22,7 @@ const home: Route = {
   path: '/',
   title: 'AI 기업교육 — 현업 강사가 직접 짜는 커리큘럼 | native campus',
   description: '현업 강사가 중간 단계 없이 기업 담당자와 직접 커리큘럼을 짜고 직접 가르칩니다. 전 직원·신입·직무·리더·프로젝트형 AI 교육.',
-  jsonLd: [orgLd(), websiteLd(), faqLd(faq.items)],
+  jsonLd: [faqLd(faq.items)],
   render: () => <Home />,
 }
 
@@ -30,7 +30,7 @@ const caseList: Route = {
   path: '/cases',
   title: caseListCopy.title,
   description: caseListCopy.description,
-  jsonLd: [orgLd(), breadcrumbLd([{ name: '고객 사례', path: '/cases' }])],
+  jsonLd: [breadcrumbLd([{ name: '고객 사례', path: '/cases' }])],
   render: () => <CaseList />,
 }
 
@@ -53,7 +53,7 @@ const courseList: Route = {
   path: '/courses',
   title: courseListCopy.title,
   description: courseListCopy.description,
-  jsonLd: [orgLd(), breadcrumbLd([{ name: '과정', path: '/courses' }])],
+  jsonLd: [breadcrumbLd([{ name: '과정', path: '/courses' }])],
   render: () => <CourseList />,
 }
 
@@ -102,8 +102,11 @@ const privacy: Route = {
   render: () => <Privacy />,
 }
 
+/** 모든 페이지에 운영 조직·사이트 노드를 둔다 — 저자·제공자·소속의 @id 참조가 페이지 안에서 풀리게 */
+const withSite = (r: Route): Route => ({ ...r, jsonLd: [orgLd(), websiteLd(), ...r.jsonLd] })
+
 /** 검색에 내보내는 페이지 — sitemap도 이 목록으로 만든다 */
-export const ROUTES: Route[] = [home, caseList, ...caseRoutes, courseList, ...courseRoutes, modules, aboutRoute, privacy]
+export const ROUTES: Route[] = [home, caseList, ...caseRoutes, courseList, ...courseRoutes, modules, aboutRoute, privacy].map(withSite)
 
 export const NOT_FOUND: Route = {
   path: '/404',

@@ -47,7 +47,7 @@ export function About() {
           <div className="spec__head">
             <h2 className="heading">가르친 곳</h2>
             <p className="subtitle">{about.historyNote}</p>
-            <p className="body-sm muted">대기업만 이름을 적습니다.</p>
+            <p className="body-sm muted">대기업과 공공기관만 이름을 적습니다.</p>
           </div>
           <div className="spec__body">
             <ul className="history">
