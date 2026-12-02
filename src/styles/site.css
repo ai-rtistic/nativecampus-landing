@@ -431,4 +431,14 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 /* 첫 화면 제목 — 윗줄은 커서가 썼다 지웠다 하는 문구, 아랫줄 'AI 기업교육.'은 고정 */
 .hero__typed, .hero__fixed { display: block; white-space: nowrap; }
 .hero__typed { min-height: 1.02em; }
-.hero__typed .nc-cursor { margin-left: .04em; }
+
+/* 커서 I — 로고의 커서 I와 같은 비율(브랜드 가이드 F1): 기둥 0.118em, 높이 0.707em(기준선 위), 가로대 반폭 0.15em·두께 0.07em, 끝은 각지게 */
+.cursor-i {
+  display: inline-block; width: .3em; height: .707em; margin-left: .08em; vertical-align: baseline;
+  background:
+    linear-gradient(var(--native-blue), var(--native-blue)) center / .118em 100% no-repeat,
+    linear-gradient(var(--native-blue), var(--native-blue)) top / 100% .07em no-repeat,
+    linear-gradient(var(--native-blue), var(--native-blue)) bottom / 100% .07em no-repeat;
+  animation: nc-blink var(--duration-blink, 1.2s) steps(1) infinite;
+}
+@media (prefers-reduced-motion: reduce) { .cursor-i { animation: none; } }
