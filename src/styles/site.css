@@ -433,17 +433,16 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 .hero__typed { min-height: 1.02em; }
 
 /* 커서 I — 로고의 커서 I 모양(가로대 달린 I, 기둥 0.118em·가로대 두께 0.07em)을 실제 입력 커서처럼 쓴다.
-   글자보다 위아래로 조금 길다: 한글 글자(약 -0.05em~0.82em)를 넘어 -0.1em~0.88em. 줄 높이는 건드리지 않게 위아래 여백을 뺀다. */
+   한글 글자는 기준선 위 0.798em, 아래 0.088em(Pretendard 실측). 커서는 그 범위를 위아래 똑같이 0.05em씩 넘는다:
+   위 0.848em, 아래 0.138em → 높이 0.986em, 글자와 위아래 중심이 같다. 세로 여백은 주지 않는다(여백이 정렬 기준을 밀어낸다). */
 .cursor-i {
-  display: inline-block; width: .3em; height: .98em; margin: -.08em 0 -.08em .1em; vertical-align: -.1em;
+  display: inline-block; width: .3em; height: .986em; margin-left: .1em; vertical-align: -.138em;
   background:
     linear-gradient(var(--native-blue), var(--native-blue)) center / .118em 100% no-repeat,
     linear-gradient(var(--native-blue), var(--native-blue)) top / 100% .07em no-repeat,
     linear-gradient(var(--native-blue), var(--native-blue)) bottom / 100% .07em no-repeat;
   animation: nc-blink var(--duration-blink, 1.2s) steps(1) infinite;
 }
-/* 치거나 지우는 동안에는 깜빡이지 않는다 */
-.cursor-i--solid { animation: none; }
 @media (prefers-reduced-motion: reduce) { .cursor-i { animation: none; } }
 /* 가장 긴 문구('우리 업무에 딱 맞는')가 320px 폰에서도 한 줄에 들어가게 화면 너비에 맞춰 줄인다 */
 .hero__title { font-size: clamp(34px, 11.4vw, 96px); }

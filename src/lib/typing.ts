@@ -12,9 +12,6 @@ export const TYPING_MS = { holdFirst: 4800, hold: 3600, type: 100, delete: 40, g
 
 export const shownText = (s: TypingState, words: readonly string[]) => [...words[s.word]].slice(0, s.length).join('')
 
-/** 지금 글자를 치거나 지우는 중인가 — 그동안 커서는 깜빡이지 않는다 */
-export const isTyping = (s: TypingState) => s.phase === 'delete' || s.phase === 'type'
-
 export function stepTyping(
   s: TypingState,
   words: readonly string[],
