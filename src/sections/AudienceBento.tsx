@@ -28,16 +28,16 @@ export function AudienceBento() {
         </div>
         <div className="nc-bento">
           {tile(project)}
-          <div className="nc-tile nc-tile--stage nc-span-2 nc-rows-2">
-            <span className="nc-tile__tag">함께한 곳</span>
-            <p className="nc-tile__big nc-tile__big--xl">{audiences.number.big}</p>
-            <p className="nc-tile__note">{audiences.number.note}</p>
-          </div>
+          <figure className="nc-tile nc-tile--photo nc-span-2 nc-rows-2">
+            <img src={audiences.photo.src} alt={audiences.photo.alt} loading="lazy" />
+            <figcaption className="nc-tile__tag">{audiences.photo.tag}</figcaption>
+          </figure>
           {rest.map(tile)}
-          <div className="nc-tile nc-span-4">
-            <span className="nc-tile__tag">{audiences.clientsTag}</span>
-            <p className="clients">{audiences.clients.join(' · ')}</p>
-          </div>
+          <a className="nc-tile nc-tile--stage nc-span-4" href="/courses">
+            <span className="nc-tile__tag">과정 전체 보기</span>
+            <p className="nc-tile__big">과정표는 메뉴가 아닙니다.</p>
+            <p className="nc-tile__note">출발점입니다. 귀사에 맞게 다시 짭니다.</p>
+          </a>
         </div>
       </div>
     </section>

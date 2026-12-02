@@ -12,7 +12,7 @@ export const orgLd = (): object => ({
   alternateName: BRAND_KO,
   url: SITE,
   logo: `${SITE}/icon-512.png`,
-  description: '현업 강사가 중간 단계 없이 기업 담당자와 직접 커리큘럼을 짜고 직접 가르치는 AI 기업교육.',
+  description: '가르칠 현업 강사가 기업 담당자와 직접 커리큘럼을 짜고, 귀사 업무로 실습해 쓸 도구를 남기는 AI 기업교육.',
   areaServed: 'KR',
   telephone: COMPANY.tel,
   email: COMPANY.email,

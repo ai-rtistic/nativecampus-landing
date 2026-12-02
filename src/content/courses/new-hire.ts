@@ -53,7 +53,7 @@ export default {
     },
     {
       q: '커리큘럼은 누가 짜나요?',
-      a: '강의할 강사가 담당자와 직접 짭니다. 중간에 다른 사람을 거치지 않습니다. 귀사의 입문 교육 흐름에 맞춰 시간표를 고칩니다.',
+      a: '강의할 강사가 담당자와 직접 짭니다. 귀사의 입문 교육 흐름에 맞춰 시간표를 고칩니다.',
     },
   ],
   related: ['/courses/all-employees', '/courses/ai-agent', '/cases/bank-of-korea'],

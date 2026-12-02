@@ -215,3 +215,102 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 .history li { display: flex; justify-content: space-between; gap: var(--space-1); padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .legal { padding-bottom: var(--space-12); }
 .fits li { grid-template-columns: 1.5em minmax(0, 1fr); }
+
+/* ══ 2026-12-03 랜딩 개편 — 애플 제품 페이지식: 이름 → 약속 → 제품 사진 → 근거 ══ */
+.link-more { color: var(--native-blue); text-decoration: none; font-size: 17px; font-weight: 500; white-space: nowrap; }
+.link-more::after { content: ' ›'; }
+.link-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.link-more--stage { font-size: 19px; }
+.section-head--center { margin-inline: auto; text-align: center; justify-items: center; }
+
+/* 첫 화면 */
+.hero { padding: var(--space-12) 0 0; text-align: center; overflow: hidden; }
+.hero__text { display: grid; justify-items: center; gap: var(--space-2); }
+.hero__label { font-size: clamp(17px, 1.7vw, 22px); font-weight: 600; letter-spacing: -.01em; }
+.hero__title { font-size: clamp(44px, 7.4vw, 96px); font-weight: 650; letter-spacing: -.04em; line-height: 1.02; text-wrap: balance; }
+.hero__sub { font-size: clamp(18px, 2vw, 24px); color: var(--ink-muted); line-height: 1.45; max-width: 28em; text-wrap: balance; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: center; margin-top: var(--space-2); }
+.hero__shots { position: relative; margin: var(--space-8) auto 0; width: min(1240px, 100%); aspect-ratio: 1240 / 600; }
+.hero__shot { position: absolute; display: block; height: auto; border-radius: 18px; outline: 1px solid var(--line); background: var(--surface); }
+.hero__shot--1 { width: 58%; left: 21%; top: 0; z-index: 2; }
+.hero__shot--0 { width: 44%; left: 0; top: 16%; z-index: 1; }
+.hero__shot--2 { width: 44%; right: 0; top: 16%; z-index: 1; }
+.hero__shots figcaption { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 3; }
+@media (max-width: 720px) {
+  .hero { padding-top: var(--space-8); }
+  .hero__shots { aspect-ratio: auto; margin-top: var(--space-6); padding: 0 var(--layout-margin); }
+  .hero__shot { position: static; width: 100% !important; }
+  .hero__shot--0, .hero__shot--2 { display: none; }
+  .hero__shots figcaption { position: static; margin-top: var(--space-1); }
+}
+
+/* 근거 줄 */
+.proof { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: var(--space-6) 0; }
+.proof__stats { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: clamp(24px, 8vw, 120px); flex-wrap: wrap; text-align: center; }
+.proof__stats li { display: grid; gap: 4px; }
+.proof__n { font-size: clamp(30px, 3.6vw, 44px); font-weight: 650; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.proof__logos { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3) var(--space-4); align-items: center; }
+.proof__logos img { width: 100%; max-width: 150px; height: auto; display: block; margin: 0 auto; filter: grayscale(1); opacity: .62; }
+@media (max-width: 720px) { .proof__logos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* 수강생이 만든 것 */
+.made-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
+@media (max-width: 960px) { .made-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .made-grid { grid-template-columns: 1fr; } }
+.made-card { display: grid; gap: 6px; align-content: start; text-decoration: none; color: inherit; }
+.made-card img { width: 100%; height: auto; display: block; border-radius: var(--radius-md); outline: 1px solid var(--line); margin-bottom: var(--space-1); background: var(--surface); }
+.made-card__line { font-size: 17px; font-weight: 500; line-height: 1.45; }
+.made-card__stat { font-size: 15px; color: var(--ink-muted); }
+.made-card__stat b { color: var(--native-blue); font-weight: 650; }
+.made-card:hover .made-card__line { text-decoration: underline; text-underline-offset: 3px; }
+.made__foot { display: flex; justify-content: space-between; gap: var(--space-2); flex-wrap: wrap; align-items: baseline; margin-top: var(--space-6); }
+
+/* 짜는 방식 */
+.how { padding: var(--space-16) 0 var(--space-12); text-align: center; }
+.how .stage-scene__in { margin-bottom: var(--space-8); }
+.flow { display: grid; gap: var(--space-2); justify-items: center; margin-bottom: var(--space-8); }
+.flow__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.flow__who { width: 120px; text-align: right; font-size: 13px; color: var(--on-stage-muted); }
+.flow__step { display: inline-flex; align-items: center; gap: 10px; }
+.flow__arrow { color: var(--on-stage-muted); }
+.flow__node { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border-radius: var(--radius-pill); border: 1px solid color-mix(in srgb, var(--on-stage) 22%, transparent); font-size: 16px; font-weight: 500; }
+.flow__node--gone { color: var(--on-stage-muted); border-style: dashed; text-decoration: line-through; }
+.flow__node--us { background: var(--native-blue); border-color: var(--native-blue); color: var(--on-blue); }
+@media (max-width: 720px) { .flow__who { width: 100%; text-align: center; } }
+
+/* 교육 대상 사진 칸 */
+.nc-tile--photo { padding: 0; position: relative; margin: 0; min-height: 280px; }
+.nc-tile--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.nc-tile--photo .nc-tile__tag { position: absolute; left: var(--space-3); bottom: var(--space-3); color: var(--on-blue); }
+
+/* 교육 현장 */
+.field-photos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.field-photos li { position: relative; }
+.field-photos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); display: block; }
+.field-photos .caption { position: absolute; left: 16px; bottom: 14px; color: var(--on-blue); }
+.field-stats { list-style: none; margin: var(--space-6) 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+.field-stats li { display: grid; gap: 4px; }
+.field-stats__n { font-size: clamp(34px, 4vw, 52px); font-weight: 650; letter-spacing: -.035em; line-height: 1; }
+.field-quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.field-quote { margin: 0; padding: var(--space-3); border-radius: var(--radius-lg); background: var(--surface-raised); display: grid; gap: var(--space-2); align-content: space-between; }
+.field-quote p { font-size: 17px; line-height: 1.6; }
+.field-quote cite { font-style: normal; }
+.field-quote--feature { background: var(--stage); color: var(--on-stage); }
+.field-quote--feature p { font-size: 19px; font-weight: 500; }
+.field-quote--feature cite { color: var(--on-stage-muted); }
+@media (max-width: 860px) { .field-photos, .field-stats, .field-quotes { grid-template-columns: 1fr; } .field-photos li:nth-child(n+2) { display: none; } }
+
+/* 강사 */
+.instructor { padding-top: var(--space-12); overflow: hidden; }
+.instructor__in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-6); align-items: end; }
+.instructor__text { display: grid; gap: var(--space-2); padding-bottom: var(--space-12); }
+.instructor__text .stage-title, .instructor__text .stage-sub { text-align: left; }
+.instructor__name b { font-size: 22px; font-weight: 650; }
+.instructor__name span { color: var(--on-stage-muted); margin-left: 6px; }
+.instructor__photo { width: 100%; max-width: 440px; justify-self: end; border-radius: var(--radius-lg) var(--radius-lg) 0 0; display: block; }
+@media (max-width: 860px) { .instructor__in { grid-template-columns: 1fr; } .instructor__text { padding-bottom: 0; } .instructor__photo { justify-self: start; max-width: 320px; } }
+
+/* 그리고 하나 더 */
+.finale__sub { color: var(--native-blue); font-size: clamp(28px, 4.4vw, 56px); font-weight: 650; letter-spacing: -.035em; line-height: 1.1; max-width: none; }
+.field-photos .caption, .nc-tile--photo .nc-tile__tag { background: color-mix(in srgb, var(--stage) 62%, transparent); color: var(--on-stage); padding: 4px 10px; border-radius: var(--radius-pill); }
+@media (max-width: 600px) { .proof__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); } .proof__n { font-size: 24px; } }

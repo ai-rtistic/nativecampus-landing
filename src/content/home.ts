@@ -4,20 +4,61 @@
  */
 
 export const hero = {
-  label: 'AI 기업교육',
-  title: '중간은 없습니다.',
-  sub: '현업 강사가 귀사 담당자와 직접 커리큘럼을 짭니다.',
+  label: '검증된 AI 기업교육, 네이티브캠퍼스',
+  title: '끝나면, 도구가 남습니다.',
+  sub: '귀사 업무로 실습하고, 각자 쓸 도구를 만들어 돌아갑니다.',
   primary: { label: '커리큘럼 상담하기', href: '#contact' },
   secondary: { label: '견적 바로 보기', href: '#quote' },
+  /** 제품 사진 — 수강생이 교육에서 만든 도구의 예시 화면(가짜 데이터). 가운데가 앞 */
+  shots: [
+    { src: '/images/made/naverpay.webp', alt: '문서를 근거로 답하는 사내 규정 도우미 예시 화면' },
+    { src: '/images/made/hanwha-solutions.webp', alt: '월간 판매 실적과 운송 단가를 보여 주는 대시보드 예시 화면' },
+    { src: '/images/made/sk-es.webp', alt: '설비 도면을 근거로 답하는 AI 설비 엔지니어 예시 화면' },
+  ],
+  shotNote: '수강생이 교육에서 만든 도구의 예시 화면입니다. 이름과 숫자는 가상입니다.',
 }
 
-export const oneperson = {
-  title: '세 사람이 아닙니다. 한 사람입니다.',
-  sub: '상담하는 사람, 짜는 사람, 가르치는 사람.',
+/** 근거 줄 — 숫자는 유쳐 content.ts stats(오너 확인), 로고는 유쳐 고객사 로고(대기업·기관) */
+export const proof = {
+  stats: [
+    { n: '6,000명+', label: '교육생 수료' },
+    { n: '4.8 / 5', label: '평균 만족도' },
+    { n: '50곳+', label: '함께한 기업·기관' },
+  ],
+  logos: [
+    { file: 'logo-01.png', name: 'SK' },
+    { file: 'logo-04.png', name: '삼성' },
+    { file: 'logo-02.png', name: '현대' },
+    { file: 'logo-11.png', name: '한화' },
+    { file: 'logo-13.png', name: '카카오' },
+    { file: 'logo-14.png', name: 'NC' },
+    { file: 'logo-08.png', name: '미래에셋' },
+    { file: 'logo-10.png', name: '아모레퍼시픽' },
+    { file: 'logo-03.png', name: 'KBS' },
+    { file: 'logo-12.png', name: '동국제약' },
+    { file: 'logo-06.png', name: '한국농어촌공사' },
+    { file: 'logo-09.png', name: '연세대학교' },
+  ],
+}
+
+export const made = {
+  eyebrow: '수강생이 만든 것',
+  title: '말 대신, 화면으로.',
+  sub: '교육에서 수강생이 각자 만든 도구입니다. 누르면 그 회사의 사례로 이어집니다.',
+  slugs: ['hanwha-solutions', 'samsung-ds', 'sk-es', 'nexon-korea', 'naverpay', 'hansae'],
+  note: '화면은 도구 종류만 같은 예시이며, 이름과 숫자는 가상입니다.',
+  more: '사례 9편 모두 보기',
+}
+
+export const how = {
+  eyebrow: '짜는 방식',
+  title: '가르칠 강사와 바로 짭니다.',
+  sub: '커리큘럼을 짠 강사가, 그대로 강의실에 섭니다.',
+  usual: ['교육 업체', '영업 담당', '배정된 강사'],
   steps: [
-    { line: '직접 듣습니다.', note: '대상과 직무, 쓰는 도구, 보안 환경까지 담당자와 바로 이야기합니다.' },
-    { line: '같이 짭니다.', note: '귀사 업무를 예제로 시간표를 만들고, 담당자 의견대로 고칩니다.' },
-    { line: '직접 가르칩니다.', note: '커리큘럼을 짠 사람이 강의하고 실습을 봅니다.' },
+    { line: '듣습니다.', note: '가르칠 강사가 대상과 직무, 쓰는 도구, 보안 환경을 담당자에게 직접 듣습니다.' },
+    { line: '짭니다.', note: '귀사 업무를 예제로 시간표를 만들고, 담당자 의견대로 고칩니다.' },
+    { line: '가르칩니다.', note: '짠 강사가 강의하고, 기술 튜터가 실습을 함께 봅니다.' },
   ],
 }
 
@@ -25,19 +66,49 @@ export const audiences = {
   eyebrow: '교육 대상',
   title: '누구를 가르칠지부터.',
   tiles: [
-    { id: 'project', tag: '프로젝트형', big: '각자 만든 도구 하나가 남습니다.', note: '2일 + 코칭, 또는 4주 · 15~30명', href: '/courses/project' },
+    { id: 'project', tag: '프로젝트형', big: '현업 과제를 끝까지.', note: '2일 + 코칭, 또는 4주 · 15~30명', href: '/courses/project' },
     { id: 'all-employees', tag: '전 직원', big: '모두 같은 출발선에서.', note: '반나절~2일 · 수십~수백 명, 차수로', href: '/courses/all-employees' },
     { id: 'new-hire', tag: '신입', big: '첫 업무부터 AI로.', note: '1일 · 신입 기수 단위', href: '/courses/new-hire' },
     { id: 'job-specific', tag: '직무', big: '부서 일을 예제로.', note: '반나절~1일, 또는 주 1회 4주', href: '/courses/job-specific' },
     { id: 'leaders', tag: '리더', big: '써 본 리더가 정합니다.', note: '2~4시간에서 1일 · 임원·팀장', href: '/courses/leaders' },
   ],
-  number: { big: '50곳 이상', note: '2025~2026년 함께한 기업·기관' },
-  clientsTag: '함께한 회사',
-  /** 대기업만 실명 (유쳐 instructor.ts history·사례, 오너 확인분). 과정명은 쓰지 않는다 */
-  clients: [
-    '삼성전자 DS부문', '한화솔루션', 'SK E&S', '넥슨코리아', '네이버페이', '카카오페이', '현대캐피탈', '미래에셋증권',
-    '롯데케미칼', '셀트리온', 'LIG넥스원', '카카오엔터테인먼트', '아모레퍼시픽', '코스맥스', '한국은행', '한세실업', 'NC', '교보악사자산운용',
+  photo: { src: '/images/field/field-2.webp', alt: '대기업 교육장에서 직원들이 노트북으로 실습하는 모습(얼굴 가림)', tag: '교육 현장' },
+}
+
+/** 교육 현장 — 사진은 실제 현장(얼굴 가림), 숫자·후기는 유쳐 content.ts voices(원문 인용) */
+export const field = {
+  eyebrow: '교육 현장',
+  title: '교육이 끝난 다음 날, 자리에서 쓰고 있었습니다.',
+  photos: [
+    { src: '/images/field/field-1.webp', tag: 'IT · 핀테크', alt: '핀테크 기업 교육 현장(얼굴 가림)' },
+    { src: '/images/field/field-2.webp', tag: '제조 · 대기업', alt: '대기업 교육 현장(얼굴 가림)' },
+    { src: '/images/field/field-3.webp', tag: '금융 · 공공', alt: '금융·공공 기관 교육 현장(얼굴 가림)' },
   ],
+  stats: [
+    { n: '100%', label: '교육 만족도', note: '핀테크 기업 개발·코칭 과정 · 2026.06 설문' },
+    { n: '100%', label: '동료 추천 의향', note: '핀테크 기업 이론 과정 · 2026.05 설문' },
+    { n: '4.6+', label: '7일 과정 종합 만족도(5점)', note: '서비스 기업 AI 전문가 과정 · 2026.09' },
+  ],
+  quotes: [
+    { text: '교육생 한 분 한 분의 프로젝트를 세심하게 챙기고 각자의 업무에 맞춰 코칭해 주신 덕분에, 교육이 실제 업무와 프로젝트로 잘 이어졌습니다.', who: '교육 운영 파트너사 · AX 운영 매니저' },
+    { text: '현업에 적용 가능하고, 그동안 힘들었던 업무들을 빠르고 쉽게 처리할 수 있게 되었습니다.', who: '서비스 기업 · AI 전문가 과정 수강생' },
+    { text: '1:1 코칭이 한 번으로 끝나는 게 아니라, 매 교시에 나눠서 받을 수 있어 좋았습니다. 막혔던 내용과 새로운 내용을 그 자리에서 배웠어요.', who: '핀테크 기업 · 프로젝트 과정 수강생' },
+  ],
+}
+
+export const instructor = {
+  eyebrow: '가르칠 강사',
+  title: '강의할 사람을 먼저 만나 보세요.',
+  sub: 'NLP·멀티모달 AI 연구원 출신. 2025~2026년 50곳 이상의 기업·기관에서 가르쳤습니다.',
+  name: '이재준',
+  role: 'native campus 대표 강사',
+  photo: '/images/lee-jaejun.jpg',
+  more: '강사 소개 보기',
+}
+
+export const finale = {
+  title: '그리고 하나 더.',
+  sub: '견적은, 지금 바로 보입니다.',
 }
 
 export const catalog = {
@@ -50,15 +121,9 @@ export const catalog = {
   more: '모듈 전체 보기',
 }
 
-export const cases = {
-  eyebrow: '고객 사례',
-  title: '다른 회사는 이렇게 했습니다.',
-  more: '사례 전체 보기',
-}
-
 export const quote = {
   eyebrow: '견적 · 일정',
-  title: '얼마인지, 지금.',
+  title: '계산해 보세요.',
   sub: '강사 시간당 30만 원. 튜터 한 명당 10만 원. 그대로 곱합니다.',
   fields: { headcount: '인원', days: '일수', hoursPerDay: '하루 시간', mode: '방식' },
   modes: { onsite: '출강', remote: '비대면' },
@@ -79,7 +144,7 @@ export const faq = {
   eyebrow: '자주 묻는 질문',
   title: '품의 전에 많이 묻습니다.',
   items: [
-    { q: '커리큘럼은 누가 짜나요?', a: '가르칠 강사가 직접 짭니다. 중간에 영업 담당이 없습니다. 담당자와 바로 이야기하고, 대상과 업무, 보안 환경에 맞춰 시간표를 고칩니다.' },
+    { q: '커리큘럼은 누가 짜나요?', a: '가르칠 강사가 직접 짭니다. 담당자와 바로 이야기하고, 대상과 업무, 보안 환경에 맞춰 시간표를 고칩니다.' },
     { q: '사내 데이터를 외부 AI에 넣어야 하나요?', a: '아니요. 실습은 가상 데이터로 합니다. 사내 자료는 회사가 허용한 도구와 환경에서만 다룹니다. 폐쇄망 같은 보안 환경은 미리 협의합니다.' },
     { q: 'AI 도구 계정은 누가 준비하나요?', a: '필요한 도구는 제안서에 적어 드립니다. 계정은 회사가 준비합니다. 준비가 어려우면 구독비를 인원과 기간 기준 실비로 받습니다.' },
     { q: '인원 제한이 있나요?', a: '최소 인원은 없습니다. 기술 튜터는 15명까지 한 명, 35명까지 두 명이 함께 봅니다. 그 위로는 15명마다 한 명씩 늘어납니다. 한 차수는 80명까지입니다. 60명을 넘으면 한 번에 할지, 나눌지 고르실 수 있습니다.' },
@@ -93,8 +158,8 @@ export const faq = {
 }
 
 export const contact = {
-  title: '그리고 하나 더.',
-  sub: '상담한 사람이, 그대로 가르칩니다.',
+  title: '커리큘럼 상담하기.',
+  sub: '가르칠 강사가 직접 답합니다.',
   fields: {
     company: '회사',
     name: '이름',

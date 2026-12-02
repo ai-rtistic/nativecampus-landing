@@ -79,7 +79,7 @@ export default {
     },
     {
       q: '커리큘럼은 누가 짜나요?',
-      a: '강의할 강사가 담당자와 직접 짭니다. 중간 단계 없이 귀사의 Claude 설정과 보안 기준을 먼저 듣습니다. 위 구성은 그 이야기의 출발점입니다.',
+      a: '강의할 강사가 담당자와 직접 짭니다. 귀사의 Claude 설정과 보안 기준을 먼저 듣습니다. 위 구성은 그 이야기의 출발점입니다.',
     },
   ],
   related: ['/courses/ai-agent', '/courses/vibe-coding', '/cases/hanwha-solutions'],
