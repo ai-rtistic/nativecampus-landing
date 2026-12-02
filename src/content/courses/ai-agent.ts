@@ -1,0 +1,89 @@
+/** AI 에이전트 교육 — 근거: 프리셋 intro·multi-agent·agent-sdk, 사례 넥슨코리아·LIG넥스원·SK E&S·삼성전자 DS부문, 한세실업(Codex) */
+import type { Course } from './types'
+
+export default {
+  slug: 'ai-agent',
+  kind: 'topic',
+  title: 'AI 에이전트 교육 — 반복 업무를 에이전트에게 맡기는 실습 | native campus',
+  description:
+    'AI 에이전트 교육. 챗봇과 에이전트의 차이부터 업무지시서, Skills, MCP 연결, 멀티에이전트, Agent SDK까지 실습합니다. 넥슨코리아·LIG넥스원·SK E&S에서 에이전트 과정을 운영했습니다.',
+  h1: 'AI 에이전트 교육',
+  kicker: '에이전트 입문 · 멀티에이전트 · Agent SDK',
+  answer:
+    'AI 에이전트 교육은 파일을 읽고 일을 마무리하는 AI를 업무에 붙이는 과정입니다. 업무지시서와 Skills로 반복 업무 하나를 맡기고, 결과를 검증하는 법까지 익힙니다. 넥슨코리아, LIG넥스원, SK E&S에서 에이전트 과정을 운영했습니다.',
+  fits: [
+    '챗봇 답을 복사해 엑셀에 붙이는 일이 매일 반복될 때',
+    '같은 양식과 기준을 AI에게 매번 다시 설명하고 있을 때',
+    '조사·분석·검토를 여러 에이전트에게 나눠 맡기고 싶을 때',
+    '팀이 쓰는 사내 프로그램 안에 에이전트를 넣고 싶을 때',
+  ],
+  moduleIds: [
+    'agent-workspace',
+    'agent-instructions',
+    'agent-skills',
+    'mcp-connectors',
+    'harness-basics',
+    'subagents',
+    'multi-agent-pipeline',
+    'agent-sdk',
+  ],
+  plans: [
+    {
+      name: '1일(7시간)',
+      detail: '작업 폴더, 업무지시서, Skills 순으로 기본기를 잡습니다. 이어서 엑셀 취합 도구를 만들고 시연합니다.',
+    },
+    {
+      name: '멀티에이전트 2일(하루 4시간)',
+      detail: '기본기 위에 서브에이전트와 검토 에이전트를 더합니다. 조사에서 보고서까지 이어지는 흐름을 만듭니다.',
+    },
+    {
+      name: '프로젝트 멘토링',
+      detail: '직원이 자기 업무용 에이전트를 직접 만듭니다. 강사는 기획서부터 1:1로 점검하고 다음 할 일을 남깁니다.',
+    },
+  ],
+  cases: [
+    {
+      company: '넥슨코리아',
+      text: '사전 인터뷰로 고른 반복 업무 29건을 하루 7시간 동안 스크립트와 커맨드로',
+      href: '/cases/nexon-korea',
+    },
+    {
+      company: 'LIG넥스원',
+      text: '업무지시서 AGENTS.md와 Skills로 리서치 에이전트, 대시보드, 취합 프로그램 실습',
+      href: '/cases/lig-nex1',
+    },
+    {
+      company: 'SK E&S',
+      text: '공시 판단, 정보보안 문의, 가스전 설비 이슈 분석 에이전트를 2026년 4~10월 멘토링',
+      href: '/cases/sk-es',
+    },
+    {
+      company: '삼성전자 DS부문',
+      text: '직무별 하루 과정에서 에이전트 과정으로 이어진 반복 운영',
+      href: '/cases/samsung-ds',
+    },
+  ],
+  faq: [
+    {
+      q: '챗봇 교육과 무엇이 다른가요?',
+      a: '챗봇은 답을 주고 끝납니다. 에이전트는 작업 폴더의 파일을 읽고, 고치고, 저장합니다. 그래서 질문법보다 업무지시서와 검증 절차를 오래 다룹니다.',
+    },
+    {
+      q: '어떤 에이전트 도구로 진행하나요?',
+      a: 'Claude Code, Codex 등 귀사가 쓸 수 있는 도구에 맞춥니다. 한세실업은 회사 조건이 ChatGPT 데스크톱이었습니다. 그래서 교안을 Codex 기준으로 다시 만들었습니다.',
+    },
+    {
+      q: '코딩을 몰라도 되나요?',
+      a: '입문 과정은 사전 지식 없이 시작합니다. 코드는 에이전트가 쓰고, 수강생은 지시와 검토를 맡습니다. Agent SDK 과정만 에이전트 기본기를 먼저 권합니다.',
+    },
+    {
+      q: '사내 데이터를 에이전트에 넣어야 하나요?',
+      a: '아닙니다. 실습은 가상 데이터로 합니다. 실제 자료는 귀사가 허용한 도구와 환경 안에서만 다룹니다.',
+    },
+    {
+      q: '커리큘럼은 누가 짜나요?',
+      a: '가르칠 강사가 담당자와 직접 짭니다. 중간에 거치는 영업 담당이 없습니다. 위 구성은 출발점이고, 귀사 업무를 들은 뒤 다시 짭니다.',
+    },
+  ],
+  related: ['/courses/claude', '/courses/vibe-coding', '/courses/modules'],
+} satisfies Course

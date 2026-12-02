@@ -1,0 +1,50 @@
+/**
+ * 강사 소개 — 출처: 유쳐 src/data/instructor.ts (2026-12-02 오너: 실명·사진·경력 공개, 직함은 네이티브컴퍼니 대표로).
+ * 강의 이력은 회사와 시기만 — 과정명은 쓰지 않는다. 대기업만 (instructor.ts 목록이 이미 그 기준).
+ */
+export const about = {
+  title: '이재준 — native campus 대표 강사 | AI 기업교육',
+  description: 'native campus 대표 강사 이재준. NLP·멀티모달 AI 연구원 출신으로, 2025~2026년 50곳 이상의 기업·기관에서 생성형 AI와 AI 에이전트를 가르쳤습니다.',
+  name: '이재준',
+  role: 'native campus 대표 · 메인 강사',
+  jobTitle: '네이티브컴퍼니 대표 — 기업 AI 교육',
+  photo: '/images/lee-jaejun.jpg',
+  h1: '상담하는 사람이, 가르칩니다.',
+  lede: 'AI를 연구하던 사람이 이제 회사에서 AI를 쓰는 법을 가르칩니다. 담당자와 처음 이야기하는 사람도, 커리큘럼을 짜는 사람도, 강의실에 서는 사람도 같은 사람입니다.',
+  career: [
+    { period: '현재', org: '네이티브컴퍼니 대표', detail: '기업 AI 교육' },
+    { period: '전', org: '제네시스랩 AI 기술 연구원', detail: 'NLP · 멀티모달 AI 연구' },
+    { period: '전', org: '모두의연구소 AI 교육 담당', detail: '프로그래밍 · 딥러닝 교육' },
+    { period: '학력', org: '경희대학교 사회기반시스템공학과', detail: '졸업' },
+  ],
+  research: [
+    '화상 면접 답변 텍스트의 품질을 평가하는 AI 모델',
+    'LLM으로 특정 분야 학습 데이터를 늘리는 기술',
+    '텍스트로 3D 얼굴과 아바타를 만드는 Text-to-Face',
+    '딥러닝으로 구조물 균열을 찾고 건전성을 평가하는 모델',
+  ],
+  historyNote: '2025~2026년 50곳 이상 기업·기관',
+  history: [
+    { org: '삼성전자 DS', period: '25.하 – 26.상' },
+    { org: '한국은행', period: '26.상' },
+    { org: '네이버페이', period: '26.상' },
+    { org: '카카오페이', period: '25.하' },
+    { org: '현대캐피탈', period: '25.하 – 26.상' },
+    { org: '미래에셋증권 · 미래에셋생명', period: '25.하 – 26.상' },
+    { org: '롯데케미칼', period: '25.하 · 26.상' },
+    { org: '셀트리온', period: '26.상' },
+    { org: 'LIG넥스원', period: '26.상' },
+    { org: 'SK E&S', period: '25.하 – 26' },
+    { org: '카카오엔터테인먼트', period: '25.하' },
+    { org: '아모레퍼시픽', period: '25.상' },
+    { org: '코스맥스', period: '25.하 · 26.상' },
+    { org: '한국농어촌공사', period: '25.하' },
+    { org: '동국제약 · 동국제강그룹', period: '25.상 · 26.상' },
+    { org: 'NC', period: '25.하' },
+    { org: 'DB Inc.', period: '25.하' },
+    { org: '이랜드 · 한세실업', period: '25.하' },
+    { org: '콜마 · 동서 · CS윈드', period: '25' },
+    { org: '교보악사자산운용', period: '26.상' },
+  ],
+  knowsAbout: ['생성형 AI', 'AI 에이전트', 'Claude Code', '바이브코딩', 'RAG', '업무 자동화', 'NLP'],
+}

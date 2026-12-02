@@ -29,7 +29,7 @@ export function AudienceBento() {
         <div className="nc-bento">
           {tile(project)}
           <div className="nc-tile nc-tile--stage nc-span-2 nc-rows-2">
-            <span className="nc-tile__tag">숫자 하나</span>
+            <span className="nc-tile__tag">함께한 곳</span>
             <p className="nc-tile__big nc-tile__big--xl">{audiences.number.big}</p>
             <p className="nc-tile__note">{audiences.number.note}</p>
           </div>
