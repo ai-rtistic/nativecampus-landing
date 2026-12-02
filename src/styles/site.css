@@ -427,3 +427,8 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 .finale__sub { color: var(--native-blue); font-size: clamp(28px, 4.4vw, 56px); font-weight: 650; letter-spacing: -.035em; line-height: 1.1; max-width: none; opacity: var(--in); transform: scale(calc(.82 + .18 * var(--in))); }
 /* 세 단계가 나오기 전에는 제목과 흐름을 화면 가운데에 둔다 */
 @media (min-width: 721px) and (min-height: 560px) { .fx .how__in { transform: translateY(calc((1 - var(--st)) * 96px)); } }
+
+/* 첫 화면 제목 — 윗줄은 커서가 썼다 지웠다 하는 문구, 아랫줄 'AI 기업교육.'은 고정 */
+.hero__typed, .hero__fixed { display: block; white-space: nowrap; }
+.hero__typed { min-height: 1.02em; }
+.hero__typed .nc-cursor { margin-left: .04em; }

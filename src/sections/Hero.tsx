@@ -1,7 +1,8 @@
 import { hero } from '../content/home'
+import { TypedWord } from '../components/TypedWord'
 
 /**
- * 첫 화면 — 애플 제품 페이지식: 이름(범주) + 짧은 주장 → 사양 줄 → 제품 사진(수강생이 만든 도구 화면).
+ * 첫 화면 — 커서가 문구를 썼다 지웠다 하고(로고의 커서), 'AI 기업교육.'은 고정 → 사양 줄 → 제품 사진(수강생이 만든 도구 화면).
  * 글자는 차례로 떠오르고, 스크롤하면 화면 세 장이 벌어지며 커진다(--p, data-fx="exit").
  */
 export function Hero() {
@@ -9,14 +10,14 @@ export function Hero() {
     <section className="hero" aria-labelledby="hero-title" data-fx="exit">
       <div className="wrap hero__text">
         <p className="hero__label rise rise--1">{hero.label}</p>
-        <h1 id="hero-title" className="hero__title rise rise--2">
-          {hero.title.map((line, i) => (
-            <span key={line}>
-              {i > 0 ? <br /> : null}
-              {line}
-            </span>
-          ))}
-          <span className="nc-cursor nc-cursor--once" aria-hidden="true" />
+        <h1 id="hero-title" className="hero__title rise rise--2" aria-label={`${hero.typed[0]} ${hero.fixed}`}>
+          <span className="hero__typed" aria-hidden="true">
+            <TypedWord words={hero.typed} />
+            <span className="nc-cursor" />
+          </span>
+          <span className="hero__fixed" aria-hidden="true">
+            {hero.fixed}
+          </span>
         </h1>
         <p className="hero__sub rise rise--3">{hero.sub}</p>
         <div className="hero__actions rise rise--4">
