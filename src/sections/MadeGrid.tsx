@@ -7,7 +7,7 @@ export function MadeGrid() {
   return (
     <section id="made" className="section section--soft" aria-labelledby="made-title">
       <div className="wrap">
-        <div className="section-head section-head--center">
+        <div className="section-head">
           <p className="eyebrow">{made.eyebrow}</p>
           <h2 id="made-title" className="title">
             {made.title}
