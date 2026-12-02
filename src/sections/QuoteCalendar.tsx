@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { quote as copy } from '../content/home'
 import { won } from '../lib/estimate'
+import { RollingNumber } from '../components/RollingNumber'
 import { quoteFor, LIMITS, type QuoteInput } from '../lib/quote'
 import { availabilityState, timeoutSignal, type AvailabilityState } from '../lib/inquiry'
 import { dayStatus, firstOpenDay, formatDay, monthCells, monthOf, shiftMonth, type Availability } from '../lib/availability'
@@ -86,7 +87,9 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
                   </div>
                 ) : null}
                 <p className="caption muted">VAT 별도</p>
-                <p className="quote__total">{won(q.total)}</p>
+                <p className="quote__total">
+                  <RollingNumber text={won(q.total)} />
+                </p>
                 <p className="body-sm muted">VAT 포함 {won(q.withVat)}</p>
                 <ul className="nc-facts quote__facts">
                   <li>
