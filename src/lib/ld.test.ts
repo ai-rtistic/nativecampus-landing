@@ -31,3 +31,33 @@ describe('구조화 데이터', () => {
     expect(f.mainEntity[0]).toEqual({ '@type': 'Question', name: '인원 제한이 있나요?', acceptedAnswer: { '@type': 'Answer', text: '최소 인원은 없습니다.' } })
   })
 })
+
+describe('Article', () => {
+  it('사례 글 — 제목·설명·주소·발행처가 회사', async () => {
+    const { articleLd } = await import('./ld')
+    const a = articleLd({ path: '/cases/x', headline: '제목', description: '설명', about: '한화솔루션' }) as Record<string, any>
+    expect(a['@type']).toBe('Article')
+    expect(a.headline).toBe('제목')
+    expect(a.mainEntityOfPage).toBe('https://nativecampus.com/cases/x')
+    expect(a.publisher).toEqual({ '@id': 'https://nativecampus.com/#organization' })
+    expect(a.about).toEqual({ '@type': 'Organization', name: '한화솔루션' })
+    expect(a.inLanguage).toBe('ko-KR')
+  })
+})
+
+describe('Course · ProfilePage', () => {
+  it('Course — 이름·설명·제공자·주소', async () => {
+    const { courseLd } = await import('./ld')
+    const c = courseLd({ path: '/courses/new-hire', name: '신입사원 AI 교육', description: '설명' }) as Record<string, any>
+    expect(c).toMatchObject({ '@type': 'Course', name: '신입사원 AI 교육', description: '설명', url: 'https://nativecampus.com/courses/new-hire', inLanguage: 'ko-KR' })
+    expect(c.provider).toEqual({ '@id': 'https://nativecampus.com/#organization' })
+  })
+
+  it('ProfilePage — Person 이재준, 직함, 소속, 사진', async () => {
+    const { profileLd } = await import('./ld')
+    const p = profileLd({ name: '이재준', jobTitle: '네이티브컴퍼니 대표 — 기업 AI 교육', image: '/images/lee-jaejun.jpg', description: '설명', knowsAbout: ['생성형 AI'] }) as Record<string, any>
+    expect(p['@type']).toBe('ProfilePage')
+    expect(p.url).toBe('https://nativecampus.com/about')
+    expect(p.mainEntity).toMatchObject({ '@type': 'Person', name: '이재준', jobTitle: '네이티브컴퍼니 대표 — 기업 AI 교육', image: 'https://nativecampus.com/images/lee-jaejun.jpg', worksFor: { '@id': 'https://nativecampus.com/#organization' } })
+  })
+})

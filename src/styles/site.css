@@ -191,3 +191,27 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 .consent a { color: var(--ink); }
 .contact__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .contact__status--sent { color: var(--ink); }
+
+/* ── 사례 상세 ─────────────────────────────── */
+.case-numbers .nc-bento { padding-block: 0; }
+.case-section { padding: var(--space-6) 0; border-top: 1px solid var(--line); }
+.quote-block { margin: var(--space-2) 0 0; padding: var(--space-3) 0 var(--space-3) var(--space-3); border-left: 3px solid var(--native-blue); display: grid; gap: 8px; }
+.quote-block p { font-size: 19px; font-weight: 500; line-height: 1.55; letter-spacing: -.01em; }
+.quote-block cite { font-style: normal; }
+.made { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-2); }
+.made li { padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-raised); display: grid; gap: 6px; align-content: start; }
+.made__name { font-weight: 500; line-height: 1.45; }
+.next { margin-top: var(--space-4); }
+.links-row { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: baseline; margin-top: var(--space-4); }
+.related { margin-top: var(--space-3); }
+
+/* ── 강사 소개 · 법정 문서 ─────────────────── */
+.about-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-6); align-items: end; padding: var(--space-12) 0 var(--space-8); }
+.about-hero__text { display: grid; gap: var(--space-2); }
+.about-hero__photo { width: 100%; height: auto; border-radius: var(--radius-lg); display: block; filter: saturate(.92); }
+.about-name { margin-top: var(--space-2); }
+@media (max-width: 860px) { .about-hero { grid-template-columns: 1fr; padding-top: var(--space-6); } .about-hero__photo { max-width: 420px; } }
+.history { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 var(--space-3); border-top: 1px solid var(--line); }
+.history li { display: flex; justify-content: space-between; gap: var(--space-1); padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.legal { padding-bottom: var(--space-12); }
+.fits li { grid-template-columns: 1.5em minmax(0, 1fr); }

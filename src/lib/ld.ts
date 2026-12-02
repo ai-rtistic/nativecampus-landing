@@ -46,3 +46,41 @@ export const faqLd = (items: { q: string; a: string }[]): object => ({
   '@type': 'FAQPage',
   mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 })
+
+export const articleLd = (a: { path: string; headline: string; description: string; about?: string }): object => ({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: a.headline,
+  description: a.description,
+  mainEntityOfPage: urlOf(a.path),
+  inLanguage: 'ko-KR',
+  author: { '@id': ORG_ID },
+  publisher: { '@id': ORG_ID },
+  ...(a.about ? { about: { '@type': 'Organization', name: a.about } } : {}),
+})
+
+export const courseLd = (c: { path: string; name: string; description: string }): object => ({
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: c.name,
+  description: c.description,
+  url: urlOf(c.path),
+  inLanguage: 'ko-KR',
+  provider: { '@id': ORG_ID },
+})
+
+export const profileLd = (p: { name: string; jobTitle: string; image: string; description: string; knowsAbout: string[] }): object => ({
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: urlOf('/about'),
+  inLanguage: 'ko-KR',
+  mainEntity: {
+    '@type': 'Person',
+    name: p.name,
+    jobTitle: p.jobTitle,
+    image: `${SITE}${p.image}`,
+    description: p.description,
+    knowsAbout: p.knowsAbout,
+    worksFor: { '@id': ORG_ID },
+  },
+})
