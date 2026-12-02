@@ -45,6 +45,7 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
             {copy.title}
           </h2>
           <p className="subtitle muted">{copy.sub}</p>
+          <p className="caption muted">{copy.rules}</p>
         </div>
         <div className="spec__body quote">
           <div className="quote__inputs">
@@ -95,6 +96,10 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
                         ? `강사 1명 + 기술 튜터 ${q.tutors}명${q.cohorts > 1 ? ` · ${q.cohorts}차수` : ''}`
                         : `강사 1명 · 비대면${q.cohorts > 1 ? ` · ${q.cohorts}회차` : ''}`}
                     </span>
+                  </li>
+                  <li>
+                    <span>1인당</span>
+                    <span>{won(q.perPerson)} (VAT 별도)</span>
                   </li>
                   <li>
                     <span>계산 시간</span>

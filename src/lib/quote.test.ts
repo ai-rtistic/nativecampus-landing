@@ -54,3 +54,11 @@ describe('랜딩 견적 — 기본 4칸으로 계산 (유쳐 pricing 규칙)', (
     expect(quoteFor({ ...base, headcount: 12.5 })).toEqual({ ok: false, reason: 'range' })
   })
 })
+
+describe('1인당 금액', () => {
+  it('VAT 별도 합계를 인원으로 나눠 원 단위로 반올림한다 — 품의서의 1인당 교육비', () => {
+    const q = quoteFor({ headcount: 30, days: 1, hoursPerDay: 7, mode: 'onsite', cohorts: null })
+    expect(q.ok && q.total).toBe(3_500_000)
+    expect(q.ok && q.perPerson).toBe(116_667)
+  })
+})

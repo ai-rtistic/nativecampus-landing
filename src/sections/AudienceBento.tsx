@@ -1,4 +1,6 @@
 import { audiences } from '../content/home'
+import { CATALOG } from '../data/catalog'
+import { COURSES } from '../content/courses'
 
 const SPAN: Record<string, string> = {
   project: 'nc-tile--blue nc-span-4 nc-rows-2',
@@ -35,9 +37,11 @@ export function AudienceBento() {
           </div>
           {rest.map(tile)}
           <a className="nc-tile nc-tile--stage nc-span-4" href="/courses">
-            <span className="nc-tile__tag">과정 전체 보기</span>
-            <p className="nc-tile__big">과정표는 메뉴가 아닙니다.</p>
-            <p className="nc-tile__note">출발점입니다. 귀사에 맞게 다시 짭니다.</p>
+            <span className="nc-tile__tag">{audiences.all.tag}</span>
+            <p className="nc-tile__big">
+              과정 {COURSES.length}개, 모듈 {CATALOG.length}개.
+            </p>
+            <p className="nc-tile__note">{audiences.all.note}</p>
           </a>
         </div>
       </div>

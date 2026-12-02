@@ -450,7 +450,8 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 .shots__item figcaption { position: relative; z-index: 1; padding: var(--space-6); display: grid; gap: 6px; }
 .shots__big { font-size: clamp(40px, 6.4vw, 88px); font-weight: 650; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
 .shots__line { font-size: clamp(17px, 1.8vw, 22px); font-weight: 500; letter-spacing: -.015em; max-width: 24em; }
-.shots__tag { color: color-mix(in srgb, var(--on-stage) 70%, transparent); margin-top: var(--space-1); }
+.shots__where { position: absolute; top: 18px; left: 18px; z-index: 1; padding: 4px 12px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--stage) 55%, transparent); color: var(--on-stage); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.shots__note { margin-top: var(--space-2); }
 @media (max-width: 720px) { .shots__item { aspect-ratio: 1; } .shots__item img { object-position: 50% 85%; } .shots__item figcaption { padding: var(--space-3); } }
 /* 고정 장면: 틀 안에 사진을 겹쳐 놓고, 진행률에 따라 다음 사진이 떠오른다 (첫 사진은 바탕).
    사진마다 순서: 선명하고 밝게 보인다 → 스크롤하면 살짝 어두워지고 흐려지며 글자가 올라온다 → 글자가 빠지고 다음 사진이 선명하게 떠오른다.
@@ -499,3 +500,37 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
   .tl__label { padding-right: 0; }
 }
 .field-stats { margin-top: 0; }
+
+/* 줄어든 시간 — 고정된 화면에서 숫자가 줄고 막대가 짧아진다 (TimeSaved) */
+.saved { --p: 1; --done: clamp(0, (var(--p) - .58) / .08, 1); --rest: clamp(0, (var(--p) - .66) / .14, 1); }
+.fx .saved { --p: 0; }
+.saved .pin__in { background: var(--surface); }
+.saved__in { display: grid; justify-items: center; text-align: center; gap: var(--space-2); }
+.saved__in .title { margin-bottom: var(--space-2); }
+.saved__who { font-size: 17px; font-weight: 500; color: var(--ink-muted); }
+.saved__n { margin: 4px 0 var(--space-3); font-size: clamp(64px, 11vw, 152px); font-weight: 700; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; color: color-mix(in srgb, var(--native-blue) calc(var(--done) * 100%), var(--ink)); }
+.saved__bars { width: min(820px, 100%); display: grid; gap: 14px; }
+.saved__bar { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 6.2em; align-items: center; gap: var(--space-2); font-size: 15px; text-align: left; }
+.saved__label { color: var(--ink-muted); font-weight: 500; }
+.saved__val { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.saved__track { display: block; height: 12px; }
+.saved__fill { display: block; height: 100%; width: 100%; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--ink) 16%, transparent); }
+.saved__bar--after .saved__fill { width: max(12px, calc(var(--ratio) * 100%)); background: var(--native-blue); }
+.saved__bar--after .saved__val { color: var(--native-blue); }
+.saved__more { display: grid; justify-items: center; gap: var(--space-1); margin-top: var(--space-4); opacity: var(--rest); transform: translateY(calc((1 - var(--rest)) * 20px)); }
+.saved__how { font-size: clamp(17px, 1.8vw, 21px); max-width: 32em; text-wrap: balance; }
+.saved__plus { font-size: clamp(17px, 1.8vw, 21px); font-weight: 600; }
+@media (max-width: 720px) {
+  .saved__bar { grid-template-columns: 3.6em minmax(0, 1fr) 5.6em; gap: 10px; font-size: 14px; }
+  .saved__more { margin-top: var(--space-2); }
+}
+
+/* 한눈에 보기 — 기술 사양표처럼 */
+.glance { margin: 0; border-top: 1px solid var(--line); }
+.glance__row { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: var(--space-3); padding: 18px 0; border-bottom: 1px solid var(--line); }
+.glance__row dt { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.glance__row dd { margin: 0; color: var(--ink); }
+.glance__tag { font-size: 12px; font-weight: 600; color: var(--native-blue); background: color-mix(in srgb, var(--native-blue) 10%, transparent); padding: 2px 8px; border-radius: var(--radius-pill); }
+.glance__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
+.glance__status { flex-basis: 100%; min-height: 1.4em; margin-top: -8px; }
+@media (max-width: 640px) { .glance__row { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; } }

@@ -15,16 +15,15 @@ export function PhotoScene() {
             {why.scenes.map((s, i) => (
               <figure key={s.src} className="shots__item" style={{ '--k': i } as CSSProperties}>
                 <img src={s.src} alt={`${s.tag} 교육 현장 (얼굴 가림)`} width={1600} height={1200} loading="lazy" />
+                <span className="shots__where caption">현장 · {s.tag}</span>
                 <figcaption>
                   <p className="shots__big">{s.big}</p>
                   <p className="shots__line">{s.line}</p>
-                  <p className="shots__tag caption">
-                    {s.tag} · {why.sceneNote}
-                  </p>
                 </figcaption>
               </figure>
             ))}
           </div>
+          <p className="caption muted shots__note">{why.sceneNote}</p>
         </div>
       </div>
     </section>

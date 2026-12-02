@@ -2,7 +2,7 @@ import { faq } from '../content/home'
 
 export function Faq() {
   return (
-    <section id="faq" className="section" aria-labelledby="faq-title">
+    <section id="faq" className="section section--soft" aria-labelledby="faq-title">
       <div className="wrap spec">
         <div className="spec__head">
           <p className="eyebrow">{faq.eyebrow}</p>

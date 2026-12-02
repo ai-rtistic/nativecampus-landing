@@ -13,6 +13,8 @@ export type Quote =
       /** VAT 별도 */
       total: number
       withVat: number
+      /** VAT 별도 합계 ÷ 인원, 원 단위 반올림 — 품의서의 1인당 교육비 */
+      perPerson: number
       tutors: number
       cohorts: number
       billableHours: number
@@ -52,6 +54,7 @@ export function quoteFor(q: QuoteInput): Quote {
     ok: true,
     total: r.total,
     withVat: Math.round(r.total * 1.1),
+    perPerson: Math.round(r.total / q.headcount),
     tutors: onsite ? r.tutors : 0,
     cohorts: onsite ? r.cohorts : cohortsFor('remote', q.headcount),
     billableHours: r.billableHours,

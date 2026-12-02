@@ -4,6 +4,7 @@ import { Hero } from '../sections/Hero'
 import { ProofStrip } from '../sections/ProofStrip'
 import { WhyVerified } from '../sections/WhyVerified'
 import { MadeGrid } from '../sections/MadeGrid'
+import { TimeSaved } from '../sections/TimeSaved'
 import { Process } from '../sections/Process'
 import { HowFlow } from '../sections/HowFlow'
 import { AudienceBento } from '../sections/AudienceBento'
@@ -11,6 +12,7 @@ import { CatalogExplorer } from '../sections/CatalogExplorer'
 import { Field } from '../sections/Field'
 import { InstructorBand } from '../sections/InstructorBand'
 import { Faq } from '../sections/Faq'
+import { Glance } from '../sections/Glance'
 import { Finale } from '../sections/Finale'
 import { QuoteCalendar, type Carry } from '../sections/QuoteCalendar'
 import { Contact } from '../sections/Contact'
@@ -30,9 +32,11 @@ export function Home() {
       <HowFlow />
       <AudienceBento />
       <CatalogExplorer />
+      <TimeSaved />
       <MadeGrid />
       <Field />
       <Process />
+      <Glance />
       <Faq />
       <Finale />
       <QuoteCalendar onSend={setCarry} />
