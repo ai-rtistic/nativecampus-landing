@@ -1,12 +1,15 @@
 import { hero } from '../content/home'
 
-/** 첫 화면 — 애플 제품 페이지식: 무엇을 하는 곳인지(작은 줄) → 약속 한 줄(큰 제목) → 제품 사진(수강생이 만든 도구 화면) */
+/**
+ * 첫 화면 — 애플 제품 페이지식: 이름(범주) + 짧은 주장 → 사양 줄 → 제품 사진(수강생이 만든 도구 화면).
+ * 글자는 차례로 떠오르고, 스크롤하면 화면 세 장이 벌어지며 커진다(--p, data-fx="exit").
+ */
 export function Hero() {
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section className="hero" aria-labelledby="hero-title" data-fx="exit">
       <div className="wrap hero__text">
-        <p className="hero__label">{hero.label}</p>
-        <h1 id="hero-title" className="hero__title">
+        <p className="hero__label rise rise--1">{hero.label}</p>
+        <h1 id="hero-title" className="hero__title rise rise--2">
           {hero.title.map((line, i) => (
             <span key={line}>
               {i > 0 ? <br /> : null}
@@ -15,8 +18,8 @@ export function Hero() {
           ))}
           <span className="nc-cursor nc-cursor--once" aria-hidden="true" />
         </h1>
-        <p className="hero__sub">{hero.sub}</p>
-        <div className="hero__actions">
+        <p className="hero__sub rise rise--3">{hero.sub}</p>
+        <div className="hero__actions rise rise--4">
           <a className="nc-btn nc-btn--primary" href={hero.primary.href} data-cta="hero">
             {hero.primary.label}
           </a>
@@ -25,7 +28,7 @@ export function Hero() {
           </a>
         </div>
       </div>
-      <figure className="hero__shots">
+      <figure className="hero__shots rise rise--5">
         {hero.shots.map((s, i) => (
           <img key={s.src} className={`hero__shot hero__shot--${i}`} src={s.src} alt={s.alt} width={1020} height={714} />
         ))}

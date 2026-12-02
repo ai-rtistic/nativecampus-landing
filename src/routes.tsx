@@ -117,7 +117,8 @@ export const NOT_FOUND: Route = {
   render: () => <NotFound />,
 }
 
+/** 주소 → 페이지. 끝 슬래시와 .html(정적 호스팅이 붙이는 경우)은 떼고 찾는다 */
 export const findRoute = (path: string): Route | undefined => {
-  const clean = path !== '/' ? path.replace(/\/+$/, '') : path
+  const clean = path.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/+$/, '$1') || '/'
   return ROUTES.find((r) => r.path === clean)
 }

@@ -1,49 +1,42 @@
 import { how } from '../content/home'
 
-/** 설계 방식 — '중간 단계가 없다'를 설명하지 않고 그림으로: 보통의 흐름은 지우고, 담당자와 가르칠 강사를 바로 잇는다 */
+/**
+ * 설계 방식 — 화면이 고정된 채 스크롤하면 가운데 단계(교육 업체, 영업 담당)가 지워지며 접히고,
+ * 담당자와 가르칠 강사가 바로 만난다 (data-fx="pin"). 설명하지 않고 보여 준다.
+ */
 export function HowFlow() {
   return (
-    <section className="stage section how" aria-labelledby="how-title">
-      <div className="wrap">
-        <div className="stage-scene__in reveal">
+    <section className="pin how" data-fx="pin" aria-labelledby="how-title">
+      <div className="pin__in stage">
+        <div className="wrap how__in">
           <p className="stage-label">{how.eyebrow}</p>
           <h2 id="how-title" className="stage-title">
             {how.title}
           </h2>
-          <p className="stage-sub">{how.sub}</p>
-        </div>
-        <div className="flow reveal" aria-label="흐름">
-          <div className="flow__row flow__row--usual">
-            <span className="flow__who">보통은</span>
-            <span className="flow__node">교육 담당자</span>
-            {how.usual.map((u) => (
-              <span key={u} className="flow__step">
-                <span className="flow__arrow" aria-hidden="true">
-                  →
-                </span>
-                <span className="flow__node flow__node--gone">{u}</span>
+          <div className="flow" role="img" aria-label={`${how.from}와 ${how.to}가 ${how.gone.join(', ')}을 거치지 않고 바로 만납니다`}>
+            <span className="flow__node">{how.from}</span>
+            {how.gone.map((g, i) => (
+              <span key={g} className={`flow__mid flow__mid--${i}`}>
+                <span className="flow__arrow" aria-hidden="true" />
+                <span className="flow__node flow__node--gone">{g}</span>
               </span>
             ))}
+            <span className="flow__arrow" aria-hidden="true" />
+            <span className="flow__node flow__node--us">{how.to}</span>
           </div>
-          <div className="flow__row">
-            <span className="flow__who">native campus</span>
-            <span className="flow__node">교육 담당자</span>
-            <span className="flow__step">
-              <span className="flow__arrow" aria-hidden="true">
-                →
-              </span>
-              <span className="flow__node flow__node--us">가르칠 강사</span>
-            </span>
-          </div>
+          <p className="flow__cap">
+            <span className="flow__cap--before">{how.capBefore}</span>
+            <span className="flow__cap--after">{how.capAfter}</span>
+          </p>
+          <ol className="statements">
+            {how.steps.map((s) => (
+              <li key={s.line} className="nc-statement">
+                <p className="nc-statement__line">{s.line}</p>
+                <p className="nc-statement__note">{s.note}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ol className="statements reveal">
-          {how.steps.map((s) => (
-            <li key={s.line} className="nc-statement">
-              <p className="nc-statement__line">{s.line}</p>
-              <p className="nc-statement__note">{s.note}</p>
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   )

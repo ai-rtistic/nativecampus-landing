@@ -16,7 +16,7 @@ export function MadeGrid() {
         </div>
         <div className="made-grid">
           {cards.map((c) => (
-            <a key={c.slug} className="made-card" href={`/cases/${c.slug}`}>
+            <a key={c.slug} className="made-card reveal" href={`/cases/${c.slug}`}>
               <img src={`/images/made/${c.slug}.webp`} alt={`${c.company} 사례 — 수강생이 만든 도구의 예시 화면`} width={1020} height={714} loading="lazy" />
               <span className="caption muted">
                 {c.company} · {c.industry}

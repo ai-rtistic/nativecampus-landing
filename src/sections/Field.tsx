@@ -1,4 +1,5 @@
 import { field } from '../content/home'
+import { CountUp } from '../components/CountUp'
 
 /** 교육 현장 — 실제 사진(얼굴 가림), 설문 숫자, 원문 후기 */
 export function Field() {
@@ -23,7 +24,7 @@ export function Field() {
         <ul className="field-stats">
           {field.stats.map((s) => (
             <li key={s.label + s.note}>
-              <span className="field-stats__n">{s.n}</span>
+              <CountUp className="field-stats__n" text={s.n} />
               <span className="body-sm">{s.label}</span>
               <span className="caption muted">{s.note}</span>
             </li>
