@@ -287,6 +287,7 @@ export const glance = {
   copied: '복사했습니다. 품의서에 붙여 넣으세요.',
   failed: '복사하지 못했습니다. 표를 직접 선택해 주세요.',
   quote: '견적 계산하기',
+  brief: { label: '회사소개 한 장 (PDF로 저장)', href: '/brief' },
 }
 
 export const faq = {
