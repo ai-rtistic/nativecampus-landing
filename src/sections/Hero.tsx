@@ -13,7 +13,6 @@ export function Hero() {
         <h1 id="hero-title" className="hero__title rise rise--2" aria-label={`${hero.typed[0]} ${hero.fixed}`}>
           <span className="hero__typed" aria-hidden="true">
             <TypedWord words={hero.typed} />
-            <span className="cursor-i" />
           </span>
           <span className="hero__fixed" aria-hidden="true">
             {hero.fixed}
