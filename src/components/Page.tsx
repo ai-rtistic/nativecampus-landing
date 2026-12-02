@@ -1,0 +1,17 @@
+import type { ReactNode } from 'react'
+import { Nav } from './Nav'
+import { Footer } from './Footer'
+
+/** 모든 페이지의 틀 — 본문 바로가기, 머리줄, 본문, 푸터 */
+export function Page({ tone, current, children }: { tone: 'stage' | 'paper'; current?: string; children: ReactNode }) {
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        본문 바로가기
+      </a>
+      <Nav tone={tone} current={current} />
+      <main id="main">{children}</main>
+      <Footer />
+    </>
+  )
+}

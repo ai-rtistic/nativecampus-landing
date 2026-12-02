@@ -1,6 +1,7 @@
 import { hydrateRoot, createRoot } from 'react-dom/client'
 import { findRoute, NOT_FOUND } from './routes'
 import './styles/site.css'
+import { startReveal } from './lib/reveal'
 
 const route = findRoute(location.pathname) ?? NOT_FOUND
 const root = document.getElementById('root')!
@@ -10,3 +11,5 @@ else {
   document.title = route.title
   createRoot(root).render(route.render())
 }
+
+startReveal()

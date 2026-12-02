@@ -1,0 +1,66 @@
+import { COMPANY } from '../data/site'
+
+const COLUMNS = [
+  {
+    title: '과정',
+    links: [
+      { href: '/courses/all-employees', label: '전 직원' },
+      { href: '/courses/new-hire', label: '신입' },
+      { href: '/courses/job-specific', label: '직무별' },
+      { href: '/courses/leaders', label: '리더' },
+      { href: '/courses/project', label: '프로젝트형' },
+      { href: '/courses/modules', label: '모듈 전체' },
+    ],
+  },
+  {
+    title: '주제',
+    links: [
+      { href: '/courses/ai-agent', label: 'AI 에이전트' },
+      { href: '/courses/claude', label: '클로드' },
+      { href: '/courses/chatgpt', label: '챗GPT' },
+      { href: '/courses/vibe-coding', label: '바이브코딩' },
+    ],
+  },
+  {
+    title: 'native campus',
+    links: [
+      { href: '/cases', label: '고객 사례' },
+      { href: '/about', label: '강사 소개' },
+      { href: '/#quote', label: '견적 · 일정' },
+      { href: '/#contact', label: '문의' },
+    ],
+  },
+]
+
+export function Footer() {
+  return (
+    <footer className="footer">
+      <div className="wrap">
+        <div className="footer__top">
+          <img src="/logos/native-campus-kr.svg" alt="native campus 네이티브캠퍼스" width={170} height={44} className="footer__logo" />
+          <div className="footer__cols">
+            {COLUMNS.map((c) => (
+              <div key={c.title}>
+                <p className="caption footer__title">{c.title}</p>
+                <ul>
+                  {c.links.map((l) => (
+                    <li key={l.href}>
+                      <a href={l.href}>{l.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="footer__biz caption">
+          {COMPANY.name} · 대표 {COMPANY.ceo} · 사업자등록번호 {COMPANY.bizId} · {COMPANY.address} · {COMPANY.tel} · {COMPANY.email}
+        </p>
+        <p className="footer__legal caption">
+          <a href="/privacy">개인정보처리방침</a>
+          <span>© 2026 네이티브컴퍼니</span>
+        </p>
+      </div>
+    </footer>
+  )
+}
