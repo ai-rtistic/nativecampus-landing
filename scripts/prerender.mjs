@@ -26,5 +26,7 @@ const urls = server.paths().map((p) => `  <url><loc>${p === '/' ? server.SITE : 
 await writeFile(resolve(root, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
 await writeFile(resolve(root, 'dist/robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${server.SITE}/sitemap.xml\n`)
 
+await writeFile(resolve(root, 'dist/llms.txt'), server.llmsTxt())
+
 await rm(resolve(root, '.prerender'), { recursive: true, force: true })
 console.log(`prerendered ${server.paths().length + 1} pages`)

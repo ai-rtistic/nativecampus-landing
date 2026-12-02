@@ -1,18 +1,9 @@
-[uture.kr note] This is the unmodified upstream license for Pretendard, fetched from
-https://github.com/orioncactus/pretendard/blob/main/LICENSE. It accompanies three font files
-in this directory:
-  - PretendardVariable.woff2 — the original, unmodified Font Software.
-  - PretendardVariable-estimate.woff2 — a Modified Version under OFL 1.1 §definitions: a
-    character subset (only the glyphs used on uture.kr's /estimate page) with a narrowed
-    weight axis (400-800). Because Pretendard carries a Reserved Font Name ("Pretendard",
-    condition 3 below), this Modified Version's internal family/PostScript names were
-    changed to "Uture Estimate Sans" (see scripts/subset-estimate-font.mjs) — it is not
-    presented to users as "Pretendard". This note and the license below are kept alongside
-    it per condition 2.
-  - PretendardVariable-site.woff2 — a second Modified Version made the same way (same script,
-    `npm run fonts:site`) with only the glyphs used on uture.kr's landing, course and insight
-    pages, renamed to "Uture Sans". Same conditions as above.
------------------------------------------------------------
+[native campus note] Unmodified upstream license for Pretendard (https://github.com/orioncactus/pretendard/blob/main/LICENSE).
+It accompanies two font files in this directory:
+  - assets/fonts/PretendardVariable.woff2 (repository only, not served) — the original, unmodified Font Software.
+  - NativeCampusSans.woff2 — a Modified Version under OFL 1.1: a character subset (only the glyphs used on
+    nativecampus.com) with the weight axis narrowed to 400-700. Because "Pretendard" is a Reserved Font Name,
+    its internal family/PostScript names were changed to "Native Campus Sans" (scripts/subset-font.mjs).
 
 Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),
 with Reserved Font Name 'Pretendard'.

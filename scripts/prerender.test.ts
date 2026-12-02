@@ -38,6 +38,12 @@ describe('프리렌더 산출물', () => {
     expect(readFileSync('dist/robots.txt', 'utf8')).toContain(`Sitemap: ${SITE}/sitemap.xml`)
   })
 
+  it('llms.txt — 회사 소개와 모든 페이지 주소', () => {
+    const txt = readFileSync('dist/llms.txt', 'utf8')
+    expect(txt.startsWith('# native campus')).toBe(true)
+    for (const r of ROUTES) expect(txt).toContain(r.path === '/' ? `${SITE}/)` : `${SITE}${r.path})`)
+  })
+
   it('404는 noindex', () => {
     expect(readFileSync('dist/404.html', 'utf8')).toContain('<meta name="robots" content="noindex" />')
   })
