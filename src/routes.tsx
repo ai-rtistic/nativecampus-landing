@@ -20,8 +20,8 @@ export type Route = HeadInfo & { render: () => ReactElement }
 
 const home: Route = {
   path: '/',
-  title: 'AI 기업교육 — 회사 업무에 맞춰 짜는 커리큘럼 | native campus',
-  description: '6,000명 이상이 수료한 AI 기업교육. 가르칠 현업 강사가 귀사 업무에 맞춰 커리큘럼을 짜고, 회사 업무를 본뜬 예제로 실습합니다. 전 직원·신입·직무·리더·프로젝트형.',
+  title: 'AI 기업교육 — 회사 업무에 맞춘 커리큘럼 | native campus',
+  description: '6,000명 이상이 수료한 AI 기업교육. 가르칠 현업 강사가 귀사 업무에 맞춰 커리큘럼을 설계하고, 회사 업무를 본뜬 예제로 실습합니다. 전 직원·신입·직무·리더·프로젝트형.',
   jsonLd: [faqLd(faq.items)],
   render: () => <Home />,
 }

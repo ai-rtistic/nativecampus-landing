@@ -1,6 +1,6 @@
 import { how } from '../content/home'
 
-/** 짜는 방식 — '중간 단계가 없다'를 설명하지 않고 그림으로: 보통의 흐름은 지우고, 담당자와 가르칠 강사를 바로 잇는다 */
+/** 설계 방식 — '중간 단계가 없다'를 설명하지 않고 그림으로: 보통의 흐름은 지우고, 담당자와 가르칠 강사를 바로 잇는다 */
 export function HowFlow() {
   return (
     <section className="stage section how" aria-labelledby="how-title">
