@@ -13,10 +13,12 @@ const files = readdirSync('src', { recursive: true })
 /** 주석을 지운 원문 — 줄 주석과 블록 주석(JSX 주석 포함) */
 const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1')
 
+/** 금지어가 들어간 고유명사 — 회사 이름은 바꾸지 않는다 */
+const PROPER = ['한화솔루션']
 const BANNED = ['원어민', '회화', '네이티브 스피커', '혁신적', '최고의', '대행', '솔루션', '에이전시']
 
 export function violations(src: string): string[] {
-  const text = stripComments(src)
+  const text = PROPER.reduce((t, p) => t.split(p).join(''), stripComments(src))
   const found: string[] = []
   if (/Native\s?[Cc]ampus|Native\s?[Cc]ompany|NATIVE/.test(text)) found.push('대문자 Native')
   for (const w of BANNED) if (text.includes(w)) found.push(`금지어 ${w}`)
@@ -31,6 +33,7 @@ describe('표기 검사', () => {
     expect(violations("const t = '최고의 솔루션 🚀'")).toEqual(['금지어 최고의', '금지어 솔루션', '이모지'])
     expect(violations("// 대행 금지 주석은 괜찮다\nif (a !== b && !c) {}")).toEqual([])
     expect(violations("const c = '© 2026 네이티브컴퍼니'")).toEqual([])
+    expect(violations("const c = '한화솔루션 사례'")).toEqual([])
   })
 
   it.each(files)('%s', (file) => {

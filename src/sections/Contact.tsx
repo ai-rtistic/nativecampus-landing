@@ -1,0 +1,106 @@
+import { useEffect, useRef, useState } from 'react'
+import { contact as copy } from '../content/home'
+import { buildNote, submitInquiry, type Inquiry } from '../lib/inquiry'
+import { formatDays } from '../lib/availability'
+import type { Carry } from './QuoteCalendar'
+
+type Status = 'idle' | 'sending' | 'sent' | 'not-connected' | 'failed'
+
+/** 마지막으로 누른 data-cta 버튼 — 어느 버튼에서 문의가 왔는지 숨은 칸에 남긴다 */
+function useLastCta() {
+  const ref = useRef('direct')
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const el = (e.target as Element | null)?.closest('[data-cta]')
+      if (el) ref.current = el.getAttribute('data-cta') ?? 'direct'
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [])
+  return ref
+}
+
+export function Contact({ carry }: { carry: Carry | null }) {
+  const [f, setF] = useState({ company: '', name: '', email: '', size: '', when: '', note: '' })
+  const [agree, setAgree] = useState(false)
+  const [status, setStatus] = useState<Status>('idle')
+  const cta = useLastCta()
+
+  useEffect(() => {
+    if (!carry) return
+    setF((prev) => ({
+      ...prev,
+      size: carry.quote ? `${carry.quote.headcount}명` : prev.size,
+      when: carry.days.length > 0 ? formatDays(carry.days) : carry.manual || prev.when,
+    }))
+  }, [carry])
+
+  const set = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF({ ...f, [k]: e.target.value })
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    setStatus('sending')
+    const data: Inquiry = {
+      ...f,
+      note: buildNote(f.note, carry?.quote ?? null, carry?.days ?? []),
+      source: `${location.pathname} · ${cta.current}`,
+    }
+    setStatus(await submitInquiry(data))
+  }
+
+  const message = status === 'sent' ? copy.sent : status === 'not-connected' ? copy.notConnected : status === 'failed' ? copy.failed : ''
+
+  return (
+    <section id="contact" className="stage section contact" aria-labelledby="contact-title">
+      <div className="wrap">
+        <div className="stage-scene__in reveal contact__head">
+          <h2 id="contact-title" className="stage-title">
+            {copy.title}
+          </h2>
+          <p className="stage-sub">{copy.sub}</p>
+        </div>
+        <form className="contact__form" onSubmit={onSubmit}>
+          {carry?.quote ? <p className="body-sm contact__carried">{copy.carried}</p> : null}
+          <div className="contact__grid">
+            <Field label={copy.fields.company} placeholder={copy.placeholders.company} value={f.company} onChange={set('company')} required autoComplete="organization" />
+            <Field label={copy.fields.name} placeholder={copy.placeholders.name} value={f.name} onChange={set('name')} required autoComplete="name" />
+            <Field label={copy.fields.email} placeholder={copy.placeholders.email} value={f.email} onChange={set('email')} required type="email" autoComplete="email" />
+            <Field label={copy.fields.size} placeholder={copy.placeholders.size} value={f.size} onChange={set('size')} />
+            <Field label={copy.fields.when} placeholder={copy.placeholders.when} value={f.when} onChange={set('when')} />
+          </div>
+          <label className="field">
+            <span>{copy.fields.note}</span>
+            <textarea className="input" value={f.note} onChange={set('note')} placeholder={copy.placeholders.note} required />
+          </label>
+          <label className="consent body-sm">
+            <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} required />
+            <span>
+              {copy.consent} <a href="/privacy">{copy.privacy}</a>
+            </span>
+          </label>
+          <div className="contact__actions">
+            <button className="nc-btn nc-btn--primary" type="submit" disabled={status === 'sending'}>
+              {status === 'sending' ? copy.sending : copy.submit}
+            </button>
+            <p className={`body-sm contact__status contact__status--${status}`} role="status">
+              {message}
+            </p>
+          </div>
+        </form>
+      </div>
+    </section>
+  )
+}
+
+function Field(props: { label: string; value: string; onChange: (e: React.ChangeEvent<HTMLInputElement>) => void; placeholder?: string; required?: boolean; type?: string; autoComplete?: string }) {
+  const { label, ...rest } = props
+  return (
+    <label className="field">
+      <span>
+        {label}
+        {props.required ? '' : ' (선택)'}
+      </span>
+      <input className="input" type={props.type ?? 'text'} {...rest} />
+    </label>
+  )
+}
