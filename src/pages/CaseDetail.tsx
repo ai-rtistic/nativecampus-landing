@@ -129,7 +129,7 @@ export function CaseDetail({ c }: { c: Case }) {
         </section>
       </article>
 
-      <CtaBand title="비슷한 교육이 필요하신가요." sub="이 사례를 짠 강사가 직접 상담합니다." cta={`case-${c.slug}`} />
+      <CtaBand title="비슷한 교육이 필요하신가요." sub="대상과 업무를 알려 주시면, 귀사에 맞춰 짜서 답합니다." cta={`case-${c.slug}`} />
 
       <section className="section section--soft" aria-labelledby="related-title">
         <div className="wrap">

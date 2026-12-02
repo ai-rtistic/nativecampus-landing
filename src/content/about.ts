@@ -9,8 +9,8 @@ export const about = {
   role: 'native campus 대표 · 메인 강사',
   jobTitle: '네이티브컴퍼니 대표 — 기업 AI 교육',
   photo: '/images/lee-jaejun.jpg',
-  h1: '상담하는 사람이, 가르칩니다.',
-  lede: 'AI를 연구하던 사람이 이제 회사에서 AI를 쓰는 법을 가르칩니다. 담당자와 처음 이야기하는 사람도, 커리큘럼을 짜는 사람도, 강의실에 서는 사람도 같은 사람입니다.',
+  h1: '연구하던 AI를, 이제 가르칩니다.',
+  lede: 'NLP와 멀티모달 AI를 연구했습니다. 2025~2026년에는 기업·기관 50곳 이상에서 임직원에게 AI를 쓰는 법을 가르쳤습니다.',
   career: [
     { period: '현재', org: '네이티브컴퍼니 대표', detail: '기업 AI 교육' },
     { period: '전', org: '제네시스랩 AI 기술 연구원', detail: 'NLP · 멀티모달 AI 연구' },

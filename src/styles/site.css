@@ -360,7 +360,7 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 @media (max-width: 960px) { .ledger__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .ledger__grid { grid-template-columns: 1fr; } }
 
-/* 설계 방식 — 고정된 화면에서 중간 단계가 지워지며 접힌다 */
+/* 수업 방식 — 고정된 화면에서 중간 단계(교재 예제, 혼자 옮기기)가 지워지며 접힌다 */
 .how { --p: 1; }
 .fx .how { --p: 0; }
 .pin__in { padding: var(--space-12) 0; }

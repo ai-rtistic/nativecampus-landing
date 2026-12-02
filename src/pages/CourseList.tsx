@@ -6,7 +6,7 @@ import { CATALOG } from '../data/catalog'
 
 export const courseListCopy = {
   title: 'AI 기업교육 과정 — 대상별·주제별 커리큘럼 | native campus',
-  description: '전 직원, 신입, 직무별, 리더, 프로젝트형 AI 교육과 AI 에이전트·클로드·챗GPT·바이브코딩 교육. 현업 강사가 귀사 업무에 맞춰 직접 다시 짜는 출발점입니다.',
+  description: '전 직원, 신입, 직무별, 리더, 프로젝트형 AI 교육과 AI 에이전트·클로드·챗GPT·바이브코딩 교육. 귀사 업무에 맞춰 다시 짜는 출발점입니다.',
   h1: '과정표는 메뉴가 아닙니다.',
   lede: '출발점입니다. 누구를 가르칠지, 어떤 도구를 쓸지에서 시작해 귀사에 맞게 다시 짭니다.',
 }
@@ -57,7 +57,7 @@ export function CourseList() {
           </div>
         </div>
       </section>
-      <CtaBand title="어디서 시작할지 모르셔도 됩니다." sub="대상과 업무를 알려 주시면, 강사가 직접 짭니다." cta="courses" />
+      <CtaBand title="어디서 시작할지 모르셔도 됩니다." sub="대상과 업무를 알려 주시면, 귀사에 맞춰 짜서 답합니다." cta="courses" />
     </Page>
   )
 }

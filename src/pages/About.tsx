@@ -77,7 +77,7 @@ export function About() {
         </div>
       </section>
 
-      <CtaBand title="직접 이야기해 보세요." sub="가르칠 강사가 직접 답합니다." cta="about" />
+      <CtaBand title="직접 이야기해 보세요." sub="대상과 업무를 알려 주시면, 귀사에 맞춰 짜서 답합니다." cta="about" />
     </Page>
   )
 }

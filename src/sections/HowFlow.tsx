@@ -2,8 +2,8 @@ import { how } from '../content/home'
 import { TypeOnScroll } from '../components/TypeOnScroll'
 
 /**
- * 설계 방식 — 화면이 고정된 채 스크롤하면 가운데 단계(교육 업체, 영업 담당)가 지워지며 접히고,
- * 담당자와 가르칠 강사가 바로 만난다 (data-fx="pin"). 설명하지 않고 보여 준다.
+ * 수업 방식 — 화면이 고정된 채 스크롤하면 가운데 단계(교재 예제, 혼자 옮기기)가 지워지며 접히고,
+ * 수업이 바로 내 업무로 이어진다 (data-fx="pin"). 설명하지 않고 보여 준다.
  */
 export function HowFlow() {
   return (
@@ -14,7 +14,7 @@ export function HowFlow() {
           <h2 id="how-title" className="stage-title">
             {how.title}
           </h2>
-          <div className="flow" role="img" aria-label={`보통은 ${how.from}와 ${how.to} 사이에 ${how.gone.join('·')}가 있습니다. 여기서는 ${how.to}가 직접 듣고 설계합니다`}>
+          <div className="flow" role="img" aria-label={how.aria}>
             <span className="flow__node">{how.from}</span>
             {how.gone.map((g, i) => (
               <span key={g} className={`flow__mid flow__mid--${i}`}>
