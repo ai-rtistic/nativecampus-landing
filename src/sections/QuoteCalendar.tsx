@@ -37,7 +37,7 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
   }
 
   return (
-    <section id="quote" className="section" aria-labelledby="quote-title">
+    <section id="quote" className="section section--soft" aria-labelledby="quote-title">
       <div className="wrap spec">
         <div className="spec__head">
           <p className="eyebrow">{copy.eyebrow}</p>

@@ -19,6 +19,15 @@ export function progressOf(mode: FxMode, rect: { top: number; height: number }, 
   return clamp01((vh * 0.75 - rect.top) / (vh * 0.5))
 }
 
+/**
+ * 고정하지 않는 화면(폰)에서 구역 대신 그 안의 움직이는 부분([data-fx-target])을 잰다 — 대상의 가운데가 화면 85% → 35% 지점을 지나는 동안.
+ * 구역 맨 위로 재면 움직임이 화면 아래에서 끝나 버린다 (2026-12-03 디자인 검토).
+ */
+export function targetProgress(rect: { top: number; height: number }, vh: number): number {
+  const center = rect.top + rect.height / 2
+  return clamp01((vh * 0.85 - center) / (vh * 0.5))
+}
+
 /** 구역 안 첫 칸이 실제로 화면에 고정(sticky)되는가 — 폰과 낮은 화면에서는 고정하지 않는다 */
 const isPinned = (el: HTMLElement) => {
   const inner = el.firstElementChild
@@ -38,7 +47,10 @@ export function startScrollFx(): () => void {
       const r = el.getBoundingClientRect()
       // 화면에서 멀리 떨어진 구역은 건너뛴다
       if (r.bottom < -vh || r.top > vh * 2) continue
-      el.style.setProperty('--p', progressOf(el.dataset.fx as FxMode, r, vh, pinned.get(el)).toFixed(4))
+      const isPin = pinned.get(el)
+      const target = !isPin && el.dataset.fxTarget ? el.querySelector<HTMLElement>(el.dataset.fxTarget) : null
+      const p = target ? targetProgress(target.getBoundingClientRect(), vh) : progressOf(el.dataset.fx as FxMode, r, vh, isPin)
+      el.style.setProperty('--p', p.toFixed(4))
     }
   }
   const schedule = () => {

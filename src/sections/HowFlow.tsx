@@ -6,7 +6,7 @@ import { how } from '../content/home'
  */
 export function HowFlow() {
   return (
-    <section className="pin how" data-fx="pin" aria-labelledby="how-title">
+    <section className="pin how" data-fx="pin" data-fx-target=".flow" aria-labelledby="how-title">
       <div className="pin__in">
         <div className="wrap how__in">
           <p className="stage-label">{how.eyebrow}</p>

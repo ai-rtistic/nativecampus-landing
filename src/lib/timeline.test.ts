@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { markBox, monthCount, yearTicks } from './timeline'
+import { markBox, monthCount, quarterTicks, yearTicks } from './timeline'
 
 const AXIS = { from: '2025-06', to: '2026-12' }
 
@@ -36,5 +36,17 @@ describe('교육 기록 시간축 (달 단위)', () => {
 
   it('축 밖의 달은 축 안으로 잘라 넣는다', () => {
     expect(markBox({ at: '2024-01' }, AXIS).left).toBe(0)
+  })
+})
+
+describe('분기 눈금', () => {
+  it('1월은 해 눈금이 맡고, 4·7·10월에만 달 이름을 단다', () => {
+    expect(quarterTicks(AXIS)).toEqual([
+      { label: '7월', left: (1 / 19) * 100 },
+      { label: '10월', left: (4 / 19) * 100 },
+      { label: '4월', left: (10 / 19) * 100 },
+      { label: '7월', left: (13 / 19) * 100 },
+      { label: '10월', left: (16 / 19) * 100 },
+    ])
   })
 })

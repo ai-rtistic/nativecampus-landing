@@ -29,3 +29,14 @@ export function yearTicks(axis: Axis): { year: number; left: number }[] {
   }
   return ticks
 }
+
+/** 4·7·10월 눈금 — 1월 자리는 해 눈금(yearTicks)이 맡는다 */
+export function quarterTicks(axis: Axis): { label: string; left: number }[] {
+  const n = monthCount(axis)
+  const out: { label: string; left: number }[] = []
+  for (let i = 0; i < n; i++) {
+    const m = ((index(axis.from) + i) % 12) + 1
+    if (m === 4 || m === 7 || m === 10) out.push({ label: `${m}월`, left: (i / n) * 100 })
+  }
+  return out
+}

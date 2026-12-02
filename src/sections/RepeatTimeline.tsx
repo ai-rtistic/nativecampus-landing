@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { why } from '../content/home'
-import { markBox, monthCount, yearTicks } from '../lib/timeline'
+import { markBox, monthCount, quarterTicks, yearTicks } from '../lib/timeline'
 
 /**
  * 다시 부른 기록 — 같은 시간축 위에 회사별로 교육한 달을 그린다. 스크롤하면 왼쪽부터 채워진다(data-fx="through").
@@ -25,6 +25,11 @@ export function RepeatTimeline() {
               {ticks.map((t) => (
                 <span key={t.year} style={{ left: `${t.left}%` }}>
                   {t.year}
+                </span>
+              ))}
+              {quarterTicks(repeat.axis).map((q) => (
+                <span key={q.left} className="tl__q" style={{ left: `${q.left}%` }}>
+                  {q.label}
                 </span>
               ))}
             </div>

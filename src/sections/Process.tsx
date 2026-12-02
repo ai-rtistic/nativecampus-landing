@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { process } from '../content/home'
 
 /** 진행 순서 — 문의부터 교육까지. 스크롤하면 선이 채워진다 (data-fx="through") */
@@ -14,7 +15,7 @@ export function Process() {
         </div>
         <ol className="steps">
           {process.steps.map((s, i) => (
-            <li key={s.t} className="steps__item">
+            <li key={s.t} className="steps__item" style={{ '--i': i / process.steps.length } as CSSProperties}>
               <span className="steps__n">{i + 1}</span>
               <span className="steps__t">{s.t}</span>
               <span className="body-sm muted">{s.d}</span>

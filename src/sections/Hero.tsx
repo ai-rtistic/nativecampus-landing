@@ -5,6 +5,8 @@ import { TypedWord } from '../components/TypedWord'
  * 첫 화면 — 커서가 문구를 썼다 지웠다 하고(로고의 커서), 'AI 기업교육.'은 고정 → 사양 줄 → 제품 사진(수강생이 만든 도구 화면).
  * 글자는 차례로 떠오르고, 스크롤하면 화면 세 장이 벌어지며 커진다(--p, data-fx="exit").
  */
+const LONGEST = hero.typed.reduce((a, b) => (b.length > a.length ? b : a))
+
 export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title" data-fx="exit">
@@ -12,7 +14,14 @@ export function Hero() {
         <p className="hero__label rise rise--1">{hero.label}</p>
         <h1 id="hero-title" className="hero__title rise rise--2" aria-label={`${hero.typed[0]} ${hero.fixed}`}>
           <span className="hero__typed" aria-hidden="true">
-            <TypedWord words={hero.typed} />
+            {/* 가장 긴 문구만큼 자리를 잡아 둔다 — 글자가 늘고 줄어도 줄이 좌우로 흔들리지 않게 (디자인 검토) */}
+            <span className="hero__sizer">
+              {LONGEST}
+              <span className="cursor-i" />
+            </span>
+            <span className="hero__live">
+              <TypedWord words={hero.typed} />
+            </span>
           </span>
           <span className="hero__fixed" aria-hidden="true">
             {hero.fixed}

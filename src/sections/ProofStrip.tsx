@@ -1,12 +1,19 @@
+import type { CSSProperties } from 'react'
 import { proof } from '../content/home'
 
-/** 근거 줄 — 고객사 로고가 한 줄로 천천히 흐른다. 움직임 줄이기면 멈춘 격자로 보인다 */
+/**
+ * 로고 높이 — 가로로 긴 로고는 낮게, 네모난 로고는 높게 해서 눈에 보이는 크기를 맞춘다 (면적을 맞추는 쪽으로 기운 지수).
+ * 결과는 px 단위 없는 숫자이고, CSS가 --u(화면별 배율)를 곱한다.
+ */
+const logoHeight = (w: number, h: number) => Math.round(52 * (w / h) ** -0.47 * 10) / 10
+
+/** 근거 줄 — 넓은 화면에서는 멈춘 격자, 좁은 화면에서는 한 줄로 천천히 흐른다. 움직임 줄이기면 어디서나 멈춘 격자 */
 export function ProofStrip() {
   const row = (hidden: boolean) => (
     <ul className="marquee__row" aria-hidden={hidden || undefined}>
       {proof.logos.map((l) => (
-        <li key={l.file}>
-          <img src={`/images/logos/${l.file}`} alt={hidden ? '' : l.name} width={500} height={300} loading="lazy" />
+        <li key={l.file} style={{ '--lh': logoHeight(l.w, l.h), '--la': (l.w / l.h).toFixed(3) } as CSSProperties}>
+          <img src={`/images/logos/${l.file}`} alt={hidden ? '' : l.name} width={l.w} height={l.h} loading="lazy" />
         </li>
       ))}
     </ul>

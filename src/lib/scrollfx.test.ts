@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { progressOf } from './scrollfx'
+import { progressOf, targetProgress } from './scrollfx'
 
 const VH = 800
 
@@ -35,5 +35,18 @@ describe('스크롤 진행률 (0~1)', () => {
       const p = progressOf(mode, { top: 0, height: 0 }, VH, true)
       expect(Number.isFinite(p)).toBe(true)
     }
+  })
+})
+
+describe('targetProgress — 고정하지 않는 화면(폰)에서 움직이는 부분 자체가 화면 가운데를 지날 때', () => {
+  const vh = 800
+  it('대상의 가운데가 화면 85% 지점에 오면 0, 35% 지점에 오면 1', () => {
+    expect(targetProgress({ top: 0.85 * vh - 50, height: 100 }, vh)).toBe(0)
+    expect(targetProgress({ top: 0.35 * vh - 50, height: 100 }, vh)).toBe(1)
+    expect(targetProgress({ top: 0.6 * vh - 50, height: 100 }, vh)).toBeCloseTo(0.5)
+  })
+  it('범위 밖은 0과 1로 자른다', () => {
+    expect(targetProgress({ top: 2000, height: 100 }, vh)).toBe(0)
+    expect(targetProgress({ top: -2000, height: 100 }, vh)).toBe(1)
   })
 })

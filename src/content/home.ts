@@ -18,15 +18,16 @@ export const hero = {
   primary: { label: '커리큘럼 상담하기', href: '#contact' },
   secondary: { label: '견적 바로 보기', href: '#quote' },
   /** 제품 사진 — 수강생이 교육에서 만든 도구의 예시 화면(가짜 데이터). 가운데가 앞 */
+  /** 브랜드 색(흑백 + 파랑)에 맞는 화면만 고른다 — 가운데가 앞. 화면마다 오른쪽 위에 '예시 화면 · 이름과 숫자는 가상' 표시가 박혀 있다 */
   shots: [
-    { src: '/images/made/naverpay.webp', alt: '문서를 근거로 답하는 사내 규정 도우미 예시 화면' },
-    { src: '/images/made/hanwha-solutions.webp', alt: '월간 판매 실적과 운송 단가를 보여 주는 대시보드 예시 화면' },
-    { src: '/images/made/sk-es.webp', alt: '설비 도면을 근거로 답하는 AI 설비 엔지니어 예시 화면' },
+    { src: '/images/made/bank-of-korea.webp', alt: '데이터를 모아 집계하는 터미널 자동화 예시 화면' },
+    { src: '/images/made/samsung-ds.webp', alt: '계약 만료를 미리 알려 주는 대시보드 예시 화면' },
+    { src: '/images/made/nexon-korea.webp', alt: '오늘의 지표를 한 화면에 모은 대시보드 예시 화면' },
   ],
   shotNote: '수강생이 교육에서 만든 도구의 예시 화면입니다. 이름과 숫자는 가상입니다.',
 }
 
-/** 근거 줄 — 숫자는 유쳐 content.ts stats(오너 확인), 로고는 유쳐 고객사 로고(대기업·기관) */
+/** 근거 줄 — 숫자는 유쳐 content.ts stats(오너 확인), 로고는 유쳐 고객사 로고(대기업·기관). 로고 파일은 여백을 잘라 냈고 w·h는 그 크기다 */
 export const proof = {
   stats: [
     { n: '6,000명+', label: '교육생 수료' },
@@ -34,18 +35,18 @@ export const proof = {
     { n: '50곳+', label: '함께한 기업·기관' },
   ],
   logos: [
-    { file: 'logo-01.png', name: 'SK' },
-    { file: 'logo-04.png', name: '삼성' },
-    { file: 'logo-02.png', name: '현대' },
-    { file: 'logo-11.png', name: '한화' },
-    { file: 'logo-13.png', name: '카카오' },
-    { file: 'logo-14.png', name: 'NC' },
-    { file: 'logo-08.png', name: '미래에셋' },
-    { file: 'logo-10.png', name: '아모레퍼시픽' },
-    { file: 'logo-03.png', name: 'KBS' },
-    { file: 'logo-12.png', name: '동국제약' },
-    { file: 'logo-06.png', name: '한국농어촌공사' },
-    { file: 'logo-09.png', name: '연세대학교' },
+    { file: 'logo-01.png', name: 'SK', w: 344, h: 270 },
+    { file: 'logo-04.png', name: '삼성', w: 457, h: 71 },
+    { file: 'logo-02.png', name: '현대', w: 459, h: 70 },
+    { file: 'logo-11.png', name: '한화', w: 436, h: 121 },
+    { file: 'logo-13.png', name: '카카오', w: 429, h: 132 },
+    { file: 'logo-14.png', name: 'NC', w: 270, h: 146 },
+    { file: 'logo-08.png', name: '미래에셋', w: 458, h: 108 },
+    { file: 'logo-10.png', name: '아모레퍼시픽', w: 429, h: 44 },
+    { file: 'logo-03.png', name: 'KBS', w: 431, h: 143 },
+    { file: 'logo-12.png', name: '동국제약', w: 410, h: 150 },
+    { file: 'logo-06.png', name: '한국농어촌공사', w: 337, h: 249 },
+    { file: 'logo-09.png', name: '연세대학교', w: 460, h: 133 },
   ],
 }
 
@@ -89,7 +90,7 @@ export const why = {
    * 사진은 유쳐 public/assets/cases/case-1~3 (실제 현장). 사진에 회사 이름을 붙이지 않는다 — 업종 꼬리표만.
    */
   scenes: [
-    { src: '/images/field/field-2.webp', tag: '제조 · 대기업', big: '50곳 이상', line: '2025~2026년, 기업과 기관이 교육을 맡겼습니다.' },
+    { src: '/images/field/field-2.webp', pos: '50% 72%', tag: '제조 · 대기업', big: '50곳 이상', line: '2025~2026년, 기업과 기관이 교육을 맡겼습니다.' },
     { src: '/images/field/field-1.webp', tag: 'IT · 핀테크', big: '6,000명', line: '이 자리에 앉아 자기 업무로 실습했습니다.' },
     { src: '/images/field/field-3.webp', tag: '금융 · 공공', big: '4.8 / 5', line: '수료한 사람들이 준 평균 만족도입니다.' },
   ],
@@ -126,8 +127,12 @@ export const why = {
     ],
     more: '사례 9편 모두 보기',
   },
-  /** 지금까지 한 교육 — 회사와 교육 종류가 한 줄씩 흐른다 */
-  ledgerTitle: '전 직원부터 임원까지. 신입부터 프로젝트까지.',
+  /**
+   * 맡긴 곳과 한 교육 — 흐르는 띠 대신 멈춘 목록(2026-12-03 HR 관점 검토: 품의서의 '주요 수행 실적'으로 옮겨 적을 수 있어야 한다).
+   * 사례 글이 있는 회사는 사례로 이어진다.
+   */
+  ledgerTitle: '맡긴 곳과 한 교육.',
+  ledgerSub: '2025~2026년. 전 직원부터 임원까지, 신입부터 프로젝트까지.',
   ledger: [
     ['삼성전자 DS', 'Staff 직무 생성형 AI 실무'],
     ['한국은행', '신입 행원 데이터 분석'],
