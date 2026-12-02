@@ -314,3 +314,6 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 .finale__sub { color: var(--native-blue); font-size: clamp(28px, 4.4vw, 56px); font-weight: 650; letter-spacing: -.035em; line-height: 1.1; max-width: none; }
 .field-photos .caption, .nc-tile--photo .nc-tile__tag { background: color-mix(in srgb, var(--stage) 62%, transparent); color: var(--on-stage); padding: 4px 10px; border-radius: var(--radius-pill); }
 @media (max-width: 600px) { .proof__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); } .proof__n { font-size: 24px; } }
+.proof__title { text-align: center; }
+.proof__logos { margin-top: var(--space-3); }
+.hero__sub--spec { font-variant-numeric: tabular-nums; }

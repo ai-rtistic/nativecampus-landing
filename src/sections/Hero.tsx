@@ -7,7 +7,12 @@ export function Hero() {
       <div className="wrap hero__text">
         <p className="hero__label">{hero.label}</p>
         <h1 id="hero-title" className="hero__title">
-          {hero.title}
+          {hero.title.map((line, i) => (
+            <span key={line}>
+              {i > 0 ? <br /> : null}
+              {line}
+            </span>
+          ))}
           <span className="nc-cursor nc-cursor--once" aria-hidden="true" />
         </h1>
         <p className="hero__sub">{hero.sub}</p>

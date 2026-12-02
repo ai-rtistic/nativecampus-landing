@@ -1,18 +1,11 @@
 import { proof } from '../content/home'
 
-/** 근거 줄 — '검증된'의 근거: 숫자 셋과 고객사 로고 */
+/** 근거 줄 — 고객사 로고 (숫자는 첫 화면 사양 줄로 올라갔다) */
 export function ProofStrip() {
   return (
     <section className="proof" aria-label="함께한 회사와 숫자">
       <div className="wrap">
-        <ul className="proof__stats">
-          {proof.stats.map((s) => (
-            <li key={s.label}>
-              <span className="proof__n">{s.n}</span>
-              <span className="caption muted">{s.label}</span>
-            </li>
-          ))}
-        </ul>
+        <p className="caption muted proof__title">함께한 기업·기관</p>
         <ul className="proof__logos">
           {proof.logos.map((l) => (
             <li key={l.file}>
