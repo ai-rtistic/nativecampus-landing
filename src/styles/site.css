@@ -310,14 +310,14 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 @media (max-width: 720px) { .hero__shot--1 { transform: scale(calc(1 + var(--p) * .06)); } }
 
 /* 근거 줄 — 로고가 한 줄로 흐른다 */
-.proof { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: var(--space-4) 0 var(--space-3); }
+.proof { background: var(--surface-soft); padding: var(--space-6) 0; }
 .proof__title { text-align: center; margin-bottom: var(--space-1); }
 .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee__track { display: flex; width: max-content; animation: marquee 44s linear infinite; }
 .marquee:hover .marquee__track { animation-play-state: paused; }
 .marquee__row { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex: none; }
 .marquee__row li { flex: none; width: clamp(120px, 13vw, 176px); margin-right: clamp(28px, 4vw, 64px); }
-.marquee__row img { width: 100%; height: auto; display: block; filter: grayscale(1); opacity: .62; }
+.marquee__row img { width: 100%; height: auto; display: block; filter: grayscale(1); opacity: .7; mix-blend-mode: multiply; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .marquee { mask-image: none; -webkit-mask-image: none; }
@@ -333,25 +333,12 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 /* 문장이 화면을 지나는 동안(대략 진행률 .16~.5) 단어 n개가 차례로 켜진다 */
 .words__w { opacity: calc(.16 + .84 * clamp(0, (var(--p) - .16) / .34 * (var(--n) + 2) - var(--i), 1)); }
 
-/* 왜 검증됐는가 */
-.why { padding-bottom: 0; }
-.why__bento { margin-top: var(--space-8); }
-.why .nc-tile:not(.nc-tile--stage):not(.nc-tile--blue) { background: var(--surface-soft); }
-.why__big { margin: auto 0 0; font-size: clamp(56px, 8vw, 104px); font-weight: 650; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
-.why__n { margin: auto 0 0; font-size: clamp(36px, 4.6vw, 56px); font-weight: 650; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-.why__chips { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--space-2) 0 0; }
-.why__chips span { font-size: 14px; padding: 5px 12px; border-radius: var(--radius-pill); border: 1px solid color-mix(in srgb, var(--on-stage) 24%, transparent); }
-.again { list-style: none; margin: var(--space-2) 0 0; padding: 0; border-top: 1px solid var(--line); }
-.again a { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); column-gap: var(--space-2); align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
-.again__fact { grid-row: span 2; font-size: 26px; font-weight: 650; letter-spacing: -.03em; color: var(--native-blue); }
-.again__co { font-weight: 600; }
-.again a:hover .again__co { text-decoration: underline; text-underline-offset: 3px; }
-.ledger { padding: var(--space-12) 0; display: grid; gap: var(--space-2); }
+.ledger { padding: var(--space-12) 0; display: grid; gap: var(--space-2); background: var(--surface-soft); }
 .ledger__title { margin-bottom: var(--space-3); }
 .ledger__row .marquee__track { animation-duration: 70s; }
 .ledger__row--1 .marquee__track { animation-direction: reverse; animation-duration: 84s; }
 .ledger__list { list-style: none; margin: 0; padding: 0; display: flex; flex: none; }
-.ledger__list li { flex: none; display: flex; align-items: baseline; gap: 10px; margin-right: 12px; padding: 14px 22px; border-radius: var(--radius-pill); background: var(--surface-soft); white-space: nowrap; }
+.ledger__list li { flex: none; display: flex; align-items: baseline; gap: 10px; margin-right: 12px; padding: 14px 22px; border-radius: var(--radius-pill); background: var(--surface-raised); white-space: nowrap; }
 .ledger__list b { font-size: 17px; font-weight: 650; }
 .ledger__list span { font-size: 15px; color: var(--ink-muted); }
 @media (prefers-reduced-motion: reduce) { .ledger__list { flex-wrap: wrap; gap: 8px 0; } .ledger__list[aria-hidden] { display: none; } }
@@ -446,3 +433,57 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .cursor-i { animation: none; } }
 /* 가장 긴 문구('우리 업무에 딱 맞는')가 320px 폰에서도 한 줄에 들어가게 화면 너비에 맞춰 줄인다 */
 .hero__title { font-size: clamp(34px, 11.4vw, 96px); }
+
+/* ══ 왜 검증됐는가 — 증거를 한 장에 하나씩 (2026-12-03) ══ */
+.why-head { padding: var(--space-16) 0 var(--space-12); }
+@media (max-width: 720px) { .why-head { padding: var(--space-12) 0 var(--space-8); } }
+
+/* 사진 장면 — 실제 현장 사진이 스크롤에 맞춰 넘어간다 */
+.shots { --p: 1; background: var(--stage); color: var(--on-stage); }
+.fx .shots { --p: 0; }
+.shots .pin__in { padding: 0; display: grid; gap: 2px; }
+.shots__item { position: relative; margin: 0; overflow: hidden; display: grid; align-items: end; min-height: 70vh; isolation: isolate; }
+.shots__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.shots__item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--stage) 30%, transparent), color-mix(in srgb, var(--stage) 78%, transparent)); }
+.shots__item figcaption { position: relative; z-index: 1; padding-block: var(--space-12); display: grid; gap: var(--space-1); box-sizing: border-box; }
+.shots__big { font-size: clamp(64px, 13vw, 176px); font-weight: 650; letter-spacing: -.05em; line-height: .95; font-variant-numeric: tabular-nums; }
+.shots__line { font-size: clamp(19px, 2.4vw, 30px); font-weight: 500; letter-spacing: -.02em; max-width: 22em; }
+.shots__tag { color: var(--on-stage-muted); margin-top: var(--space-2); }
+/* 고정 장면: 사진을 겹쳐 놓고, 진행률에 따라 다음 사진이 위로 떠오른다 (첫 사진은 바탕) */
+.fx .pin--always { height: calc(var(--n) * 100vh); }
+.fx .pin--always .pin__in { position: sticky; top: 0; height: 100vh; height: 100svh; display: block; overflow: hidden; }
+.fx .shots__item { position: absolute; inset: 0; min-height: 0; --t: calc(var(--p) * (var(--n) - 1)); opacity: clamp(0, (var(--t) - var(--k) + .72) / .44, 1); }
+.fx .shots__item img { transform: scale(calc(1.02 + .06 * clamp(0, var(--t) - var(--k) + 1, 2))); }
+/* 글자: 앞 사진의 글자가 먼저 사라지고(다음 사진이 떠오르기 전), 다음 글자는 사진이 자리 잡은 뒤에 올라온다 */
+.fx .shots__item figcaption {
+  --in: clamp(0, (var(--t) - var(--k) + .42) / .3, 1);
+  --out: clamp(0, (var(--t) - var(--k) - .08) / .26, 1);
+  opacity: calc(var(--in) * (1 - var(--out)));
+  transform: translateY(calc((1 - var(--in)) * 40px - var(--out) * 24px));
+}
+.fx .shots__item:last-child figcaption { --out: 0; }
+
+/* 다시 부른 기록 — 같은 시간축 위의 달력 */
+.repeat { --p: 1; --fill: clamp(0, (var(--p) - .2) / .32, 1); }
+.fx .repeat { --p: 0; }
+.tl { --label: 380px; display: grid; }
+.tl__axis { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); padding-bottom: var(--space-1); border-bottom: 1px solid var(--line); }
+.tl__years { position: relative; height: 22px; font-size: 13px; font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.tl__years span { position: absolute; top: 0; }
+.tl__row { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); align-items: center; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; }
+.tl__label { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); column-gap: var(--space-2); align-items: baseline; padding-right: var(--space-3); }
+.tl__fact { grid-row: span 2; font-size: 28px; font-weight: 650; letter-spacing: -.03em; color: var(--native-blue); }
+.tl__co { font-weight: 600; }
+.tl__row:hover .tl__co { text-decoration: underline; text-underline-offset: 3px; }
+/* 달 칸 눈금 위에 교육한 달을 찍는다. 스크롤하면 왼쪽부터 드러난다 */
+.tl__track { position: relative; height: 28px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / var(--months))); clip-path: inset(0 calc((1 - var(--fill)) * 100%) 0 0); }
+.tl__mark { position: absolute; top: 5px; bottom: 5px; box-sizing: border-box; border-radius: var(--radius-pill); background: var(--native-blue); border: 2px solid var(--surface); }
+.tl__mark--open { border-radius: var(--radius-pill) 0 0 var(--radius-pill); width: auto !important; right: 0; max-width: calc(100% / var(--months) * 3.2); background: linear-gradient(90deg, var(--native-blue) 30%, transparent); border-right: 0; }
+@media (max-width: 860px) {
+  .tl { --label: 0px; }
+  .tl__axis { grid-template-columns: 1fr; }
+  .tl__axis > span:first-child { display: none; }
+  .tl__row { grid-template-columns: 1fr; gap: var(--space-2); }
+  .tl__label { padding-right: 0; }
+}
+.field-stats { margin-top: 0; }

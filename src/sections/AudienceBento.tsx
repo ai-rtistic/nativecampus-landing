@@ -28,10 +28,11 @@ export function AudienceBento() {
         </div>
         <div className="nc-bento">
           {tile(project)}
-          <figure className="nc-tile nc-tile--photo nc-span-2 nc-rows-2">
-            <img src={audiences.photo.src} alt={audiences.photo.alt} loading="lazy" />
-            <figcaption className="nc-tile__tag">{audiences.photo.tag}</figcaption>
-          </figure>
+          <div className="nc-tile nc-tile--stage nc-span-2 nc-rows-2">
+            <span className="nc-tile__tag">{audiences.ops.tag}</span>
+            <p className="nc-tile__big">{audiences.ops.big}</p>
+            <p className="nc-tile__note">{audiences.ops.note}</p>
+          </div>
           {rest.map(tile)}
           <a className="nc-tile nc-tile--stage nc-span-4" href="/courses">
             <span className="nc-tile__tag">과정 전체 보기</span>

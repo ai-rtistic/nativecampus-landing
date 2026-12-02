@@ -1,7 +1,7 @@
 import { field } from '../content/home'
 import { CountUp } from '../components/CountUp'
 
-/** 교육 현장 — 실제 사진(얼굴 가림), 설문 숫자, 원문 후기 */
+/** 수강생이 한 말 — 설문 숫자와 원문 후기 (현장 사진은 '왜 검증됐는가' 장면에 있다) */
 export function Field() {
   const [feature, ...rest] = field.quotes
   return (
@@ -13,14 +13,6 @@ export function Field() {
             {field.title}
           </h2>
         </div>
-        <ul className="field-photos">
-          {field.photos.map((p) => (
-            <li key={p.src}>
-              <img src={p.src} alt={p.alt} width={1600} height={1000} loading="lazy" />
-              <span className="caption">{p.tag}</span>
-            </li>
-          ))}
-        </ul>
         <ul className="field-stats">
           {field.stats.map((s) => (
             <li key={s.label + s.note}>

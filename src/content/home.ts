@@ -66,27 +66,48 @@ export const why = {
   eyebrow: '왜 검증됐다고 말하는가',
   /** 스크롤에 맞춰 단어가 하나씩 진해진다 */
   lines: ['검증은 저희가 하는 말이 아닙니다.', '맡긴 회사들이 남긴 기록입니다.'],
-  trusted: {
-    tag: '맡긴 곳',
-    big: '50곳 이상',
-    note: '2025~2026년 함께한 기업·기관',
-    industries: ['반도체', '금융', '핀테크', '에너지', '게임', '방산', '제약·바이오', '공공'],
-  },
-  again: {
-    tag: '다시 부른 곳',
-    big: '한 번으로 끝나지 않았습니다.',
-    rows: [
-      { company: '삼성전자 DS부문', fact: '14개월', note: '인사에서 Staff 직무로 넓혀 이어진 과정', href: '/cases/samsung-ds' },
-      { company: 'SK E&S', fact: '2년', note: '직원이 만드는 AI 에이전트 프로젝트 멘토링', href: '/cases/sk-es' },
-      { company: '한세실업', fact: '세 번째', note: '같은 실무자들과 이어 온 과정', href: '/cases/hansae' },
-      { company: '네이버페이', fact: '2기', note: '1기에 이어 확대 운영', href: '/cases/naverpay' },
-    ],
-  },
-  numbers: [
-    { n: '6,000명+', label: '교육생 수료' },
-    { n: '4.8 / 5', label: '평균 만족도' },
+  /**
+   * 사진 장면 — 실제 교육 현장 사진(얼굴 가림)이 스크롤에 맞춰 넘어가고, 사진마다 사실 하나.
+   * 사진은 유쳐 public/assets/cases/case-1~3 (실제 현장). 사진에 회사 이름을 붙이지 않는다 — 업종 꼬리표만.
+   */
+  scenes: [
+    { src: '/images/field/field-2.webp', tag: '제조 · 대기업', big: '50곳 이상', line: '2025~2026년, 기업과 기관이 교육을 맡겼습니다.' },
+    { src: '/images/field/field-1.webp', tag: 'IT · 핀테크', big: '6,000명', line: '이 자리에 앉아 자기 업무로 실습했습니다.' },
+    { src: '/images/field/field-3.webp', tag: '금융 · 공공', big: '4.8 / 5', line: '수료한 사람들이 준 평균 만족도입니다.' },
   ],
-  casesTile: { tag: '기록', big: '사례 9편', note: '회사마다 누가, 얼마 동안, 무엇을 만들었는지 적었습니다.', href: '/cases' },
+  sceneNote: '실제 교육 현장입니다. 얼굴과 화면은 가렸습니다.',
+  /**
+   * 다시 부른 기록 — 말 대신 달력. 같은 시간축 위에 회사별로 언제 교육했는지 그린다.
+   * 날짜는 유쳐 cases.ts facts.when과 사례 본문. at: 그 달에 한 교육 · from~to: 이어진 기간 · from만: '…부터'(끝이 원본에 없다).
+   */
+  repeat: {
+    title: '한 번으로 끝나지 않았습니다.',
+    sub: '교육한 달을 그대로 찍었습니다.',
+    axis: { from: '2025-06', to: '2026-12' },
+    rows: [
+      {
+        company: '삼성전자 DS부문', fact: '14개월', href: '/cases/samsung-ds',
+        note: '인사 6개 차수에서 Staff 직무로, 에이전트 과정 7회까지',
+        marks: [{ at: '2025-09' }, { at: '2025-11' }, { at: '2026-02' }, { at: '2026-04' }, { at: '2026-07' }, { at: '2026-09' }, { at: '2026-10' }],
+      },
+      {
+        company: 'SK E&S', fact: '2년', href: '/cases/sk-es',
+        note: '2025년 6월부터, 2026년 4~10월 프로젝트 멘토링',
+        marks: [{ from: '2025-06' }, { from: '2026-04', to: '2026-10' }],
+      },
+      {
+        company: '한세실업', fact: '세 번째', href: '/cases/hansae',
+        note: '2025년 8~10월, 2026년 4월, 2026년 10~12월',
+        marks: [{ from: '2025-08', to: '2025-10' }, { at: '2026-04' }, { from: '2026-10', to: '2026-12' }],
+      },
+      {
+        company: '네이버페이', fact: '2기', href: '/cases/naverpay',
+        note: '1기 2026년 1~2월, 2기 2026년 5~6월',
+        marks: [{ from: '2026-01', to: '2026-02' }, { from: '2026-05', to: '2026-06' }],
+      },
+    ],
+    more: '사례 9편 모두 보기',
+  },
   /** 지금까지 한 교육 — 회사와 교육 종류가 한 줄씩 흐른다 */
   ledgerTitle: '전 직원부터 임원까지. 신입부터 프로젝트까지.',
   ledger: [
@@ -151,18 +172,14 @@ export const audiences = {
     { id: 'job-specific', tag: '직무', big: '부서 일을 예제로.', note: '반나절~1일, 또는 주 1회 4주', href: '/courses/job-specific' },
     { id: 'leaders', tag: '리더', big: '써 본 리더가 정합니다.', note: '2~4시간에서 1일 · 임원·팀장', href: '/courses/leaders' },
   ],
-  photo: { src: '/images/field/field-2.webp', alt: '대기업 교육장에서 직원들이 노트북으로 실습하는 모습(얼굴 가림)', tag: '교육 현장' },
+  /** 운영 조건 한 칸 — 유쳐 FAQ(한 차수 80명까지, 튜터 수) */
+  ops: { tag: '운영', big: '한 차수 80명까지', note: '15명까지 튜터 1명, 35명까지 2명이 실습을 함께 봅니다.' },
 }
 
-/** 교육 현장 — 사진은 실제 현장(얼굴 가림), 숫자·후기는 유쳐 content.ts voices(원문 인용) */
+/** 수강생이 한 말 — 설문 숫자와 후기는 유쳐 content.ts voices(원문 인용). 현장 사진은 '왜 검증됐는가' 장면으로 옮겼다 */
 export const field = {
-  eyebrow: '교육 현장',
+  eyebrow: '수강생이 한 말',
   title: '교육이 끝난 다음 날, 자리에서 쓰고 있었습니다.',
-  photos: [
-    { src: '/images/field/field-1.webp', tag: 'IT · 핀테크', alt: '핀테크 기업 교육 현장(얼굴 가림)' },
-    { src: '/images/field/field-2.webp', tag: '제조 · 대기업', alt: '대기업 교육 현장(얼굴 가림)' },
-    { src: '/images/field/field-3.webp', tag: '금융 · 공공', alt: '금융·공공 기관 교육 현장(얼굴 가림)' },
-  ],
   stats: [
     { n: '100%', label: '교육 만족도', note: '핀테크 기업 개발·코칭 과정 · 2026.06 설문' },
     { n: '100%', label: '동료 추천 의향', note: '핀테크 기업 이론 과정 · 2026.05 설문' },
