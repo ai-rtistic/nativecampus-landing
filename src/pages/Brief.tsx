@@ -85,11 +85,11 @@ export function Brief() {
           <h2 className="brief__h2">{s.courses}</h2>
           <table className="brief__table">
             <tbody>
-              {audiences.tiles.map((t) => (
-                <tr key={t.id}>
-                  <th scope="row">{t.tag}</th>
-                  <td>{t.big}</td>
-                  <td>{t.note}</td>
+              {audiences.courses.map((c) => (
+                <tr key={c.slug}>
+                  <th scope="row">{c.name}</th>
+                  <td>{c.time}</td>
+                  <td>{c.size}</td>
                 </tr>
               ))}
             </tbody>
