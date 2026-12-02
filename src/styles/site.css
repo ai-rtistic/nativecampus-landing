@@ -225,12 +225,13 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 .section-head--center { margin-inline: auto; text-align: center; justify-items: center; }
 
 /* 첫 화면 */
-.hero { padding: var(--space-12) 0 0; text-align: center; overflow: hidden; }
-.hero__text { display: grid; justify-items: center; gap: var(--space-2); }
+.hero { padding: var(--space-12) 0 0; overflow: hidden; }
+/* 글 덩어리 하나: 페이지 가운데에 놓이고, 안의 글은 모두 같은 왼쪽 선에서 시작한다(타이핑해도 흔들리지 않게) */
+.hero__text { display: grid; justify-content: center; justify-items: start; text-align: left; gap: var(--space-2); }
 .hero__label { font-size: clamp(17px, 1.7vw, 22px); font-weight: 600; letter-spacing: -.01em; }
 .hero__title { font-size: clamp(44px, 7.4vw, 96px); font-weight: 650; letter-spacing: -.04em; line-height: 1.02; text-wrap: balance; }
 .hero__sub { font-size: clamp(18px, 2vw, 24px); color: var(--ink-muted); line-height: 1.45; max-width: 28em; text-wrap: balance; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: center; margin-top: var(--space-2); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: flex-start; margin-top: var(--space-2); }
 .hero__shots { position: relative; margin: var(--space-8) auto 0; width: min(1240px, 100%); aspect-ratio: 1240 / 600; }
 .hero__shot { position: absolute; display: block; height: auto; border-radius: 18px; outline: 1px solid var(--line); background: var(--surface); }
 .hero__shot--1 { width: 58%; left: 21%; top: 0; z-index: 2; }
@@ -364,8 +365,8 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 .fx .how { --p: 0; }
 .pin__in { padding: var(--space-12) 0; }
 @media (min-width: 721px) and (min-height: 560px) {
-  .fx .pin { height: 230vh; }
-  .fx .pin.how { height: 190vh; }
+  .fx .pin { height: 200vh; }
+  .fx .pin.how { height: 175vh; }
   .fx .pin__in { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 60px 0 0; display: grid; align-items: center; box-sizing: border-box; overflow: hidden; }
 }
 .how .pin__in { --on-stage: var(--ink); --on-stage-muted: var(--ink-muted); background: var(--surface); color: var(--ink); }
@@ -436,9 +437,6 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 .made-grid .made-card:nth-child(3n) { --d: 2; }
 
 /* 그리고 하나 더 — 파란 문장이 커지며 또렷해진다 */
-.finale { --p: 1; --in: clamp(0, (var(--p) - .16) / .26, 1); }
-.fx .finale { --p: 0; }
-.finale__sub { color: var(--native-blue); font-size: clamp(28px, 4.4vw, 56px); font-weight: 650; letter-spacing: -.035em; line-height: 1.1; max-width: none; opacity: var(--in); transform: scale(calc(.82 + .18 * var(--in))); }
 /* 세 단계가 나오기 전에는 제목과 흐름을 화면 가운데에 둔다 */
 @media (min-width: 721px) and (min-height: 560px) { .fx .how__in { transform: translateY(calc((1 - var(--st)) * 96px)); } }
 

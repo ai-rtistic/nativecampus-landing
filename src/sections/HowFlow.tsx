@@ -1,4 +1,5 @@
 import { how } from '../content/home'
+import { TypeOnScroll } from '../components/TypeOnScroll'
 
 /**
  * 설계 방식 — 화면이 고정된 채 스크롤하면 가운데 단계(교육 업체, 영업 담당)가 지워지며 접히고,
@@ -26,7 +27,7 @@ export function HowFlow() {
           </div>
           <p className="flow__cap">
             <span className="flow__cap--before">{how.capBefore}</span>
-            <span className="flow__cap--after">{how.capAfter}</span>
+            <TypeOnScroll className="flow__cap--after" text={how.capAfter} at={0.6} />
           </p>
           <ol className="statements">
             {how.steps.map((s) => (

@@ -22,7 +22,9 @@ export function Glance() {
         <div className="spec__head">
           <p className="eyebrow">{glance.eyebrow}</p>
           <h2 id="glance-title" className="title">
-            {glance.title}
+            {glance.title[0]}
+            <br />
+            {glance.title[1]}
           </h2>
           <p className="subtitle muted">{glance.sub}</p>
         </div>

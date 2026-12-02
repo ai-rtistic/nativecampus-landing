@@ -164,6 +164,8 @@ export const how = {
   to: '가르칠 강사',
   capBefore: '보통은 짜는 사람과 가르치는 사람이 다릅니다.',
   capAfter: '여기서는 가르칠 강사가 듣고, 짜고, 가르칩니다.',
+  /** 접힌 뒤 커서가 이 문장을 쳐 넣는다 — 조합 중간 글자까지(부분 글꼴용). home.test.ts가 값을 알려 준다 */
+  typedGlyphs: ' ,.ㄱㄴㄷㄹㅅㅇㅉㅊ가강고기느는니다드듣르사서여짜치칠칩',
   steps: [
     { line: '듣습니다.', note: '대상과 직무, 쓰는 도구, 보안 환경을 담당자에게 직접 듣습니다.' },
     { line: '설계합니다.', note: '귀사 업무를 예제로 시간표를 만들고, 담당자 의견대로 고칩니다.' },
@@ -227,11 +229,6 @@ export const instructor = {
   more: '강사 소개 보기',
 }
 
-export const finale = {
-  title: '그리고 하나 더.',
-  sub: '견적은, 지금 바로 보입니다.',
-}
-
 export const catalog = {
   eyebrow: '과정',
   title: '과정표는 메뉴가 아닙니다.',
@@ -269,7 +266,8 @@ export const quote = {
  */
 export const glance = {
   eyebrow: '한눈에 보기',
-  title: '품의서에 옮길 것, 한 장에.',
+  /** 두 줄로 끊는다 — 좁은 왼쪽 칸에서 '것,'만 아래로 떨어지지 않게 */
+  title: ['품의서에 옮길 것,', '한 장에.'],
   sub: '견적 기준과 일정까지 공개합니다.',
   copyTitle: 'native campus AI 기업교육 — 한눈에 보기',
   rows: [
