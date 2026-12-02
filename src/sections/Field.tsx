@@ -5,7 +5,7 @@ import { CountUp } from '../components/CountUp'
 export function Field() {
   const [feature, ...rest] = field.quotes
   return (
-    <section id="field" className="section section--soft" aria-labelledby="field-title">
+    <section id="field" className="section" aria-labelledby="field-title">
       <div className="wrap">
         <div className="section-head">
           <p className="eyebrow">{field.eyebrow}</p>

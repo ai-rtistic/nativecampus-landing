@@ -50,7 +50,7 @@ export const proof = {
 }
 
 export const made = {
-  eyebrow: '수강생이 만든 것',
+  eyebrow: '사례 · 수강생이 만든 것',
   title: '말 대신, 화면으로.',
   sub: '교육에서 수강생이 각자 만든 도구입니다. 누르면 그 회사의 사례로 이어집니다.',
   slugs: ['hanwha-solutions', 'samsung-ds', 'sk-es', 'nexon-korea', 'naverpay', 'hansae'],
@@ -195,7 +195,7 @@ export const field = {
 export const instructor = {
   eyebrow: '만든 사람',
   title: 'AI를 연구하던 사람이 만들었습니다.',
-  sub: '제네시스랩 AI 기술 연구원 출신. NLP와 멀티모달 AI를 연구했고, 지금은 기업에서 AI 쓰는 법을 가르칩니다.',
+  sub: 'AI 기술 기반 스타트업 연구원 출신. NLP와 멀티모달 AI를 연구했고, 지금은 기업에서 AI 쓰는 법을 가르칩니다.',
   name: '이재준',
   role: 'native campus 대표 강사',
   photo: '/images/lee-jaejun.jpg',

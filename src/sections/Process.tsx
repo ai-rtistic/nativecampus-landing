@@ -3,7 +3,7 @@ import { process } from '../content/home'
 /** 진행 순서 — 문의부터 교육까지. 스크롤하면 선이 채워진다 (data-fx="through") */
 export function Process() {
   return (
-    <section id="process" className="section process" data-fx="through" aria-labelledby="process-title">
+    <section id="process" className="section section--soft process" data-fx="through" aria-labelledby="process-title">
       <div className="wrap">
         <div className="section-head">
           <p className="eyebrow">{process.eyebrow}</p>
