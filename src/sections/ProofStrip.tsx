@@ -20,6 +20,17 @@ export function ProofStrip() {
   )
   return (
     <section className="proof" aria-label="함께한 기업·기관">
+      <div className="wrap proof__stats">
+        <ul>
+          {proof.stats.map((s) => (
+            <li key={s.label}>
+              <b>{s.n}</b>
+              <span>{s.label}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="caption muted">{proof.period} 기준</p>
+      </div>
       <p className="caption muted proof__title">함께한 기업·기관</p>
       <div className="marquee">
         <div className="marquee__track">

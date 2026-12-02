@@ -206,7 +206,7 @@ function Calendar({ availability, picked, onPick }: { availability: Availability
               className={`cal__d cal__d--${status}${on ? ' is-on' : ''}`}
               disabled={status !== 'open'}
               aria-pressed={on}
-              aria-label={`${formatDay(day)}${status === 'closed' ? ' 마감' : status === 'open' ? '' : ' 선택 불가'}`}
+              aria-label={`${formatDay(day)}${status === 'closed' ? ' 마감' : status === 'soon' ? ' 준비 기간' : status === 'open' ? '' : ' 선택 불가'}`}
               onClick={() => toggle(day)}
             >
               {Number(day.slice(8))}

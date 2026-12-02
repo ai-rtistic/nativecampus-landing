@@ -520,7 +520,6 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 /* 달 칸 눈금 위에 교육한 달을 찍는다. 스크롤하면 왼쪽부터 드러난다 */
 .tl__track { position: relative; height: 28px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / var(--months))); clip-path: inset(0 calc((1 - var(--fill)) * 100%) 0 0); }
 .tl__mark { position: absolute; top: 5px; bottom: 5px; box-sizing: border-box; border-radius: var(--radius-pill); background: var(--native-blue); border: 2px solid var(--surface); }
-.tl__mark--open { border-radius: var(--radius-pill) 0 0 var(--radius-pill); width: auto !important; right: 0; max-width: calc(100% / var(--months) * 3.2); background: linear-gradient(90deg, var(--native-blue) 30%, transparent); border-right: 0; }
 @media (max-width: 860px) {
   .tl { --label: 0px; }
   .tl__axis { grid-template-columns: 1fr; }
@@ -639,3 +638,35 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 .rolling__strip { display: flex; flex-direction: column; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
 .rolling__strip > span { height: 1.08em; line-height: 1.08em; }
 @media (prefers-reduced-motion: reduce) { .rolling__strip { transition: none; } }
+
+
+/* 2차 검토 반영 */
+/* 폰: 설계 방식 그림이 접히며 구역 높이가 줄면 아래 앵커(#quote 등)가 지나쳐 멈춘다 — 폰에서는 접지 않고 지우기만 한다 */
+@media (max-width: 720px) { .fx .how { --fold: 0; } .fx .flow__cap--before { visibility: hidden; } }
+/* 사진 장면: 앞 사진의 현장 꼬리표는 숫자와 함께 빠진다(다음 꼬리표와 겹치지 않게) */
+.fx .shots__where { opacity: calc(1 - var(--out)); }
+/* 폰: 가로 사진을 세로 틀에 넣으면 천장이 반이다 — 아래쪽(사람)을 기준으로 당겨 본다 */
+@media (max-width: 720px) { .fx .shots__item img { transform-origin: 50% 90%; transform: scale(calc(1.34 - .06 * var(--rv) + .02 * var(--in))); } }
+/* 줄어든 시간: 줄기 전에는 교육 후 막대를 회색으로 — 첫 화면이 '변화 없음'으로 읽히지 않게 */
+.saved { --started: clamp(0, (var(--p) - .18) * 30, 1); }
+.saved__bar--after .saved__fill { background: color-mix(in srgb, var(--native-blue) calc(var(--started) * 100%), color-mix(in srgb, var(--ink) 22%, transparent)); }
+
+/* 로고 줄 위 숫자 한 줄 — 첫 화면 바로 아래 근거 */
+.proof__stats { display: grid; justify-items: center; gap: 6px; margin-bottom: var(--space-6); }
+.proof__stats ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2) clamp(32px, 6vw, 96px); }
+.proof__stats li { display: grid; justify-items: center; gap: 2px; }
+.proof__stats b { font-size: clamp(30px, 3.6vw, 44px); font-weight: 650; letter-spacing: -.035em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.proof__stats span { font-size: 15px; color: var(--ink-muted); }
+@media (max-width: 720px) { .proof__stats ul { gap: var(--space-2) 22px; } .proof__stats b { font-size: 24px; } .proof__stats span { font-size: 13px; } }
+/* 첫 화면 제품 화면 위 한 줄 안내 — 무엇의 화면인지 (2차 검토: 소프트웨어 회사로 읽히지 않게) */
+.hero__shots figcaption.hero__shotnote { position: absolute; top: -34px; left: 0; right: 0; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; text-align: center; }
+@media (max-width: 720px) { .hero__shots figcaption.hero__shotnote { position: static; margin-bottom: var(--space-1); text-align: left; } }
+
+/* 다시 맡긴 곳: '…부터' 기록은 다음 기록까지 점선으로 잇는다 */
+.tl__gap { position: absolute; top: 50%; height: 0; margin-top: -1px; border-top: 2px dashed color-mix(in srgb, var(--native-blue) 55%, transparent); }
+.tl__mini { display: none; }
+@media (max-width: 720px) {
+  .tl__mini { display: block; position: relative; height: 16px; font-size: 11px; font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .tl__mini span { position: absolute; top: 0; }
+  .tl__row { gap: 6px; }
+}

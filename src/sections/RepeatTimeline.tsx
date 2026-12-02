@@ -41,11 +41,27 @@ export function RepeatTimeline() {
                 <span className="tl__co">{r.company}</span>
                 <span className="body-sm muted">{r.note}</span>
               </span>
+              {/* 폰: 줄마다 작은 해 눈금 (위의 시간축이 화면 밖으로 나가도 읽히게) */}
+              <span className="tl__mini" aria-hidden="true">
+                {ticks.map((t) => (
+                  <span key={t.year} style={{ left: `${t.left}%` }}>
+                    {t.year}
+                  </span>
+                ))}
+              </span>
               <span className="tl__track" aria-hidden="true">
                 {r.marks.map((m, i) => {
                   const box = markBox(m, repeat.axis)
                   const open = 'from' in m && !m.to
-                  return <span key={i} className={`tl__mark${open ? ' tl__mark--open' : ''}`} style={{ left: `${box.left}%`, width: `${box.width}%` }} />
+                  const next = r.marks[i + 1]
+                  // 끝이 원본에 없는 기록('…부터'): 시작 달은 칠하고, 다음 기록까지는 점선 — 이어졌다는 원본의 말(예: 2년)만 그리고 끝 달은 지어내지 않는다
+                  const gap = open && next ? markBox(next, repeat.axis) : null
+                  return (
+                    <span key={i}>
+                      <span className="tl__mark" style={{ left: `${box.left}%`, width: `${box.width}%` }} />
+                      {gap ? <span className="tl__gap" style={{ left: `${box.left + box.width}%`, width: `${gap.left - box.left - box.width}%` }} /> : null}
+                    </span>
+                  )
                 })}
               </span>
             </a>

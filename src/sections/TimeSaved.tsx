@@ -54,7 +54,7 @@ export function TimeSaved() {
               <span className="saved__track">
                 <span className="saved__fill" />
               </span>
-              <span className="saved__val">{formatMinutes(min)}</span>
+              <span className="saved__val">{min < result.from ? formatMinutes(min) : '—'}</span>
             </div>
           </div>
           <div className="saved__more">

@@ -12,15 +12,6 @@ export function Field() {
             {field.title}
           </h2>
         </div>
-        <ul className="field-stats">
-          {field.stats.map((s) => (
-            <li key={s.label + s.note}>
-              <span className="field-stats__n">{s.n}</span>
-              <span className="body-sm">{s.label}</span>
-              <span className="caption muted">{s.note}</span>
-            </li>
-          ))}
-        </ul>
         <div className="field-quotes">
           <blockquote className="field-quote field-quote--feature">
             <p>{feature.text}</p>

@@ -2,7 +2,7 @@ const LINKS = [
   { href: '/courses', label: '과정' },
   { href: '/cases', label: '사례' },
   { href: '/about', label: '강사' },
-  { href: '/#quote', label: '견적' },
+  { href: '/#glance', label: '견적' },
 ]
 
 /** 머리줄 — 무대 위(검정)와 종이 위(흰색) 두 가지. 파란 버튼은 섹션이 갖고, 여기는 테두리 버튼 하나 */

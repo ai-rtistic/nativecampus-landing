@@ -38,10 +38,10 @@ export function Hero() {
         </div>
       </div>
       <figure className="hero__shots rise rise--5">
+        <figcaption className="caption muted hero__shotnote">{hero.shotNote}</figcaption>
         {hero.shots.map((s, i) => (
           <img key={s.src} className={`hero__shot hero__shot--${i}`} src={s.src} alt={s.alt} width={1020} height={714} />
         ))}
-        <figcaption className="caption muted">{hero.shotNote}</figcaption>
       </figure>
     </section>
   )
