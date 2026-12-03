@@ -45,11 +45,12 @@ describe('사례 목록', () => {
       for (const r of c.related) expect(SLUGS.includes(r) && r !== c.slug).toBe(true)
     }
   })
-  it.each(SLUGS)('%s — 내용이 얇지 않다 (섹션 3~5, 본문 1,200자 이상, 만든 것 4개 이상, FAQ 2개 이상)', (slug) => {
+  // 섹션 상한 5 → 8: 오너가 도표를 곁들인 긴 기사형을 원했다 (2026-12-03). 본문 길이는 문단 글자만 센다
+  it.each(SLUGS)('%s — 내용이 얇지 않다 (섹션 3~8, 본문 1,200자 이상, 만든 것 4개 이상, FAQ 2개 이상)', (slug) => {
     const c = CASES.find((x) => x.slug === slug)!
-    const body = c.sections.flatMap((s) => [...s.p, ...(s.list ?? [])]).join('')
+    const body = c.sections.flatMap((s) => [...s.p.filter((b): b is string => typeof b === 'string'), ...(s.list ?? [])]).join('')
     expect(c.sections.length).toBeGreaterThanOrEqual(3)
-    expect(c.sections.length).toBeLessThanOrEqual(5)
+    expect(c.sections.length).toBeLessThanOrEqual(8)
     expect(body.length).toBeGreaterThanOrEqual(1200)
     expect(c.made.length).toBeGreaterThanOrEqual(4)
     expect(c.faq.length).toBeGreaterThanOrEqual(2)

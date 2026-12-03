@@ -23,6 +23,12 @@ export type Course = {
   /** 운영 사례 — 사례 페이지가 있으면 href. 대기업만 실명, 과정명 금지 */
   cases: { company: string; text: string; href?: string }[]
   faq: { q: string; a: string }[]
+  /** 한눈에 — 기간·대상·인원·방식 (원본 과정표 줄) */
+  facts?: { label: string; value: string }[]
+  /** 하루 시간표 예시 — learn 칸은 과정표 모듈(시간이 과정표와 같다), team은 팀 과제 */
+  day?: { title: string; note: string; blocks: { module?: string; label?: string; hours: number; kind: 'learn' | 'team'; text?: string }[] }
+  /** 며칠 더 하면 붙는 모듈과 그 예 */
+  extend?: { title: string; note: string; moduleIds: string[]; example?: { text: string; href?: string } }
   /** 함께 볼 과정 페이지 주소 (2~3) */
   related: string[]
 }

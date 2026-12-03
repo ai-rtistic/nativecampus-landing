@@ -99,10 +99,13 @@ export function cohortsFor(kind: SessionKind, headcount: number): number {
 /** 출강 차수 구성 — 차수 수, 차수당 인원(고르게 나눔), 인원 기준 튜터 수 */
 export type CohortPlan = { cohorts: number; size: number; tutors: number }
 
+/** 차수 인원에 붙는 기술 튜터 수 — TRAINEES_PER_TUTOR명까지 1명, BASE_CLASS_SIZE명까지 2명, 그 위로 TRAINEES_PER_EXTRA_TUTOR명마다 1명 */
+export const tutorsFor = (size: number) =>
+  (size > TRAINEES_PER_TUTOR ? 2 : 1) + Math.ceil(Math.max(0, size - BASE_CLASS_SIZE) / TRAINEES_PER_EXTRA_TUTOR)
+
 function planWith(headcount: number, cohorts: number): CohortPlan {
   const size = Math.ceil(headcount / cohorts)
-  const tutors = (size > TRAINEES_PER_TUTOR ? 2 : 1) + Math.ceil(Math.max(0, size - BASE_CLASS_SIZE) / TRAINEES_PER_EXTRA_TUTOR)
-  return { cohorts, size, tutors }
+  return { cohorts, size, tutors: tutorsFor(size) }
 }
 
 /** 고객이 고른 차수, 없으면 가장 적은 차수 — 1~300명에서 차수가 적을수록 싸다 */

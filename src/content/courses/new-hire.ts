@@ -56,5 +56,31 @@ export default {
       a: '담당자와 직접 이야기하고 짭니다. 귀사의 입문 교육 흐름에 맞춰 시간표를 고칩니다.',
     },
   ],
+  // 과정표 줄(유쳐 content.ts courseLineup newhire: 1일 · 신입 기수 단위 · 강의 + 실습)과 한 차수 정원(pricing CAPACITY)
+  facts: [
+    { label: '기간', value: '1일 8시간' },
+    { label: '대상', value: '신입 기수 단위' },
+    { label: '인원', value: '한 차수 80명까지' },
+    { label: '방식', value: '강의 + 실습' },
+  ],
+  // 구성 예시 '배우는 시간 6시간, 팀 과제 2시간'을 과정표 모듈 시간으로 펼친 것. 순서는 moduleIds 순서
+  day: {
+    title: '하루는 이렇게 흘러갑니다',
+    note: '1일 8시간 구성 예시입니다. 입문 교육 일정에 맞춰 순서와 시간을 고칩니다.',
+    blocks: [
+      { module: 'genai-basics', hours: 1, kind: 'learn' },
+      { module: 'ai-policy', hours: 1, kind: 'learn' },
+      { module: 'prompt-engineering', hours: 2, kind: 'learn' },
+      { module: 'ai-writing', hours: 1, kind: 'learn' },
+      { module: 'deep-research', hours: 1, kind: 'learn' },
+      { label: '팀 과제', hours: 2, kind: 'team', text: '팀마다 주제를 정해 조사하고, 초안을 써서 공유합니다.' },
+    ],
+  },
+  extend: {
+    title: '며칠이 더 있으면',
+    note: '데이터 수집과 분석, 보고서 작성까지 넓힙니다. 매일 팀 프로젝트를 이어 가고 마지막 날 발표합니다.',
+    moduleIds: ['data-collect', 'data-analysis', 'dashboard-build'],
+    example: { text: '한국은행 신입 행원 과정은 4일 28시간이었습니다. 과제 유형은 장별 보고서 자동 작성과 공개 통계 분석 보고서였습니다.', href: '/cases/bank-of-korea' },
+  },
   related: ['/courses/all-employees', '/courses/ai-agent', '/cases/bank-of-korea'],
 } satisfies Course

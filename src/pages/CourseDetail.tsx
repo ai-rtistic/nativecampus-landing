@@ -3,12 +3,179 @@ import { Crumbs } from '../components/Crumbs'
 import { CtaBand } from '../components/CtaBand'
 import { FaqList } from '../sections/Faq'
 import { ModuleCard } from '../sections/CatalogExplorer'
-import { findModule } from '../data/catalog'
+import { findModule, type CatalogModule } from '../data/catalog'
+import { CAPACITY } from '../data/pricing'
+import { tutorsFor } from '../lib/estimate'
 import { CASE_CARDS } from '../content/cases'
 import { COURSE_LINKS } from '../content/courses/links'
 import type { Course } from '../content/courses'
 
 const nameOf = (href: string) => COURSE_LINKS[href] ?? CASE_CARDS.find((c) => `/cases/${c.slug}` === href)?.company + ' 사례'
+const short = (title: string) => title.split(' — ')[0]
+
+type DayBlock = NonNullable<Course['day']>['blocks'][number]
+const resolve = (b: DayBlock) => {
+  const m = b.module ? findModule(b.module) : undefined
+  return { ...b, m, name: m ? short(m.title) : (b.label ?? '') }
+}
+
+/** 하루 시간표 — 위는 8시간 띠, 아래는 칸마다 배우는 것·실습·남는 것 */
+function DayPlan({ day }: { day: NonNullable<Course['day']> }) {
+  const blocks = day.blocks.map(resolve)
+  const total = blocks.reduce((n, b) => n + b.hours, 0)
+  let at = 0
+  return (
+    <section className="cd-sec" aria-labelledby="day-title">
+      <div className="cd-sec__head">
+        <h2 id="day-title" className="cd-sec__h">{day.title}</h2>
+        <p className="cd-sec__sub">{day.note}</p>
+      </div>
+      <div className="day">
+        <ol className="day__ribbon" aria-label={`${total}시간 순서`}>
+          {blocks.map((b, i) => (
+            <li key={i} className={`day__seg day__seg--${b.kind}`} style={{ flexGrow: b.hours }}>
+              <span className="day__seg-n">{String(i + 1).padStart(2, '0')}</span>
+              <span className="day__seg-name">{b.name}</span>
+              <span className="day__seg-h">{b.hours}시간</span>
+            </li>
+          ))}
+        </ol>
+        <div className="day__scale" aria-hidden="true">
+          {Array.from({ length: total + 1 }, (_, h) => (
+            <span key={h} style={{ left: `${(h / total) * 100}%` }}>
+              {h}h
+            </span>
+          ))}
+        </div>
+        <ol className="day__rows">
+          {blocks.map((b, i) => {
+            const from = at
+            at += b.hours
+            return (
+              <li key={i} className={`day__row day__row--${b.kind}`}>
+                <p className="day__when">
+                  <b>{String(i + 1).padStart(2, '0')}</b>
+                  <span>
+                    {from}–{at}시간째
+                  </span>
+                </p>
+                <div className="day__what">
+                  <h3>{b.m ? b.m.title : b.name}</h3>
+                  {b.m ? (
+                    <>
+                      <p>{b.m.learn}</p>
+                      <p className="muted">실습 · {b.m.practice}</p>
+                    </>
+                  ) : (
+                    <p>{b.text}</p>
+                  )}
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+/** 하루가 끝나면 손에 남는 것 — 칸마다 결과물 */
+function Kit({ day }: { day: NonNullable<Course['day']> }) {
+  const items = day.blocks.map(resolve)
+  return (
+    <section className="cd-sec" aria-labelledby="kit-title">
+      <div className="cd-sec__head">
+        <h2 id="kit-title" className="cd-sec__h">하루가 끝나면 손에 남는 것</h2>
+        <p className="cd-sec__sub">칸마다 결과물이 하나씩 남습니다.</p>
+      </div>
+      <ol className="kit">
+        {items.map((b, i) => (
+          <li key={i} className={`kit__item kit__item--${b.kind}`}>
+            <span className="kit__n">{String(i + 1).padStart(2, '0')}</span>
+            <b>{b.m ? b.m.output : '팀 결과물'}</b>
+            <span className="kit__from">{b.name}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+/** 며칠 더 하면 — 하루 기본에 붙는 모듈 */
+function Extend({ ext, day }: { ext: NonNullable<Course['extend']>; day?: Course['day'] }) {
+  const mods = ext.moduleIds.map((id) => findModule(id)!).filter(Boolean) as CatalogModule[]
+  const base = day?.blocks.map(resolve) ?? []
+  return (
+    <section className="cd-sec" aria-labelledby="ext-title">
+      <div className="cd-sec__head">
+        <h2 id="ext-title" className="cd-sec__h">{ext.title}</h2>
+        <p className="cd-sec__sub">{ext.note}</p>
+      </div>
+      <ol className="path">
+        <li className="path__step path__step--base">
+          <span className="path__tag">기본</span>
+          <b>{base.length ? `하루 ${base.reduce((n, b) => n + b.hours, 0)}시간` : '기본 구성'}</b>
+          <span>{base.length ? '위 시간표 그대로' : '과정표 모듈'}</span>
+        </li>
+        {mods.map((m) => (
+          <li key={m.id} className="path__step">
+            <span className="path__tag">더하기 · {m.hours}시간</span>
+            <b>{short(m.title)}</b>
+            <span>{m.output}</span>
+          </li>
+        ))}
+        <li className="path__step path__step--end">
+          <span className="path__tag">마지막 날</span>
+          <b>팀 프로젝트 발표</b>
+          <span>매일 이어 온 과제를 발표합니다</span>
+        </li>
+      </ol>
+      {ext.example ? (
+        <p className="path__eg">
+          {ext.example.text}{' '}
+          {ext.example.href ? (
+            <a className="arrow" href={ext.example.href}>
+              사례 보기
+            </a>
+          ) : null}
+        </p>
+      ) : null}
+    </section>
+  )
+}
+
+/** 인원에 맞춰 붙는 기술 튜터 — 견적 계산과 같은 규칙(tutorsFor) */
+function Tutors() {
+  const sizes = [15, 35, 50, 65, CAPACITY.lecture]
+  const max = tutorsFor(CAPACITY.lecture)
+  return (
+    <section className="cd-sec" aria-labelledby="tutor-title">
+      <div className="cd-sec__head">
+        <h2 id="tutor-title" className="cd-sec__h">인원이 늘면 튜터가 늘어납니다</h2>
+        <p className="cd-sec__sub">
+          강사 한 명이 앞에서 가르치는 동안, 기술 튜터가 자리를 돌며 막힌 실습을 풉니다. 한 차수는 {CAPACITY.lecture}명까지입니다.
+        </p>
+      </div>
+      <ul className="tutors">
+        {sizes.map((n) => {
+          const t = tutorsFor(n)
+          return (
+            <li key={n}>
+              <span className="tutors__n">{n}명까지</span>
+              <span className="tutors__dots" aria-hidden="true">
+                {Array.from({ length: max }, (_, i) => (
+                  <i key={i} className={i < t ? 'on' : ''} />
+                ))}
+              </span>
+              <b>튜터 {t}명</b>
+            </li>
+          )
+        })}
+      </ul>
+      <p className="cd-sec__note">15명까지 1명, 35명까지 2명, 그 위로는 15명마다 1명씩 더 붙습니다. 견적 계산과 같은 규칙입니다.</p>
+    </section>
+  )
+}
 
 export function CourseDetail({ c }: { c: Course }) {
   const modules = c.moduleIds.map((id) => findModule(id)!).filter(Boolean)
@@ -18,56 +185,66 @@ export function CourseDetail({ c }: { c: Course }) {
       <article>
         <div className="wrap">
           <Crumbs items={[{ name: '과정', path: '/courses' }, { name: COURSE_LINKS[`/courses/${c.slug}`] ?? c.h1, path: `/courses/${c.slug}` }]} />
-          <header className="spec-hero">
+          <header className="spec-hero story-hero">
             <p className="eyebrow">{c.kicker}</p>
             <h1 className="title">{c.h1}</h1>
             <p className="subtitle muted">{c.answer}</p>
           </header>
+          {c.facts ? (
+            <dl className="cd-facts">
+              {c.facts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
         </div>
 
-        <section className="section section--soft">
-          <div className="wrap spec">
-            <div className="spec__head">
-              <h2 className="heading">이럴 때 맞습니다</h2>
+        <div className="wrap cd">
+          <section className="cd-sec" aria-labelledby="fits-title">
+            <div className="cd-sec__head">
+              <h2 id="fits-title" className="cd-sec__h">이럴 때 맞습니다</h2>
             </div>
-            <div className="spec__body">
-              <ul className="nc-facts fits">
-                {c.fits.map((f) => (
-                  <li key={f}>
-                    <span className="blue">✓</span>
-                    <span>{f}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section className="section">
-          <div className="wrap spec">
-            <div className="spec__head">
-              <h2 className="heading">주로 넣는 모듈</h2>
-              <p className="body-sm muted">
-                {modules.length}개 · 합계 {hours}시간. 귀사 업무를 듣고 빼거나 더합니다.
-              </p>
-              <a className="arrow" href="/courses/modules">
-                모듈 전체 보기
-              </a>
-            </div>
-            <div className="spec__body modules">
-              {modules.map((m) => (
-                <ModuleCard key={m.id} m={m} />
+            <ul className="fits-grid">
+              {c.fits.map((f, i) => (
+                <li key={f}>
+                  <span>{String(i + 1).padStart(2, '0')}</span>
+                  {f}
+                </li>
               ))}
-            </div>
-          </div>
-        </section>
+            </ul>
+          </section>
 
-        <section className="section section--soft">
-          <div className="wrap spec">
-            <div className="spec__head">
-              <h2 className="heading">구성 예시</h2>
-            </div>
-            <div className="spec__body">
+          {c.day ? (
+            <>
+              <DayPlan day={c.day} />
+              <Kit day={c.day} />
+            </>
+          ) : (
+            <section className="cd-sec" aria-labelledby="mods-title">
+              <div className="cd-sec__head">
+                <h2 id="mods-title" className="cd-sec__h">주로 넣는 모듈</h2>
+                <p className="cd-sec__sub">
+                  {modules.length}개 · 합계 {hours}시간. 귀사 업무를 듣고 빼거나 더합니다.
+                </p>
+              </div>
+              <div className="modules">
+                {modules.map((m) => (
+                  <ModuleCard key={m.id} m={m} />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {c.extend ? (
+            <Extend ext={c.extend} day={c.day} />
+          ) : (
+            <section className="cd-sec" aria-labelledby="plans-title">
+              <div className="cd-sec__head">
+                <h2 id="plans-title" className="cd-sec__h">구성 예시</h2>
+              </div>
               <ul className="nc-facts">
                 {c.plans.map((p) => (
                   <li key={p.name}>
@@ -76,17 +253,17 @@ export function CourseDetail({ c }: { c: Course }) {
                   </li>
                 ))}
               </ul>
-            </div>
-          </div>
-        </section>
+            </section>
+          )}
 
-        {c.cases.length > 0 ? (
-          <section className="section">
-            <div className="wrap spec">
-              <div className="spec__head">
-                <h2 className="heading">운영 사례</h2>
+          <Tutors />
+
+          {c.cases.length > 0 ? (
+            <section className="cd-sec" aria-labelledby="cases-title">
+              <div className="cd-sec__head">
+                <h2 id="cases-title" className="cd-sec__h">운영한 곳</h2>
               </div>
-              <div className="spec__body cards">
+              <div className="cards">
                 {c.cases.map((k) =>
                   k.href ? (
                     <a key={k.company + k.text} className="card" href={k.href}>
@@ -102,16 +279,14 @@ export function CourseDetail({ c }: { c: Course }) {
                   ),
                 )}
               </div>
-            </div>
-          </section>
-        ) : null}
+            </section>
+          ) : null}
 
-        <section className="section section--soft">
-          <div className="wrap spec">
-            <div className="spec__head">
-              <h2 className="heading">자주 묻는 질문</h2>
+          <section className="cd-sec" aria-labelledby="faq-title">
+            <div className="cd-sec__head">
+              <h2 id="faq-title" className="cd-sec__h">자주 묻는 질문</h2>
             </div>
-            <div className="spec__body">
+            <div>
               <FaqList items={c.faq} />
               <p className="links-row">
                 <span className="eyebrow">함께 볼 페이지</span>
@@ -120,10 +295,13 @@ export function CourseDetail({ c }: { c: Course }) {
                     {nameOf(href)}
                   </a>
                 ))}
+                <a className="arrow" href="/courses/modules">
+                  모듈 전체 보기
+                </a>
               </p>
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
       </article>
       <CtaBand title="과정표는 메뉴가 아닙니다." sub="출발점입니다. 귀사에 맞게 다시 짭니다." cta={`course-${c.slug}`} />
     </Page>

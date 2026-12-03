@@ -1,18 +1,29 @@
-import { Page } from '../components/Page'
-import { Crumbs } from '../components/Crumbs'
-import { CtaBand } from '../components/CtaBand'
-import { FaqList } from '../sections/Faq'
-import { CASE_CARDS, type Case } from '../content/cases'
-import { COURSE_LINKS } from '../content/courses/links'
+import { Page } from "../components/Page";
+import { Crumbs } from "../components/Crumbs";
+import { CtaBand } from "../components/CtaBand";
+import { FaqList } from "../sections/Faq";
+import { CASE_CARDS, type Case } from "../content/cases";
+import { COURSE_LINKS } from "../content/courses/links";
+import { FigureBlock, Photo } from "../components/Figures";
 
 export function CaseDetail({ c }: { c: Case }) {
-  const related = c.related.map((s) => CASE_CARDS.find((x) => x.slug === s)!).filter(Boolean)
+  const related = c.related
+    .map((s) => CASE_CARDS.find((x) => x.slug === s)!)
+    .filter(Boolean);
   return (
     <Page tone="paper" current="/cases">
       <article>
         <div className="wrap">
-          <Crumbs items={[{ name: '고객 사례', path: '/cases' }, { name: c.company, path: `/cases/${c.slug}` }]} />
-          <header className="spec-hero">
+          <Crumbs
+            items={[
+              { name: "고객 사례", path: "/cases" },
+              { name: c.company, path: `/cases/${c.slug}` },
+            ]}
+          />
+          <header className="spec-hero story-hero">
+            <p className="eyebrow">
+              {c.company} · {c.industry}
+            </p>
             <p className="chips">
               {c.tags.map((t) => (
                 <span key={t} className="nc-chip">
@@ -25,45 +36,69 @@ export function CaseDetail({ c }: { c: Case }) {
           </header>
         </div>
 
+        {c.hero ? (
+          <div className="wrap">
+            <Photo {...c.hero} className="story-hero__photo" />
+          </div>
+        ) : null}
+
         {c.numbers.length > 0 ? (
-          <section className="section section--soft case-numbers" aria-label="숫자로 남은 것">
-            <div className="wrap nc-bento">
-              {c.numbers.map((n, i) => (
-                <div key={n.label} className={`nc-tile ${i === 0 ? 'nc-tile--stage ' : ''}${c.numbers.length === 1 ? 'nc-span-6' : c.numbers.length === 2 ? 'nc-span-3' : 'nc-span-2'}`}>
-                  <span className="nc-tile__tag">{n.label}</span>
-                  <p className="case-tile__n">{n.n}</p>
-                </div>
-              ))}
+          <section className="story-numbers" aria-label="숫자로 남은 것">
+            <div className="wrap">
+              <ul
+                className={`story-numbers__list story-numbers__list--${c.numbers.length}`}
+              >
+                {c.numbers.map((n) => (
+                  <li key={n.label}>
+                    <b>{n.n}</b>
+                    <span>{n.label}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </section>
         ) : null}
 
-        <section className="section">
-          <div className="wrap spec">
-            <div className="spec__head">
-              <h2 className="heading">한눈에</h2>
-            </div>
-            <div className="spec__body">
-              <ul className="nc-facts">
-                <li><span>대상</span><span>{c.facts.who}</span></li>
-                <li><span>기간</span><span>{c.facts.when}</span></li>
-                <li><span>규모</span><span>{c.facts.size}</span></li>
-                <li><span>형식</span><span>{c.facts.format}</span></li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        {c.sections.map((s) => (
-          <section key={s.h} className="section case-section">
-            <div className="wrap spec">
-              <div className="spec__head">
-                <h2 className="heading">{s.h}</h2>
+        <div className="wrap">
+          <div className="story">
+            <dl className="story-facts">
+              <div>
+                <dt>대상</dt>
+                <dd>{c.facts.who}</dd>
               </div>
-              <div className="spec__body prose">
-                {s.p.map((p) => (
-                  <p key={p.slice(0, 24)}>{p}</p>
-                ))}
+              <div>
+                <dt>기간</dt>
+                <dd>{c.facts.when}</dd>
+              </div>
+              <div>
+                <dt>규모</dt>
+                <dd>{c.facts.size}</dd>
+              </div>
+              <div>
+                <dt>형식</dt>
+                <dd>{c.facts.format}</dd>
+              </div>
+            </dl>
+
+            {c.sections.map((s, i) => (
+              <section
+                key={s.h}
+                className="story-ch"
+                aria-labelledby={`ch-${i + 1}`}
+              >
+                <p className="story-ch__no" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </p>
+                <h2 id={`ch-${i + 1}`} className="story-ch__h">
+                  {s.h}
+                </h2>
+                {s.p.map((b, j) =>
+                  typeof b === "string" ? (
+                    <p key={j}>{b}</p>
+                  ) : (
+                    <FigureBlock key={j} f={b} />
+                  ),
+                )}
                 {s.list ? (
                   <ul className="list-dot">
                     {s.list.map((li) => (
@@ -77,18 +112,27 @@ export function CaseDetail({ c }: { c: Case }) {
                     <cite className="caption muted">{s.quote.who}</cite>
                   </blockquote>
                 ) : null}
-              </div>
-            </div>
-          </section>
-        ))}
+              </section>
+            ))}
+          </div>
+        </div>
 
-        <section className="section section--soft">
-          <div className="wrap spec">
-            <div className="spec__head">
-              <h2 className="heading">{c.partner || c.restricted ? '실습 과제 유형' : '만든 것'}</h2>
-              {c.partner || c.restricted ? <p className="body-sm muted">계약에 따라 결과물 대신 과제 유형만 적습니다.</p> : null}
-            </div>
-            <div className="spec__body">
+        <section
+          className="story-more story-more--soft"
+          aria-labelledby="made-title"
+        >
+          <div className="wrap">
+            <div className="cd-sec" style={{ paddingTop: 0 }}>
+              <div className="cd-sec__head">
+                <h2 id="made-title" className="cd-sec__h">
+                  {c.partner || c.restricted ? "실습 과제 유형" : "만든 것"}
+                </h2>
+                {c.partner || c.restricted ? (
+                  <p className="cd-sec__sub">
+                    계약에 따라 결과물 대신 과제 유형만 적습니다.
+                  </p>
+                ) : null}
+              </div>
               <ul className="made">
                 {c.made.map((m) => (
                   <li key={m.name}>
@@ -107,36 +151,53 @@ export function CaseDetail({ c }: { c: Case }) {
           </div>
         </section>
 
-        <section className="section">
-          <div className="wrap spec">
-            <div className="spec__head">
-              <h2 className="heading">자주 묻는 질문</h2>
-            </div>
-            <div className="spec__body">
-              <FaqList items={c.faq} />
-              {c.courses.length > 0 ? (
-                <p className="links-row">
-                  <span className="eyebrow">관련 과정</span>
-                  {c.courses.map((href) => (
-                    <a key={href} className="arrow" href={href}>
-                      {COURSE_LINKS[href] ?? href}
-                    </a>
-                  ))}
-                </p>
-              ) : null}
+        <section className="story-more" aria-labelledby="faq-title">
+          <div className="wrap">
+            <div className="cd-sec" style={{ paddingTop: 0 }}>
+              <div className="cd-sec__head">
+                <h2 id="faq-title" className="cd-sec__h">
+                  자주 묻는 질문
+                </h2>
+              </div>
+              <div>
+                <FaqList items={c.faq} />
+                {c.courses.length > 0 ? (
+                  <p className="links-row">
+                    <span className="eyebrow">관련 과정</span>
+                    {c.courses.map((href) => (
+                      <a key={href} className="arrow" href={href}>
+                        {COURSE_LINKS[href] ?? href}
+                      </a>
+                    ))}
+                  </p>
+                ) : null}
+              </div>
             </div>
           </div>
         </section>
       </article>
 
-      <CtaBand title="비슷한 교육이 필요하신가요." sub="대상과 업무를 알려 주시면, 귀사에 맞춰 짜서 답합니다." cta={`case-${c.slug}`} />
+      <CtaBand
+        title="비슷한 교육이 필요하신가요."
+        sub="대상과 업무를 알려 주시면, 귀사에 맞춰 짜서 답합니다."
+        cta={`case-${c.slug}`}
+      />
 
-      <section className="section section--soft" aria-labelledby="related-title">
+      <section
+        className="section section--soft"
+        aria-labelledby="related-title"
+      >
         <div className="wrap">
-          <h2 id="related-title" className="heading">다른 사례</h2>
+          <h2 id="related-title" className="heading">
+            다른 사례
+          </h2>
           <div className="nc-bento case-bento related">
             {related.map((r) => (
-              <a key={r.slug} href={`/cases/${r.slug}`} className="nc-tile nc-span-2 case-tile">
+              <a
+                key={r.slug}
+                href={`/cases/${r.slug}`}
+                className="nc-tile nc-span-2 case-tile"
+              >
                 <span className="nc-tile__tag">
                   {r.company} · {r.industry}
                 </span>
@@ -148,5 +209,5 @@ export function CaseDetail({ c }: { c: Case }) {
         </div>
       </section>
     </Page>
-  )
+  );
 }

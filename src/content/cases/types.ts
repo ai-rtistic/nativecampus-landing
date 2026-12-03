@@ -3,9 +3,30 @@
  * 고객사 표기: 대기업만 실명 · 과정명·수강생 이름 금지 · partner(파트너 경유)와 restricted(제한 고객)는 만든 것을 과제 유형만,
  * restricted는 교육 장소를 쓰지 않는다.
  */
+/**
+ * 본문 사이에 끼우는 도표 — 숫자는 원본(유쳐 stories/<slug>.ts)에 적힌 것만. 사진은 AI로 재구성한 이미지라고 캡션에 밝힌다.
+ * gantt: 실제 날짜 흐름 · schedule: 하루 시간 배분 · process: 전후 작업 순서 · bars: 전후 시간 · groups: 결과물 지도
+ */
+export type Figure =
+  | { fig: 'gantt'; title: string; from: string; to: string; rows: { label: string; marks: { from: string; to?: string; at: string; kind?: 'online' | 'prep' }[] }[]; caption: string }
+  | { fig: 'schedule'; title: string; days: { day: string; blocks: { label: string; min?: number; kind: 'learn' | 'build' | 'show' }[] }[]; caption: string }
+  | {
+      fig: 'process'
+      title: string
+      before: { steps: string[]; time: string }
+      after: { by: string; input: string; steps: string[]; output: string; time: string }
+      caption: string
+    }
+  | { fig: 'bars'; title: string; rows: { label: string; before: number; after: number; beforeText: string; afterText: string }[]; caption: string }
+  | { fig: 'groups'; title: string; groups: { name: string; items: string[] }[]; caption: string }
+  | { fig: 'photo'; src: string; alt: string; caption: string; w: number; h: number }
+  /** 크게 띄우는 인용 — 참가자 보고서 원문, 이름 없이 역할만 */
+  | { fig: 'pull'; text: string; who: string }
+
 export type CaseSection = {
   h: string
-  p: string[]
+  /** 문단과 도표를 읽는 순서대로 */
+  p: (string | Figure)[]
   list?: string[]
   /** 참가자 보고서 원문 인용 — 이름 없이 역할만 */
   quote?: { text: string; who: string }
@@ -29,6 +50,8 @@ export type Case = {
   facts: { who: string; when: string; size: string; format: string }
   /** 원본에 적힌 숫자만, 0~3개 */
   numbers: { n: string; label: string }[]
+  /** 제목 아래 큰 사진 — AI로 재구성한 이미지면 캡션에 밝힌다 */
+  hero?: { src: string; alt: string; caption: string; w: number; h: number }
   sections: CaseSection[]
   /** 만든 것 — partner·restricted면 text 없이 유형 이름만 */
   made: { name: string; text?: string }[]
