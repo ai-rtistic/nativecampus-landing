@@ -11,14 +11,22 @@ import { About } from './pages/About'
 import { Privacy } from './pages/Privacy'
 import { Brief } from './pages/Brief'
 import { brief } from './content/brief'
-import { articleLd, breadcrumbLd, courseLd, faqLd, orgLd, profileLd, websiteLd } from './lib/ld'
+import { articleLd, breadcrumbLd, courseLd, faqLd, itemListLd, orgLd, profileLd, websiteLd, type PageDates } from './lib/ld'
+import { findModule } from './data/catalog'
+import type { Course } from './content/courses'
 import { COURSES } from './content/courses'
 import { COURSE_LINKS } from './content/courses/links'
 import { about } from './content/about'
 import { faq } from './content/home'
 import { CASES } from './content/cases'
 
-export type Route = HeadInfo & { render: () => ReactElement }
+export type Route = HeadInfo & {
+  render: () => ReactElement
+  /** 이 페이지 내용이 사는 파일·폴더 — 프리렌더가 git 기록에서 발행일·수정일을 읽는다(sitemap lastmod, Article 날짜) */
+  sources: string[]
+  /** 날짜가 들어가는 구조화 데이터 — 있으면 프리렌더가 jsonLd 대신 이것을 쓴다 */
+  ldFor?: (d: PageDates) => object[]
+}
 
 const home: Route = {
   path: '/',
@@ -26,6 +34,7 @@ const home: Route = {
   title: '검증된 AI 기업교육 - 네이티브캠퍼스',
   description: '6,000명 이상이 수료한 AI 기업교육. 귀사 업무를 먼저 듣고 커리큘럼을 짜고, 회사 업무를 본뜬 예제로 실습합니다. 전 직원·신입·직무·리더·프로젝트형.',
   jsonLd: [faqLd(faq.items)],
+  sources: ['src/content/home.ts', 'src/sections'],
   render: () => <Home />,
 }
 
@@ -33,31 +42,63 @@ const caseList: Route = {
   path: '/cases',
   title: caseListCopy.title,
   description: caseListCopy.description,
-  jsonLd: [breadcrumbLd([{ name: '고객 사례', path: '/cases' }])],
+  jsonLd: [
+    breadcrumbLd([{ name: '고객 사례', path: '/cases' }]),
+    itemListLd(CASES.map((c) => ({ name: `${c.company} AI 교육 사례`, path: `/cases/${c.slug}` }))),
+  ],
+  sources: ['src/pages/CaseList.tsx', 'src/content/cases'],
   render: () => <CaseList />,
 }
 
-const caseRoutes: Route[] = CASES.map((c) => ({
-  path: `/cases/${c.slug}`,
-  title: c.title,
-  description: c.description,
-  jsonLd: [
-    articleLd({ path: `/cases/${c.slug}`, headline: c.h1, description: c.description, about: c.company }),
+const caseRoutes: Route[] = CASES.map((c) => {
+  const path = `/cases/${c.slug}`
+  const ld = (dates?: PageDates) => [
+    articleLd({ path, headline: c.h1, description: c.description, about: c.company, image: c.hero?.src, dates }),
     breadcrumbLd([
       { name: '고객 사례', path: '/cases' },
-      { name: c.company, path: `/cases/${c.slug}` },
+      { name: c.company, path },
     ]),
     faqLd(c.faq),
-  ],
-  render: () => <CaseDetail c={c} />,
-}))
+  ]
+  return {
+    path,
+    title: c.title,
+    description: c.description,
+    jsonLd: ld(),
+    ldFor: ld,
+    ogType: 'article',
+    // 공유 카드 — 사례 사진을 1200×630으로 자른 것(scripts/og/render.py)
+    image: c.hero ? { src: `/og/cases/${c.slug}.jpg`, w: 1200, h: 630, alt: `${c.hero.alt} (AI로 재구성한 이미지)` } : undefined,
+    sources: [`src/content/cases/${c.slug}.ts`, `public/images/cases/${c.slug}`],
+    render: () => <CaseDetail c={c} />,
+  }
+})
 
 const courseList: Route = {
   path: '/courses',
   title: courseListCopy.title,
   description: courseListCopy.description,
-  jsonLd: [breadcrumbLd([{ name: '과정', path: '/courses' }])],
+  jsonLd: [
+    breadcrumbLd([{ name: '과정', path: '/courses' }]),
+    itemListLd(COURSES.map((c) => ({ name: COURSE_LINKS[`/courses/${c.slug}`] ?? c.h1, path: `/courses/${c.slug}` }))),
+  ],
+  sources: ['src/pages/CourseList.tsx', 'src/content/courses'],
   render: () => <CourseList />,
+}
+
+/** 과정 구조화 데이터 재료 — 시간표가 있으면 그 칸들(모듈)이 강의 계획, 없으면 과정에 적은 기본 시간 */
+const short = (title: string) => title.split(' — ')[0]
+const courseFacts = (c: Course) => {
+  const blocks = c.day?.blocks.map((b) => {
+    const m = b.module ? findModule(b.module) : undefined
+    return { name: m ? short(m.title) : (b.label ?? '팀 과제'), hours: b.hours, description: m ? m.learn : b.text }
+  })
+  return {
+    hours: blocks ? blocks.reduce((n, b) => n + b.hours, 0) : c.hours,
+    syllabus: blocks,
+    audience: c.facts?.find((f) => f.label === '대상')?.value,
+    teaches: c.moduleIds.map((id) => findModule(id)).filter((m) => m !== undefined).map((m) => short(m.title)),
+  }
 }
 
 const courseRoutes: Route[] = COURSES.map((c) => {
@@ -67,13 +108,14 @@ const courseRoutes: Route[] = COURSES.map((c) => {
     title: c.title,
     description: c.description,
     jsonLd: [
-      courseLd({ path, name: c.h1, description: c.description }),
+      courseLd({ path, name: c.h1, description: c.description, ...courseFacts(c) }),
       breadcrumbLd([
         { name: '과정', path: '/courses' },
         { name: COURSE_LINKS[path] ?? c.h1, path },
       ]),
       faqLd(c.faq),
     ],
+    sources: [`src/content/courses/${c.slug}.ts`],
     render: () => <CourseDetail c={c} />,
   }
 })
@@ -83,6 +125,7 @@ const modules: Route = {
   title: modulesCopy.title,
   description: modulesCopy.description,
   jsonLd: [breadcrumbLd([{ name: '과정', path: '/courses' }, { name: '모듈 전체', path: '/courses/modules' }])],
+  sources: ['src/pages/Modules.tsx', 'src/data/catalog.gen.ts'],
   render: () => <Modules />,
 }
 
@@ -94,6 +137,7 @@ const aboutRoute: Route = {
     profileLd({ name: about.name, jobTitle: about.jobTitle, image: about.photo, description: about.lede, knowsAbout: about.knowsAbout }),
     breadcrumbLd([{ name: '강사 소개', path: '/about' }]),
   ],
+  sources: ['src/content/about.ts', 'src/pages/About.tsx'],
   render: () => <About />,
 }
 
@@ -102,6 +146,7 @@ const privacy: Route = {
   title: '개인정보처리방침 | 네이티브캠퍼스',
   description: '네이티브캠퍼스(네이티브컴퍼니)의 개인정보처리방침. 문의 양식으로 받는 항목, 보관 기간, 보호책임자 연락처.',
   jsonLd: [],
+  sources: ['src/pages/Privacy.tsx'],
   render: () => <Privacy />,
 }
 
@@ -110,11 +155,16 @@ const briefRoute: Route = {
   title: brief.title,
   description: brief.description,
   jsonLd: [breadcrumbLd([{ name: '회사소개 한 장', path: '/brief' }])],
+  sources: ['src/content/brief.ts', 'src/pages/Brief.tsx'],
   render: () => <Brief />,
 }
 
 /** 모든 페이지에 운영 조직·사이트 노드를 둔다 — 저자·제공자·소속의 @id 참조가 페이지 안에서 풀리게 */
-const withSite = (r: Route): Route => ({ ...r, jsonLd: [orgLd(), websiteLd(), ...r.jsonLd] })
+const withSite = (r: Route): Route => ({
+  ...r,
+  jsonLd: [orgLd(), websiteLd(), ...r.jsonLd],
+  ldFor: r.ldFor ? (d) => [orgLd(), websiteLd(), ...r.ldFor!(d)] : undefined,
+})
 
 /** 검색에 내보내는 페이지 — sitemap도 이 목록으로 만든다 */
 export const ROUTES: Route[] = [home, caseList, ...caseRoutes, courseList, ...courseRoutes, modules, aboutRoute, briefRoute, privacy].map(withSite)
@@ -124,6 +174,7 @@ export const NOT_FOUND: Route = {
   title: '페이지를 찾을 수 없습니다 | 네이티브캠퍼스',
   description: '주소가 바뀌었거나 없는 페이지입니다.',
   jsonLd: [],
+  sources: [],
   noindex: true,
   render: () => <NotFound />,
 }

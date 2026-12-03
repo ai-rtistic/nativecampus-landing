@@ -1,8 +1,16 @@
 /** 구조화 데이터(JSON-LD) — 검색·AI 답변이 읽는 회사·사이트·경로·FAQ 정보 */
-import { BRAND, BRAND_EN, COMPANY, SITE } from '../data/site'
+import { BRAND, BRAND_DEF, BRAND_EN, BRAND_PITCH, COMPANY, SITE } from '../data/site'
+import { INSTRUCTOR_HOURLY, MIN_BILLABLE_HOURS_PER_DAY } from '../data/pricing'
 import { urlOf } from './head'
 
 export const ORG_ID = `${SITE}/#organization`
+export const WEBSITE_ID = `${SITE}/#website`
+
+/** 다른 노드가 운영 조직을 가리킬 때 — @id에 이름·주소를 같이 둔다(@id를 풀지 않는 검사기도 이름을 읽게) */
+const orgRef = () => ({ '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: SITE })
+
+/** 페이지 날짜 — 프리렌더가 git 기록에서 읽어 넣는다(scripts/prerender.mjs). YYYY-MM-DD */
+export type PageDates = { published?: string; modified?: string }
 
 export const orgLd = (): object => ({
   '@context': 'https://schema.org',
@@ -12,7 +20,8 @@ export const orgLd = (): object => ({
   alternateName: BRAND_EN,
   url: SITE,
   logo: `${SITE}/icon-512.png`,
-  description: '귀사 업무를 먼저 듣고 커리큘럼을 짜고, 귀사 업무로 실습해 쓸 도구를 남기는 AI 기업교육.',
+  description: `${BRAND_DEF} ${BRAND_PITCH}`,
+  knowsAbout: ['AI 기업교육', '생성형 AI', 'AI 에이전트', 'Claude', 'ChatGPT', '바이브코딩'],
   areaServed: 'KR',
   telephone: COMPANY.tel,
   email: COMPANY.email,
@@ -23,9 +32,11 @@ export const orgLd = (): object => ({
 export const websiteLd = (): object => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': WEBSITE_ID,
   name: BRAND,
   alternateName: BRAND_EN,
   url: SITE,
+  description: BRAND_DEF,
   inLanguage: 'ko-KR',
   publisher: { '@id': ORG_ID },
 })
@@ -47,26 +58,87 @@ export const faqLd = (items: { q: string; a: string }[]): object => ({
   mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 })
 
-export const articleLd = (a: { path: string; headline: string; description: string; about?: string }): object => ({
+export const articleLd = (a: { path: string; headline: string; description: string; about?: string; image?: string; dates?: PageDates }): object => ({
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: a.headline,
   description: a.description,
   mainEntityOfPage: urlOf(a.path),
   inLanguage: 'ko-KR',
-  author: { '@id': ORG_ID },
-  publisher: { '@id': ORG_ID },
+  ...(a.image ? { image: `${SITE}${a.image}` } : {}),
+  ...(a.dates?.published ? { datePublished: a.dates.published } : {}),
+  ...(a.dates?.modified ? { dateModified: a.dates.modified } : {}),
+  author: orgRef(),
+  publisher: { ...orgRef(), logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` } },
+  isPartOf: { '@id': WEBSITE_ID },
   ...(a.about ? { about: { '@type': 'Organization', name: a.about } } : {}),
 })
 
-export const courseLd = (c: { path: string; name: string; description: string }): object => ({
+/**
+ * 과정 — 구글 '과정 정보'가 요구하는 offers(유료)와 hasCourseInstance(수업 방식·시간)를 채운다.
+ * 수업 방식은 홈 FAQ대로 대면이 기본, 온라인도 된다. 값은 공개 견적 기준(강사 시간당 단가, VAT 별도) 그대로.
+ */
+export const courseLd = (c: {
+  path: string
+  name: string
+  description: string
+  /** 기본 구성 한 번의 시간(시간 단위) */
+  hours?: number
+  audience?: string
+  teaches?: string[]
+  syllabus?: { name: string; hours: number; description?: string }[]
+}): object => {
+  const workload = c.hours ? `PT${c.hours}H` : undefined
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: c.name,
+    description: c.description,
+    url: urlOf(c.path),
+    inLanguage: 'ko-KR',
+    provider: orgRef(),
+    ...(c.audience ? { audience: { '@type': 'Audience', audienceType: c.audience } } : {}),
+    ...(c.teaches?.length ? { teaches: c.teaches } : {}),
+    ...(c.syllabus?.length
+      ? {
+          syllabusSections: c.syllabus.map((s) => ({
+            '@type': 'Syllabus',
+            name: s.name,
+            timeRequired: `PT${s.hours}H`,
+            ...(s.description ? { description: s.description } : {}),
+          })),
+        }
+      : {}),
+    isAccessibleForFree: false,
+    offers: [
+      {
+        '@type': 'Offer',
+        category: 'Paid',
+        url: `${SITE}/#quote`,
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: INSTRUCTOR_HOURLY,
+          priceCurrency: 'KRW',
+          unitText: '강사 1시간',
+          valueAddedTaxIncluded: false,
+        },
+        description: `강사 시간당 ${INSTRUCTOR_HOURLY / 10_000}만 원(VAT 별도). 출강은 하루 최소 ${MIN_BILLABLE_HOURS_PER_DAY}시간, 인원에 따라 기술 튜터가 붙습니다.`,
+      },
+    ],
+    hasCourseInstance: (['Onsite', 'Online'] as const).map((courseMode) => ({
+      '@type': 'CourseInstance',
+      courseMode,
+      ...(workload ? { courseWorkload: workload } : {}),
+      inLanguage: 'ko-KR',
+    })),
+  }
+}
+
+/** 목록 페이지 — 과정·사례 주소를 순서대로. 구글 과정 목록(캐러셀)과 AI 답변이 하위 페이지를 한 번에 찾는다 */
+export const itemListLd = (items: { name: string; path: string }[]): object => ({
   '@context': 'https://schema.org',
-  '@type': 'Course',
-  name: c.name,
-  description: c.description,
-  url: urlOf(c.path),
-  inLanguage: 'ko-KR',
-  provider: { '@id': ORG_ID },
+  '@type': 'ItemList',
+  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, url: urlOf(it.path) })),
 })
 
 export const profileLd = (p: { name: string; jobTitle: string; image: string; description: string; knowsAbout: string[] }): object => ({

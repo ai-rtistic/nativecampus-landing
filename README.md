@@ -15,8 +15,12 @@
 | `npm run build` | 타입 검사 → 클라이언트 빌드 → SSR 빌드 → `scripts/prerender.mjs` |
 | `npm run catalog` | 작업공간 `catalog-build/catalog_data.py` → `src/data/catalog.gen.ts` |
 | `npm run fonts` | 화면에 쓰는 글자만 담은 부분 글꼴(`public/fonts/NativeCampusSans.woff2`, 약 130KB)과 `src/styles/fonts.css`를 다시 만든다. 문구를 바꾸고 `scripts/fonts.test.ts`가 실패하면 돌린다. |
+| `npm run og` | 공유 카드 그림(`public/og/default.png`, 사례 사진 카드 `public/og/cases/<slug>.jpg`)을 다시 만든다. 사례 사진을 바꾸면 돌린다. |
+| `npm run indexnow` | 배포가 끝난 뒤 실행. 실제 사이트 sitemap의 주소를 네이버·Bing(IndexNow)에 새로 수집해 달라고 보낸다. `-- /cases/x`처럼 일부만 보낼 수 있다. |
 
 - 빌드하면 `dist/`에 페이지마다 HTML이 생기고, `sitemap.xml`, `robots.txt`, `llms.txt`도 같은 주소 목록으로 만들어진다.
+- sitemap `lastmod`와 사례 글의 발행·수정일은 페이지 내용 파일(`src/routes.tsx`의 `sources`)의 git 기록에서 읽는다. 새 페이지를 만들면 `sources`를 적는다.
+- 브랜드 정의 문장(`BRAND_DEF`, `src/data/site.ts`)은 푸터·구조화 데이터·llms.txt가 함께 쓴다.
 - 산출물 검사 테스트(`scripts/prerender.test.ts`, `scripts/fonts.test.ts`)는 `dist/`를 읽는다. 빌드한 뒤에 `npm test`를 돌린다.
 
 ## 어디를 고치나

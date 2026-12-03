@@ -39,7 +39,8 @@ describe('Article', () => {
     expect(a['@type']).toBe('Article')
     expect(a.headline).toBe('제목')
     expect(a.mainEntityOfPage).toBe('https://nativecampus.com/cases/x')
-    expect(a.publisher).toEqual({ '@id': 'https://nativecampus.com/#organization' })
+    expect(a.publisher).toMatchObject({ '@id': 'https://nativecampus.com/#organization', name: '네이티브캠퍼스' })
+    expect(a.author).toMatchObject({ '@id': 'https://nativecampus.com/#organization', name: '네이티브캠퍼스' })
     expect(a.about).toEqual({ '@type': 'Organization', name: '한화솔루션' })
     expect(a.inLanguage).toBe('ko-KR')
   })
@@ -50,7 +51,29 @@ describe('Course · ProfilePage', () => {
     const { courseLd } = await import('./ld')
     const c = courseLd({ path: '/courses/new-hire', name: '신입사원 AI 교육', description: '설명' }) as Record<string, any>
     expect(c).toMatchObject({ '@type': 'Course', name: '신입사원 AI 교육', description: '설명', url: 'https://nativecampus.com/courses/new-hire', inLanguage: 'ko-KR' })
-    expect(c.provider).toEqual({ '@id': 'https://nativecampus.com/#organization' })
+    expect(c.provider).toMatchObject({ '@id': 'https://nativecampus.com/#organization', name: '네이티브캠퍼스', url: 'https://nativecampus.com' })
+  })
+
+  it('Course — 구글 과정 정보 필수값: 유료 offers(category)와 수업 방식·시간(hasCourseInstance)', async () => {
+    const { courseLd } = await import('./ld')
+    const c = courseLd({ path: '/courses/x', name: '과정', description: '설명', hours: 7, syllabus: [{ name: '프롬프트', hours: 2 }] }) as Record<string, any>
+    expect(c.offers[0]).toMatchObject({ '@type': 'Offer', category: 'Paid' })
+    expect(c.offers[0].priceSpecification).toMatchObject({ price: 300000, priceCurrency: 'KRW', valueAddedTaxIncluded: false })
+    expect(c.hasCourseInstance.map((i: any) => i.courseMode)).toEqual(['Onsite', 'Online'])
+    expect(c.hasCourseInstance[0].courseWorkload).toBe('PT7H')
+    expect(c.syllabusSections[0]).toEqual({ '@type': 'Syllabus', name: '프롬프트', timeRequired: 'PT2H' })
+  })
+
+  it('Article — 날짜·그림이 주어지면 넣는다', async () => {
+    const { articleLd } = await import('./ld')
+    const a = articleLd({ path: '/cases/x', headline: 'h', description: 'd', image: '/images/x.webp', dates: { published: '2026-12-02', modified: '2026-12-04' } }) as Record<string, any>
+    expect(a).toMatchObject({ datePublished: '2026-12-02', dateModified: '2026-12-04', image: 'https://nativecampus.com/images/x.webp' })
+  })
+
+  it('ItemList — 순서와 절대 주소', async () => {
+    const { itemListLd } = await import('./ld')
+    const l = itemListLd([{ name: 'A', path: '/courses/a' }, { name: 'B', path: '/courses/b' }]) as Record<string, any>
+    expect(l.itemListElement[1]).toEqual({ '@type': 'ListItem', position: 2, name: 'B', url: 'https://nativecampus.com/courses/b' })
   })
 
   it('ProfilePage — Person 이재준, 직함, 소속, 사진', async () => {

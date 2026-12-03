@@ -45,8 +45,53 @@ describe('프리렌더 산출물', () => {
 
   it('llms.txt — 회사 소개와 모든 페이지 주소', () => {
     const txt = readFileSync('dist/llms.txt', 'utf8')
-    expect(txt.startsWith('# 네이티브캠퍼스')).toBe(true)
+    expect(txt.startsWith('# 네이티브캠퍼스 (native campus)\n')).toBe(true)
+    expect(txt).toContain('네이티브캠퍼스는 네이티브컴퍼니의 기업 AI 교육 브랜드입니다.')
     for (const r of ROUTES) expect(txt).toContain(r.path === '/' ? `${SITE}/)` : `${SITE}${r.path})`)
+  })
+
+  const ldOf = (path: string) => [...read(path).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
+
+  it.each(ROUTES.map((r) => r.path))('%s — 공유 카드 그림(og:image)이 있고 파일도 있다', (path) => {
+    const m = read(path).match(/<meta property="og:image" content="([^"]+)" \/>/)
+    expect(m).not.toBeNull()
+    expect(existsSync(`public${m![1].replace(SITE, '')}`)).toBe(true)
+    expect(read(path)).toContain('<meta name="twitter:card" content="summary_large_image" />')
+  })
+
+  it.each(ROUTES.filter((r) => r.path.startsWith('/courses/') && r.path !== '/courses/modules').map((r) => r.path))(
+    '%s — Course에 유료 offers와 수업 시간(courseWorkload)이 있다 (구글 과정 정보 필수값)',
+    (path) => {
+      const course = ldOf(path).find((b) => b['@type'] === 'Course')
+      expect(course.offers[0].category).toBe('Paid')
+      for (const i of course.hasCourseInstance) expect(i.courseWorkload).toMatch(/^PT\d+H$/)
+    },
+  )
+
+  it.each(ROUTES.filter((r) => r.path.startsWith('/cases/')).map((r) => r.path))('%s — Article에 발행일·수정일·그림', (path) => {
+    const a = ldOf(path).find((b) => b['@type'] === 'Article')
+    expect(a.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    expect(a.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    expect(a.datePublished <= a.dateModified).toBe(true)
+    expect(a.image).toMatch(/^https:\/\/nativecampus\.com\/images\/cases\//)
+  })
+
+  it('sitemap lastmod는 날짜 형식이고, 빌드한 날이 아닌 페이지 수정일이다', () => {
+    const xml = readFileSync('dist/sitemap.xml', 'utf8')
+    const dates = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1])
+    expect(dates).toHaveLength(ROUTES.length)
+    for (const d of dates) expect(d).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  })
+
+  it('robots.txt — 검색·AI 답변 로봇을 이름으로 허용하고, 묶음마다 /api/는 막는다', () => {
+    const txt = readFileSync('dist/robots.txt', 'utf8')
+    for (const bot of ['GPTBot', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Yeti', 'Bingbot']) expect(txt).toContain(`User-agent: ${bot}\n`)
+    expect(txt.match(/Disallow: \/api\//g)?.length).toBe(2)
+    expect(txt).not.toMatch(/Disallow: \/\n/)
+  })
+
+  it('브랜드 정의 문장이 모든 페이지 본문(푸터)에 있다', () => {
+    for (const r of ROUTES) expect(read(r.path)).toContain('네이티브캠퍼스는 네이티브컴퍼니의 기업 AI 교육 브랜드입니다.')
   })
 
   it('404는 noindex', () => {

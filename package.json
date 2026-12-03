@@ -12,7 +12,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "catalog": "PYTHONDONTWRITEBYTECODE=1 python3 scripts/export-catalog.py",
-    "fonts": "node scripts/subset-font.mjs"
+    "fonts": "node scripts/subset-font.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
+    "og": "python3 scripts/og/render.py"
   },
   "dependencies": {
     "react": "^18.3.1",
