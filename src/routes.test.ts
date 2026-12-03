@@ -13,3 +13,9 @@ describe('주소로 페이지 찾기', () => {
     expect(findRoute('/nope')).toBeUndefined()
   })
 })
+
+describe('첫 화면 탭 제목', () => {
+  it('짧게, 한글 이름으로 — 탭에서 잘리지 않고 이름이 보인다 (2026-12-03 오너)', () => {
+    expect(findRoute('/')?.title).toBe('검증된 AI 기업교육 - 네이티브캠퍼스')
+  })
+})

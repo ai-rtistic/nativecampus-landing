@@ -22,7 +22,8 @@ export type Route = HeadInfo & { render: () => ReactElement }
 
 const home: Route = {
   path: '/',
-  title: '검증된 AI 기업교육 — 6,000명 수료, 만족도 4.8 | native campus',
+  // 탭에서 잘리지 않게 짧게, 이름은 한글로 (2026-12-03 오너). 숫자는 description과 첫 화면에 있다
+  title: '검증된 AI 기업교육 - 네이티브캠퍼스',
   description: '6,000명 이상이 수료한 AI 기업교육. 귀사 업무를 먼저 듣고 커리큘럼을 짜고, 회사 업무를 본뜬 예제로 실습합니다. 전 직원·신입·직무·리더·프로젝트형.',
   jsonLd: [faqLd(faq.items)],
   render: () => <Home />,
