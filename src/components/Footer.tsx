@@ -19,6 +19,16 @@ const COLUMNS = [
       { href: '/courses/claude', label: '클로드' },
       { href: '/courses/chatgpt', label: '챗GPT' },
       { href: '/courses/vibe-coding', label: '바이브코딩' },
+      { href: '/courses/codex', label: '코덱스' },
+    ],
+  },
+  {
+    title: '업종 · 지역',
+    links: [
+      { href: '/courses/manufacturing', label: '제조업' },
+      { href: '/courses/finance', label: '금융권' },
+      { href: '/courses/busan-gyeongnam', label: '부산 · 경남' },
+      { href: '/courses/daejeon-chungcheong', label: '대전 · 충청' },
     ],
   },
   {
@@ -26,6 +36,7 @@ const COLUMNS = [
     links: [
       { href: '/cases', label: '고객 사례' },
       { href: '/about', label: '강사 소개' },
+      { href: '/pricing', label: '교육 비용' },
       { href: '/brief', label: '회사소개 한 장' },
       { href: '/#quote', label: '견적 · 일정' },
       { href: '/#contact', label: '문의' },

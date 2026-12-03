@@ -10,8 +10,10 @@ import { Modules, modulesCopy } from './pages/Modules'
 import { About } from './pages/About'
 import { Privacy } from './pages/Privacy'
 import { Brief } from './pages/Brief'
+import { Pricing, pricingAnswer } from './pages/Pricing'
+import { pricingCopy } from './content/pricing'
 import { brief } from './content/brief'
-import { articleLd, breadcrumbLd, courseLd, faqLd, itemListLd, orgLd, profileLd, websiteLd, type PageDates } from './lib/ld'
+import { articleLd, breadcrumbLd, courseLd, faqLd, itemListLd, orgLd, profileLd, serviceLd, websiteLd, type PageDates } from './lib/ld'
 import { findModule } from './data/catalog'
 import type { Course } from './content/courses'
 import { COURSES } from './content/courses'
@@ -150,6 +152,16 @@ const privacy: Route = {
   render: () => <Privacy />,
 }
 
+/** 비용 페이지 (2026-12-04) — '기업 AI 교육 비용' 검색어. 금액은 견적 계산기와 같은 코드로 계산 */
+const pricingRoute: Route = {
+  path: '/pricing',
+  title: pricingCopy.title,
+  description: pricingCopy.description,
+  jsonLd: [serviceLd(), breadcrumbLd([{ name: '교육 비용', path: '/pricing' }]), faqLd([{ q: '기업 AI 교육 비용은 얼마인가요?', a: pricingAnswer() }, ...pricingCopy.faq])],
+  sources: ['src/content/pricing.ts', 'src/pages/Pricing.tsx', 'src/data/pricing.ts'],
+  render: () => <Pricing />,
+}
+
 const briefRoute: Route = {
   path: '/brief',
   title: brief.title,
@@ -167,7 +179,7 @@ const withSite = (r: Route): Route => ({
 })
 
 /** 검색에 내보내는 페이지 — sitemap도 이 목록으로 만든다 */
-export const ROUTES: Route[] = [home, caseList, ...caseRoutes, courseList, ...courseRoutes, modules, aboutRoute, briefRoute, privacy].map(withSite)
+export const ROUTES: Route[] = [home, caseList, ...caseRoutes, courseList, ...courseRoutes, modules, pricingRoute, aboutRoute, briefRoute, privacy].map(withSite)
 
 export const NOT_FOUND: Route = {
   path: '/404',

@@ -5,6 +5,7 @@ import { FaqList } from "../sections/Faq";
 import { CASE_CARDS, type Case } from "../content/cases";
 import { COURSE_LINKS } from "../content/courses/links";
 import { FigureBlock, Photo } from "../components/Figures";
+import { Updated } from "../components/PageMeta";
 
 export function CaseDetail({ c }: { c: Case }) {
   const related = c.related
@@ -33,6 +34,7 @@ export function CaseDetail({ c }: { c: Case }) {
             </p>
             <h1 className="title">{c.h1}</h1>
             <p className="subtitle muted">{c.lede}</p>
+            <Updated />
           </header>
         </div>
 

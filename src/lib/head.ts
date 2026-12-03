@@ -14,6 +14,8 @@ export type HeadInfo = {
   image?: OgImage
   /** 사례 글은 article */
   ogType?: 'website' | 'article'
+  /** 수정 시각(ISO) — 프리렌더가 git 기록에서 넣는다. 화면의 '최종 업데이트'가 이 값을 읽어 hydrate한다 */
+  modified?: string
 }
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -36,6 +38,7 @@ export function headFor(h: HeadInfo): string {
     `<meta property="og:description" content="${esc(h.description)}" />`,
     `<meta property="og:url" content="${url}" />`,
     '<meta property="og:locale" content="ko_KR" />',
+    ...(h.modified ? [`<meta property="article:modified_time" content="${h.modified}" />`] : []),
     `<meta property="og:image" content="${SITE}${img.src}" />`,
     `<meta property="og:image:width" content="${img.w}" />`,
     `<meta property="og:image:height" content="${img.h}" />`,

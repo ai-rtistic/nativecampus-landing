@@ -1,6 +1,10 @@
 import { hydrateRoot, createRoot } from 'react-dom/client'
 import { findRoute, NOT_FOUND } from './routes'
+import { readPageDatesFromHead } from './lib/pageDates'
 import './styles/site.css'
+
+// 서버가 그린 '최종 업데이트' 날짜와 같은 값으로 hydrate한다
+readPageDatesFromHead()
 
 const route = findRoute(location.pathname) ?? NOT_FOUND
 const root = document.getElementById('root')!

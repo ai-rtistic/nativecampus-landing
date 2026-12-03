@@ -4,7 +4,8 @@
  */
 export type Course = {
   slug: string
-  kind: 'audience' | 'topic'
+  /** industry·region: 2026-12-04 업종·지역 착지 페이지. 지역은 실제 출강 기록이 있는 권역만 (도시 이름만 바꾼 페이지 금지) */
+  kind: 'audience' | 'topic' | 'industry' | 'region'
   /** <title> — '{검색어} — {차별점 한 줄} | 네이티브캠퍼스' */
   title: string
   /** meta description 80~160자 */

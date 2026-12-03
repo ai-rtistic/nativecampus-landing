@@ -5,6 +5,7 @@ import { headFor } from './lib/head'
 import { BRAND_DEF, BRAND_PITCH, COMPANY, SITE } from './data/site'
 import { faq } from './content/home'
 import type { PageDates } from './lib/ld'
+import { setPageDates } from './lib/pageDates'
 
 export { SITE }
 
@@ -18,7 +19,9 @@ export function render(path: string, dates?: PageDates): { html: string; head: s
   const route = path === '/404' ? NOT_FOUND : findRoute(path)
   if (!route) throw new Error(`unknown route ${path}`)
   const jsonLd = dates && route.ldFor ? route.ldFor(dates) : route.jsonLd
-  return { html: renderToString(route.render()), head: headFor({ ...route, jsonLd }) }
+  setPageDates(route.noindex ? undefined : dates)
+  const html = renderToString(route.render())
+  return { html, head: headFor({ ...route, jsonLd, modified: route.noindex ? undefined : dates?.modified }) }
 }
 
 /** llms.txt — AI 답변(ChatGPT·Perplexity 등)이 사이트를 한 번에 읽도록 회사 소개와 페이지 목록 */
@@ -35,7 +38,7 @@ export function llmsTxt(): string {
     '- 과정표는 고르는 메뉴가 아니라 출발점이며, 대상과 업무에 맞춰 다시 짭니다.',
     '',
     '## 처음',
-    ...ROUTES.filter((r) => ['/', '/about', '/brief', '/privacy'].includes(r.path)).map(link),
+    ...ROUTES.filter((r) => ['/', '/pricing', '/about', '/brief', '/privacy'].includes(r.path)).map(link),
     '',
     '## 과정',
     ...group('/courses'),

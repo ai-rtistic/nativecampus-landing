@@ -9,6 +9,7 @@ import { tutorsFor } from '../lib/estimate'
 import { CASE_CARDS } from '../content/cases'
 import { COURSE_LINKS } from '../content/courses/links'
 import type { Course } from '../content/courses'
+import { PriceLine, Updated } from '../components/PageMeta'
 
 const nameOf = (href: string) => COURSE_LINKS[href] ?? CASE_CARDS.find((c) => `/cases/${c.slug}` === href)?.company + ' 사례'
 const short = (title: string) => title.split(' — ')[0]
@@ -193,6 +194,7 @@ export function CourseDetail({ c }: { c: Course }) {
             <p className="eyebrow">{c.kicker}</p>
             <h1 className="title">{c.h1}</h1>
             <p className="subtitle muted">{c.answer}</p>
+            <Updated />
           </header>
           {c.facts ? (
             <dl className="cd-facts">
@@ -204,6 +206,7 @@ export function CourseDetail({ c }: { c: Course }) {
               ))}
             </dl>
           ) : null}
+          <PriceLine />
         </div>
 
         <div className="wrap cd">

@@ -82,6 +82,33 @@ export const articleLd = (a: { path: string; headline: string; description: stri
   ...(a.about ? { about: { '@type': 'Organization', name: a.about } } : {}),
 })
 
+/** 공개 견적 기준 — 과정·서비스가 같이 쓴다 */
+const trainingOffer = () => ({
+  '@type': 'Offer',
+  category: 'Paid',
+  url: `${SITE}/pricing`,
+  priceSpecification: {
+    '@type': 'UnitPriceSpecification',
+    price: INSTRUCTOR_HOURLY,
+    priceCurrency: 'KRW',
+    unitText: '강사 1시간',
+    valueAddedTaxIncluded: false,
+  },
+  description: `강사 시간당 ${INSTRUCTOR_HOURLY / 10_000}만 원(VAT 별도). 출강은 하루 최소 ${MIN_BILLABLE_HOURS_PER_DAY}시간, 인원에 따라 기술 튜터가 붙습니다.`,
+})
+
+/** 비용 페이지 — 무엇을 얼마에 하는지 */
+export const serviceLd = (): object => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: '기업 AI 교육',
+  serviceType: 'AI 기업교육',
+  url: urlOf('/pricing'),
+  provider: orgRef(),
+  areaServed: { '@type': 'Country', name: '대한민국' },
+  offers: trainingOffer(),
+})
+
 /**
  * 과정 — 구글 '과정 정보'가 요구하는 offers(유료)와 hasCourseInstance(수업 방식·시간)를 채운다.
  * 수업 방식은 홈 FAQ대로 대면이 기본, 온라인도 된다. 값은 공개 견적 기준(강사 시간당 단가, VAT 별도) 그대로.
@@ -118,21 +145,7 @@ export const courseLd = (c: {
         }
       : {}),
     // isAccessibleForFree는 넣지 않는다 — false면 구글이 페이지 글을 유료(페이월) 콘텐츠로 읽는다. 유료인 것은 교육이고 offers가 말한다
-    offers: [
-      {
-        '@type': 'Offer',
-        category: 'Paid',
-        url: `${SITE}/#quote`,
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: INSTRUCTOR_HOURLY,
-          priceCurrency: 'KRW',
-          unitText: '강사 1시간',
-          valueAddedTaxIncluded: false,
-        },
-        description: `강사 시간당 ${INSTRUCTOR_HOURLY / 10_000}만 원(VAT 별도). 출강은 하루 최소 ${MIN_BILLABLE_HOURS_PER_DAY}시간, 인원에 따라 기술 튜터가 붙습니다.`,
-      },
-    ],
+    offers: [trainingOffer()],
     hasCourseInstance: (['Onsite', 'Online'] as const).map((courseMode) => ({
       '@type': 'CourseInstance',
       courseMode,

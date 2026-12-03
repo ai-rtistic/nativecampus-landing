@@ -6,10 +6,10 @@ import type { Course } from './types'
 export default {
   slug: 'claude',
   kind: 'topic',
-  title: '클로드 교육 — 귀사의 Claude 환경에 맞춰 짜는 실무 과정 | 네이티브캠퍼스',
+  title: '클로드 · 클로드 코드 교육 — 귀사의 Claude 환경에 맞춘 실무 과정 | 네이티브캠퍼스',
   description:
     '클로드(Claude) 기업 교육. Projects와 Skills, Claude Code 업무지시서(CLAUDE.md), 메일·캘린더 MCP 연결, Agent SDK까지 실습합니다. 한화솔루션 Claude Enterprise 과정을 운영했습니다.',
-  h1: '클로드(Claude) 교육',
+  h1: '클로드(Claude) · 클로드 코드 교육',
   kicker: 'Claude · Claude Code · Cowork',
   answer:
     '네이티브캠퍼스의 클로드 교육은 Claude와 Claude Code를 귀사 업무에 붙이는 과정입니다. 반나절~1일이나 프로젝트형으로 짜고, 팀 규칙은 CLAUDE.md에 적고 반복 절차는 Skills로 묶습니다. 한화솔루션은 회사 도구가 Claude Enterprise로 정해져, 과정도 그 환경 하나로 다시 짰습니다.',
