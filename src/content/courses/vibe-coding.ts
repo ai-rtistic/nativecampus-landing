@@ -1,5 +1,5 @@
 /** 바이브코딩 교육 — 근거: 프리셋 pbl(공통 교육 + 코칭)·intro, 한화솔루션(바이브코딩으로 화면 만들기·결과물 22건),
- *  네이버페이(바이브코딩 프로젝트, 제한 고객 — 장소 쓰지 않음), LIG넥스원(AI 코딩 에이전트 실습), 과정표 도구 실무(바이브코딩 · 현대카드) */
+ *  네이버페이(바이브코딩 프로젝트, 제한 고객 — 장소 쓰지 않음), LIG D&A(AI 코딩 에이전트 실습), 과정표 도구 실무(바이브코딩 · 현대카드) */
 import type { Course } from './types'
 
 export default {
@@ -54,7 +54,7 @@ export default {
       href: '/cases/naverpay',
     },
     {
-      company: 'LIG넥스원',
+      company: 'LIG D&A',
       text: '코드 대신 업무지시서로 AI 코딩 에이전트에게 대시보드와 엑셀 취합 프로그램을 맡긴 실습',
       href: '/cases/lig-nex1',
     },

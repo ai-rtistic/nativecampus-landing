@@ -25,3 +25,15 @@ describe('화면 글자는 한글 브랜드 이름', () => {
     expect(websiteLd()).toMatchObject({ name: '네이티브캠퍼스', alternateName: 'native campus' })
   })
 })
+
+describe('LIG넥스원은 LIG D&A로 (2026-12-03 오너: 사명 변경)', () => {
+  it.each(ROUTES.map((r) => [r.path, r] as const))('%s — 옛 이름은 "옛 LIG넥스원"으로만', (_p, r) => {
+    const text = `${r.title} ${r.description} ${visibleText(renderToString(r.render()))}`
+    expect(text.replace(/옛 LIG넥스원/g, '')).not.toContain('LIG넥스원')
+  })
+  it('로고 이름도 LIG D&A', async () => {
+    const { proof } = await import('./content/home')
+    expect(proof.logos.some((l) => l.name === 'LIG D&A')).toBe(true)
+    expect(proof.logos.some((l) => l.name === 'LIG넥스원')).toBe(false)
+  })
+})

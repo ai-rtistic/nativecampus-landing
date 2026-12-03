@@ -1,4 +1,4 @@
-/** AI 에이전트 교육 — 근거: 프리셋 intro·multi-agent·agent-sdk, 사례 넥슨코리아·LIG넥스원·SK E&S·삼성전자 DS부문, 한세실업(Codex) */
+/** AI 에이전트 교육 — 근거: 프리셋 intro·multi-agent·agent-sdk, 사례 넥슨코리아·LIG D&A·SK E&S·삼성전자 DS부문, 한세실업(Codex) */
 import type { Course } from './types'
 
 export default {
@@ -6,11 +6,11 @@ export default {
   kind: 'topic',
   title: 'AI 에이전트 교육 — 반복 업무를 에이전트에게 맡기는 실습 | 네이티브캠퍼스',
   description:
-    'AI 에이전트 교육. 챗봇과 에이전트의 차이부터 업무지시서, Skills, MCP 연결, 멀티에이전트, Agent SDK까지 실습합니다. 넥슨코리아·LIG넥스원·SK E&S에서 에이전트 과정을 운영했습니다.',
+    'AI 에이전트 교육. 챗봇과 에이전트의 차이부터 업무지시서, Skills, MCP 연결, 멀티에이전트, Agent SDK까지 실습합니다. 넥슨코리아·LIG D&A·SK E&S에서 에이전트 과정을 운영했습니다.',
   h1: 'AI 에이전트 교육',
   kicker: '에이전트 입문 · 멀티에이전트 · Agent SDK',
   answer:
-    'AI 에이전트 교육은 파일을 읽고 일을 마무리하는 AI를 업무에 붙이는 과정입니다. 업무지시서와 Skills로 반복 업무 하나를 맡기고, 결과를 검증하는 법까지 익힙니다. 넥슨코리아, LIG넥스원, SK E&S에서 에이전트 과정을 운영했습니다.',
+    'AI 에이전트 교육은 파일을 읽고 일을 마무리하는 AI를 업무에 붙이는 과정입니다. 업무지시서와 Skills로 반복 업무 하나를 맡기고, 결과를 검증하는 법까지 익힙니다. 넥슨코리아, LIG D&A, SK E&S에서 에이전트 과정을 운영했습니다.',
   fits: [
     '챗봇 답을 복사해 엑셀에 붙이는 일이 매일 반복될 때',
     '같은 양식과 기준을 AI에게 매번 다시 설명하고 있을 때',
@@ -48,7 +48,7 @@ export default {
       href: '/cases/nexon-korea',
     },
     {
-      company: 'LIG넥스원',
+      company: 'LIG D&A',
       text: '업무지시서 AGENTS.md와 Skills로 리서치 에이전트, 대시보드, 취합 프로그램 실습',
       href: '/cases/lig-nex1',
     },

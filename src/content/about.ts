@@ -33,7 +33,7 @@ export const about = {
     { org: '미래에셋증권 · 미래에셋생명', period: '25.하 – 26.상' },
     { org: '롯데케미칼', period: '25.하 · 26.상' },
     { org: '셀트리온', period: '26.상' },
-    { org: 'LIG넥스원', period: '26.상' },
+    { org: 'LIG D&A', period: '26.상' },
     { org: 'SK E&S', period: '25.하 – 26' },
     { org: '카카오엔터테인먼트', period: '25.하' },
     { org: '아모레퍼시픽', period: '25.상' },
