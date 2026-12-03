@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { LEAD_DAYS, dayStatus, firstOpenDay, formatDay, formatDays, isDay, monthCells, openDayCount, readAvailability, shiftMonth } from './availability'
+import { dayStatus, firstOpenDay, formatDay, formatDays, isDay, monthCells, openDayCount, readAvailability, shiftMonth } from './availability'
 
-// 오늘(from)에서 준비 기간(14일)이 지난 11-30부터 고를 수 있다. 11-30~12-02는 마감
-const a = { from: '2026-11-16', to: '2027-02-27', closed: ['2026-11-30', '2026-12-01', '2026-12-02'] }
+const a = { from: '2026-11-30', to: '2027-02-27', closed: ['2026-12-01', '2026-12-02'] }
 
 describe('마감 날짜 응답', () => {
   it('날짜 세 칸만 남긴다 — 다른 값이 와도 내보내지 않는다', () => {
@@ -19,7 +18,7 @@ describe('마감 날짜 응답', () => {
 
 describe('달력', () => {
   it('오늘·범위 밖·주말·마감을 가른다', () => {
-    expect(dayStatus('2026-11-16', a)).toBe('out')
+    expect(dayStatus('2026-11-30', a)).toBe('out')
     expect(dayStatus('2027-03-01', a)).toBe('out')
     expect(dayStatus('2026-12-05', a)).toBe('weekend')
     expect(dayStatus('2026-12-01', a)).toBe('closed')
@@ -58,13 +57,12 @@ describe('달력', () => {
   })
 })
 
-describe('준비 기간 — 문의 후 보통 2~3주', () => {
-  it('오늘부터 LEAD_DAYS일 안의 평일은 고를 수 없다(soon). 그 뒤부터 열린다', () => {
+describe('준비 기간 없음 — 비어 있는 날은 모두 고른다 (2026-12-03 오너: 모두 열기)', () => {
+  it('내일부터 비어 있는 평일은 모두 고를 수 있다', () => {
     const a = { from: '2026-12-03', to: '2027-03-03', closed: [] }
-    expect(LEAD_DAYS).toBe(14)
-    expect(dayStatus('2026-12-07', a)).toBe('soon')
-    expect(dayStatus('2026-12-16', a)).toBe('soon')
-    expect(dayStatus('2026-12-17', a)).toBe('open')
+    expect(dayStatus('2026-12-04', a)).toBe('open')
+    expect(dayStatus('2026-12-07', a)).toBe('open')
+    expect(dayStatus('2026-12-16', a)).toBe('open')
   })
   it('주말·공휴일·마감 표시는 그대로', () => {
     const a = { from: '2026-12-03', to: '2027-03-03', closed: ['2026-12-21'] }

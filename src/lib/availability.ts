@@ -4,13 +4,7 @@
  * import는 api/availability.ts에서도 쓴다 — 이 파일은 다른 모듈에 기대지 않는다.
  */
 export type Availability = { from: string; to: string; closed: string[] }
-export type DayStatus = 'out' | 'weekend' | 'holiday' | 'soon' | 'closed' | 'open'
-
-/**
- * 준비 기간(일) — 페이지가 '문의 후 교육까지 보통 2~3주'라고 말하므로 그 안의 날은 달력에서 고르지 않게 한다 (2026-12-03 2차 검토).
- * 급한 일정은 문의에 적어 받는다. 바꾸려면 이 숫자 하나만 고친다.
- */
-export const LEAD_DAYS = 14
+export type DayStatus = 'out' | 'weekend' | 'holiday' | 'closed' | 'open'
 
 /**
  * 공휴일·대체공휴일 (2026-11-06 기준 2027년 월력요항 집계). 임시공휴일은 지정되면 더한다.
@@ -40,13 +34,12 @@ export function readAvailability(raw: unknown): Availability | null {
   return { from, to, closed }
 }
 
-/** 오늘(from)과 범위 밖은 고를 수 없고, 주말과 공휴일, 준비 기간(LEAD_DAYS) 안의 날도 받지 않는다 */
+/** 오늘(from)과 범위 밖은 고를 수 없고, 주말과 공휴일도 받지 않는다. 준비 기간으로 닫는 날은 없다 (2026-12-03 오너: 모두 열기) */
 export function dayStatus(day: string, availability: Availability): DayStatus {
   if (day <= availability.from || day > availability.to) return 'out'
   const weekday = toDate(day).getUTCDay()
   if (weekday === 0 || weekday === 6) return 'weekend'
   if (HOLIDAYS.has(day)) return 'holiday'
-  if (day < toDay(new Date(toDate(availability.from).getTime() + LEAD_DAYS * 86_400_000))) return 'soon'
   return availability.closed.includes(day) ? 'closed' : 'open'
 }
 
