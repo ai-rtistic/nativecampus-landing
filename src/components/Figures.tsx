@@ -197,10 +197,11 @@ function Groups({ f }: { f: Extract<Figure, { fig: 'groups' }> }) {
   )
 }
 
-export function Photo({ src, alt, caption, w, h, className = '' }: { src: string; alt: string; caption: string; w: number; h: number; className?: string }) {
+/** top: 제목 바로 아래 사진 — 첫 화면의 가장 큰 요소(LCP)라 늦게 받지 않는다. 본문 사진은 lazy */
+export function Photo({ src, alt, caption, w, h, className = '', top = false }: { src: string; alt: string; caption: string; w: number; h: number; className?: string; top?: boolean }) {
   return (
     <figure className={`fig fig--wide fig--photo ${className}`}>
-      <img src={src} alt={alt} width={w} height={h} loading="lazy" decoding="async" />
+      <img src={src} alt={alt} width={w} height={h} loading={top ? 'eager' : 'lazy'} decoding={top ? 'auto' : 'async'} />
       <figcaption className="fig__cap">{caption}</figcaption>
     </figure>
   )

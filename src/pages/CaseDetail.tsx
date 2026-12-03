@@ -38,7 +38,7 @@ export function CaseDetail({ c }: { c: Case }) {
 
         {c.hero ? (
           <div className="wrap">
-            <Photo {...c.hero} className="story-hero__photo" />
+            <Photo {...c.hero} className="story-hero__photo" top />
           </div>
         ) : null}
 
