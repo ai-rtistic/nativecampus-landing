@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
-import { quote as copy } from '../content/home'
+import { glance, quote as copy } from '../content/home'
+import { glanceText, withExample } from '../lib/glance'
+import { SITE } from '../data/site'
 import { won } from '../lib/estimate'
 import { RollingNumber } from '../components/RollingNumber'
 import { quoteFor, LIMITS, type QuoteInput } from '../lib/quote'
@@ -38,39 +40,43 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
   }
 
   return (
-    <section id="quote" className="section section--soft" aria-labelledby="quote-title">
-      <div className="wrap spec">
-        <div className="spec__head">
+    <section id="quote" className="section qh" aria-labelledby="quote-title">
+      <div className="wrap">
+        <div className="qh__head">
           <p className="eyebrow">{copy.eyebrow}</p>
           <h2 id="quote-title" className="title">
             {copy.title}
           </h2>
           <p className="subtitle muted">{copy.sub}</p>
-          <p className="caption muted">{copy.rules}</p>
         </div>
-        <div className="spec__body quote">
-          <div className="quote__inputs">
-            <NumberField label={copy.fields.headcount} unit="명" value={form.headcount} max={LIMITS.headcount} onChange={set('headcount')} />
-            <NumberField label={copy.fields.days} unit="일" value={form.days} max={LIMITS.days} onChange={set('days')} />
-            <NumberField label={copy.fields.hoursPerDay} unit="시간" value={form.hoursPerDay} max={LIMITS.hoursPerDay} onChange={set('hoursPerDay')} />
-            <div className="field">
-              <span>{copy.fields.mode}</span>
-              <div className="seg" role="group" aria-label={copy.fields.mode}>
-                {(['onsite', 'remote'] as const).map((m) => (
-                  <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>
-                    {copy.modes[m]}
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
 
-          <div className="quote__result" aria-live="polite">
+        <div className="qh__grid">
+          <div className="qh__calc" aria-live="polite">
+            <p className="qh__sentence">
+              <span className="qh__nw">
+                <InlineNumber label={copy.fields.headcount} value={form.headcount} max={LIMITS.headcount} onChange={set('headcount')} />
+                명이
+              </span>{' '}
+              <span className="qh__nw">
+                <InlineNumber label={copy.fields.days} value={form.days} max={LIMITS.days} onChange={set('days')} />일 동안,
+              </span>{' '}
+              <span className="qh__nw">
+                하루 <InlineNumber label={copy.fields.hoursPerDay} value={form.hoursPerDay} max={LIMITS.hoursPerDay} onChange={set('hoursPerDay')} />
+                시간
+              </span>
+            </p>
+            <div className="seg qh__seg" role="group" aria-label={copy.fields.mode}>
+              {(['onsite', 'remote'] as const).map((m) => (
+                <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>
+                  {copy.modes[m]}
+                </button>
+              ))}
+            </div>
             {q.ok ? (
               <>
                 {q.cohortChoices.length > 0 ? (
-                  <div className="field">
-                    <span>{q.cohortChoices[0].cohorts === 1 ? copy.cohortQuestion : copy.cohortSplit}</span>
+                  <div className="qh__cohorts">
+                    <span className="caption muted">{q.cohortChoices[0].cohorts === 1 ? copy.cohortQuestion : copy.cohortSplit}</span>
                     <div className="chips">
                       {q.cohortChoices.map((c) => (
                         <button
@@ -86,44 +92,36 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
                     </div>
                   </div>
                 ) : null}
-                <p className="caption muted">VAT 별도</p>
-                <p className="quote__total">
+                <p className="qh__total">
                   <RollingNumber text={won(q.total)} />
                 </p>
-                <p className="body-sm muted">VAT 포함 {won(q.withVat)}</p>
-                <ul className="nc-facts quote__facts">
+                <p className="qh__meta">
+                  VAT 별도 · VAT 포함 {won(q.withVat)} · 1인당 {won(q.perPerson)}
+                </p>
+                <ul className="qh__parts">
                   <li>
-                    <span>구성</span>
-                    <span>
-                      {mode === 'onsite'
-                        ? `강사 1명 + 기술 튜터 ${q.tutors}명${q.cohorts > 1 ? ` · ${q.cohorts}차수` : ''}`
-                        : `강사 1명 · 비대면${q.cohorts > 1 ? ` · ${q.cohorts}회차` : ''}`}
-                    </span>
+                    {mode === 'onsite'
+                      ? `강사 1명 + 기술 튜터 ${q.tutors}명${q.cohorts > 1 ? ` · ${q.cohorts}차수` : ''}`
+                      : `강사 1명 · 비대면${q.cohorts > 1 ? ` · ${q.cohorts}회차` : ''}`}
                   </li>
                   <li>
-                    <span>1인당</span>
-                    <span>{won(q.perPerson)} (VAT 별도)</span>
-                  </li>
-                  <li>
-                    <span>계산 시간</span>
-                    <span>
-                      {q.billableHours}시간{q.minCharged ? ' (출강은 하루 최소 4시간으로 셉니다)' : ''}
-                    </span>
+                    {q.billableHours}시간으로 계산{q.minCharged ? ' (출강은 하루 최소 4시간)' : ''}
                   </li>
                 </ul>
-                <p className="caption muted">{copy.extras}</p>
-                <p className="caption muted">{copy.adjust}</p>
               </>
             ) : (
-              <p className="muted">{q.reason === 'empty' ? copy.empty : copy.range}</p>
+              <p className="muted qh__empty">{q.reason === 'empty' ? copy.empty : copy.range}</p>
             )}
+            <p className="qh__fine">
+              {copy.rules} {copy.extras}
+            </p>
           </div>
 
-          <div className="quote__calendar">
-            <p className="heading">{copy.calendarTitle}</p>
+          <div className="qh__cal">
+            <p className="qh__cal-title">{copy.calendarTitle}</p>
             {cal.kind === 'calendar' ? (
               <>
-                <p className="body-sm muted">{copy.calendarNote}</p>
+                <p className="caption muted">{copy.calendarNote}</p>
                 <Calendar availability={cal.availability} picked={picked} onPick={setPicked} />
               </>
             ) : cal.kind === 'manual' ? (
@@ -135,33 +133,79 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
             ) : (
               <p className="body-sm muted">일정표를 불러오는 중입니다.</p>
             )}
-            {picked.length > 0 ? <p className="body-sm">고른 날짜: {picked.map(formatDay).join(', ')}</p> : null}
+            <div className="qh__send">
+              <p className="caption muted">{picked.length > 0 ? `고른 날짜: ${picked.map(formatDay).join(', ')}` : '날짜는 골라도, 비워 둬도 됩니다.'}</p>
+              <a
+                className="nc-btn nc-btn--primary"
+                href="#contact"
+                data-cta="quote"
+                onClick={() => onSend({ quote: q.ok ? input : null, days: picked, manual })}
+              >
+                {copy.send}
+              </a>
+            </div>
           </div>
-
-          <p>
-            <a
-              className="nc-btn nc-btn--primary"
-              href="#contact"
-              data-cta="quote"
-              onClick={() => onSend({ quote: q.ok ? input : null, days: picked, manual })}
-            >
-              {copy.send}
-            </a>
-          </p>
         </div>
+
+        <Memo />
       </div>
     </section>
   )
 }
 
-function NumberField(props: { label: string; unit: string; value: string; max: number; onChange: (e: React.ChangeEvent<HTMLInputElement>) => void }) {
+/** 품의서에 옮길 것 — 계산기·달력에 없는 항목만 한 줄로. '항목 복사'는 예전 한눈에 보기 전체를 평문으로 넣는다 */
+function Memo() {
+  const rows = withExample(glance.rows, glance.example)
+  const [state, setState] = useState<'idle' | 'done' | 'failed'>('idle')
+  const copyRows = () => {
+    const text = glanceText(glance.copyTitle, rows, SITE)
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => setState('done'), () => setState('failed'))
+    else setState('failed')
+  }
+  const shown = glance.rows.filter((r) => MEMO_KEYS.includes(r.k))
   return (
-    <label className="field">
-      <span>{props.label}</span>
-      <span className="unit-input">
-        <input className="input" type="number" inputMode="numeric" min={1} max={props.max} step={1} value={props.value} onChange={props.onChange} />
-        <span className="unit-input__unit">{props.unit}</span>
-      </span>
+    <div className="qh__memo">
+      <p className="qh__memo-title">품의서에 옮길 것</p>
+      <dl className="qh__memo-list">
+        {shown.map((r) => (
+          <div key={r.k}>
+            <dt>{r.k}</dt>
+            <dd>{r.v}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="qh__memo-actions">
+        <a className="nc-btn" href={glance.brief.href}>
+          {glance.brief.label}
+        </a>
+        <button type="button" className="nc-btn" onClick={copyRows}>
+          {glance.copy}
+        </button>
+        <span className="caption muted" aria-live="polite">
+          {state === 'done' ? glance.copied : state === 'failed' ? glance.failed : ''}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+const MEMO_KEYS = ['서류', '장소', '보안', '고용보험 환급']
+
+/** 문장 속 숫자 칸 — 글자 수만큼 넓어진다 */
+function InlineNumber(props: { label: string; value: string; max: number; onChange: (e: React.ChangeEvent<HTMLInputElement>) => void }) {
+  return (
+    <label className="qh__num">
+      <span className="sr-only">{props.label}</span>
+      <input
+        type="number"
+        inputMode="numeric"
+        min={1}
+        max={props.max}
+        step={1}
+        value={props.value}
+        onChange={props.onChange}
+        style={{ width: `${Math.max(1, props.value.length) + 0.9}ch` }}
+      />
     </label>
   )
 }

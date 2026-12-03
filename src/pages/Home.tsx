@@ -11,7 +11,6 @@ import { AudienceBento } from '../sections/AudienceBento'
 import { Field } from '../sections/Field'
 import { InstructorBand } from '../sections/InstructorBand'
 import { Faq } from '../sections/Faq'
-import { Glance } from '../sections/Glance'
 import { QuoteCalendar, type Carry } from '../sections/QuoteCalendar'
 import { Contact } from '../sections/Contact'
 
@@ -35,7 +34,6 @@ export function Home() {
       <MadeGrid />
       <Field />
       <Process />
-      <Glance />
       <QuoteCalendar onSend={setCarry} />
       <Faq />
       <Contact carry={carry} />
