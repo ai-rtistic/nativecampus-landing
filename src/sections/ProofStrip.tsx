@@ -7,7 +7,7 @@ import { proof } from '../content/home'
  */
 const logoHeight = (w: number, h: number) => Math.round(52 * (w / h) ** -0.47 * 10) / 10
 
-/** 근거 줄 — 넓은 화면에서는 멈춘 격자, 좁은 화면에서는 한 줄로 천천히 흐른다. 움직임 줄이기면 어디서나 멈춘 격자 */
+/** 근거 줄 — 로고 줄과 이름 줄이 서로 반대로 천천히 흐른다(2026-12-03 오너). 마우스를 올리면 멈추고, 움직임 줄이기면 멈춘 격자 */
 export function ProofStrip() {
   const row = (hidden: boolean) => (
     <ul className="marquee__row" aria-hidden={hidden || undefined}>
@@ -15,6 +15,13 @@ export function ProofStrip() {
         <li key={l.file} style={{ '--lh': logoHeight(l.w, l.h), '--la': (l.w / l.h).toFixed(3) } as CSSProperties}>
           <img src={`/images/logos/${l.file}`} alt={hidden ? '' : l.name} width={l.w} height={l.h} loading="lazy" />
         </li>
+      ))}
+    </ul>
+  )
+  const names = (hidden: boolean) => (
+    <ul className="marquee__row marquee__row--names" aria-hidden={hidden || undefined}>
+      {proof.names.map((n) => (
+        <li key={n}>{n}</li>
       ))}
     </ul>
   )
@@ -36,6 +43,12 @@ export function ProofStrip() {
         <div className="marquee__track">
           {row(false)}
           {row(true)}
+        </div>
+      </div>
+      <div className="marquee marquee--names">
+        <div className="marquee__track">
+          {names(false)}
+          {names(true)}
         </div>
       </div>
     </section>

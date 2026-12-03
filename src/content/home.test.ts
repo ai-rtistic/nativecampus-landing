@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { audiences, hero, how } from './home'
+import { audiences, hero, how, proof } from './home'
 import { COURSES } from './courses'
 import { glyphsFor } from '../lib/hangul'
 
@@ -54,5 +54,22 @@ describe('첫 화면 결과물 사진 (2026-12-03 오너: 대시보드만 보이
   })
   it('설명은 도구가 아니라 결과물이라고 쓴다', () => {
     expect(hero.shotNote).toBe('수강생이 교육에서 만든 결과물의 예시 화면입니다. 이름과 숫자는 가상입니다.')
+  })
+})
+
+describe('함께한 기업·기관 띠 (2026-12-03 오너: 고정 말고 흐르게, 더 많이)', () => {
+  it('이름 줄은 원본에 있는 곳만 — 강사 이력이나 사례·과정 글에 나온다', async () => {
+    const { about } = await import('./about')
+    const { CASES } = await import('./cases')
+    const corpus = JSON.stringify([about, CASES, COURSES])
+    for (const n of proof.names) expect(corpus, n).toContain(n)
+  })
+  it('로고가 있는 곳은 이름 줄에 다시 쓰지 않고, 이름은 겹치지 않는다', () => {
+    const logoNames = new Set(proof.logos.map((l) => l.name))
+    expect(proof.names.filter((n) => logoNames.has(n))).toEqual([])
+    expect(new Set(proof.names).size).toBe(proof.names.length)
+  })
+  it('로고와 이름을 합쳐 30곳 이상', () => {
+    expect(proof.logos.length + proof.names.length).toBeGreaterThanOrEqual(30)
   })
 })
