@@ -7,21 +7,16 @@ import { proof } from '../content/home'
  */
 const logoHeight = (w: number, h: number) => Math.round(52 * (w / h) ** -0.47 * 10) / 10
 
-/** 근거 줄 — 로고 줄과 이름 줄이 서로 반대로 천천히 흐른다(2026-12-03 오너). 마우스를 올리면 멈추고, 움직임 줄이기면 멈춘 격자 */
+/** 근거 줄 — 로고 두 줄이 서로 반대로 천천히 흐른다(2026-12-03 오너). 마우스를 올리면 멈추고, 움직임 줄이기면 멈춘 격자 */
 export function ProofStrip() {
-  const row = (hidden: boolean) => (
+  const half = Math.ceil(proof.logos.length / 2)
+  const lines = [proof.logos.slice(0, half), proof.logos.slice(half)]
+  const row = (logos: typeof proof.logos, hidden: boolean) => (
     <ul className="marquee__row" aria-hidden={hidden || undefined}>
-      {proof.logos.map((l) => (
+      {logos.map((l) => (
         <li key={l.file} style={{ '--lh': logoHeight(l.w, l.h), '--la': (l.w / l.h).toFixed(3) } as CSSProperties}>
           <img src={`/images/logos/${l.file}`} alt={hidden ? '' : l.name} width={l.w} height={l.h} loading="lazy" />
         </li>
-      ))}
-    </ul>
-  )
-  const names = (hidden: boolean) => (
-    <ul className="marquee__row marquee__row--names" aria-hidden={hidden || undefined}>
-      {proof.names.map((n) => (
-        <li key={n}>{n}</li>
       ))}
     </ul>
   )
@@ -39,18 +34,14 @@ export function ProofStrip() {
         <p className="caption muted">{proof.period} 기준</p>
       </div>
       <p className="caption muted proof__title">함께한 기업·기관</p>
-      <div className="marquee">
-        <div className="marquee__track">
-          {row(false)}
-          {row(true)}
+      {lines.map((logos, i) => (
+        <div key={i} className={`marquee${i ? ' marquee--reverse' : ''}`}>
+          <div className="marquee__track">
+            {row(logos, false)}
+            {row(logos, true)}
+          </div>
         </div>
-      </div>
-      <div className="marquee marquee--names">
-        <div className="marquee__track">
-          {names(false)}
-          {names(true)}
-        </div>
-      </div>
+      ))}
     </section>
   )
 }

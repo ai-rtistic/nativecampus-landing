@@ -57,19 +57,20 @@ describe('첫 화면 결과물 사진 (2026-12-03 오너: 대시보드만 보이
   })
 })
 
-describe('함께한 기업·기관 띠 (2026-12-03 오너: 고정 말고 흐르게, 더 많이)', () => {
-  it('이름 줄은 원본에 있는 곳만 — 강사 이력이나 사례·과정 글에 나온다', async () => {
+describe('함께한 기업·기관 띠 (2026-12-03 오너: 고정 말고 흐르게, 이름 말고 회사 로고를 회색으로)', () => {
+  it('로고 파일이 다 있고, 이름은 겹치지 않는다', async () => {
+    const { existsSync } = await import('node:fs')
+    for (const l of proof.logos) expect(existsSync(`public/images/logos/${l.file}`), l.file).toBe(true)
+    expect(new Set(proof.logos.map((l) => l.name)).size).toBe(proof.logos.length)
+  })
+  it('새로 넣은 로고(logo-15부터)는 강사 이력이나 사례·과정 글에 나온 곳만', async () => {
     const { about } = await import('./about')
     const { CASES } = await import('./cases')
     const corpus = JSON.stringify([about, CASES, COURSES])
-    for (const n of proof.names) expect(corpus, n).toContain(n)
+    for (const l of proof.logos.filter((x) => Number(x.file.slice(5, 7)) >= 15)) expect(corpus, l.name).toContain(l.name)
   })
-  it('로고가 있는 곳은 이름 줄에 다시 쓰지 않고, 이름은 겹치지 않는다', () => {
-    const logoNames = new Set(proof.logos.map((l) => l.name))
-    expect(proof.names.filter((n) => logoNames.has(n))).toEqual([])
-    expect(new Set(proof.names).size).toBe(proof.names.length)
-  })
-  it('로고와 이름을 합쳐 30곳 이상', () => {
-    expect(proof.logos.length + proof.names.length).toBeGreaterThanOrEqual(30)
+  it('글자 줄 없이 로고만 25곳 이상', () => {
+    expect('names' in proof).toBe(false)
+    expect(proof.logos.length).toBeGreaterThanOrEqual(25)
   })
 })

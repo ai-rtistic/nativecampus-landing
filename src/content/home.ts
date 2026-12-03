@@ -43,47 +43,38 @@ export const proof = {
     { n: '4.8 / 5', label: '평균 만족도' },
     { n: '50곳+', label: '함께한 기업·기관' },
   ],
+  /**
+   * 로고 26곳 — 앞 13곳과 뒤 13곳이 두 줄로 서로 반대로 흐른다 (2026-12-03 오너: 이름 말고 회사 로고를 회색으로).
+   * logo-15~28은 위키미디어 공용·위키백과의 공개 로고 파일과 동국제강그룹 공식 사이트 로고를 투명 바탕 PNG로 다듬은 것.
+   * 코스맥스·한세실업은 쓸 만한 로고 파일을 못 구했고, 교보악사자산운용은 해상도가 낮아 뺐다
+   */
   logos: [
-    { file: 'logo-01.png', name: 'SK', w: 344, h: 270 },
     { file: 'logo-04.png', name: '삼성', w: 457, h: 71 },
+    { file: 'logo-01.png', name: 'SK', w: 344, h: 270 },
+    { file: 'logo-15.png', name: '한국은행', w: 460, h: 144 },
     { file: 'logo-02.png', name: '현대', w: 459, h: 70 },
+    { file: 'logo-16.png', name: '네이버페이', w: 460, h: 204 },
     { file: 'logo-11.png', name: '한화', w: 436, h: 121 },
+    { file: 'logo-17.png', name: 'LIG넥스원', w: 460, h: 91 },
     { file: 'logo-13.png', name: '카카오', w: 429, h: 132 },
+    { file: 'logo-18.png', name: '셀트리온', w: 460, h: 118 },
+    { file: 'logo-19.png', name: '롯데케미칼', w: 460, h: 71 },
     { file: 'logo-14.png', name: 'NC', w: 270, h: 146 },
-    { file: 'logo-08.png', name: '미래에셋', w: 458, h: 108 },
-    { file: 'logo-10.png', name: '아모레퍼시픽', w: 429, h: 44 },
+    { file: 'logo-20.png', name: '현대카드', w: 460, h: 92 },
     { file: 'logo-03.png', name: 'KBS', w: 431, h: 143 },
+    { file: 'logo-08.png', name: '미래에셋', w: 458, h: 108 },
+    { file: 'logo-21.png', name: '넥슨코리아', w: 460, h: 140 },
+    { file: 'logo-10.png', name: '아모레퍼시픽', w: 429, h: 44 },
+    { file: 'logo-22.png', name: '카카오페이', w: 460, h: 148 },
+    { file: 'logo-23.png', name: '현대캐피탈', w: 460, h: 79 },
     { file: 'logo-12.png', name: '동국제약', w: 410, h: 150 },
+    { file: 'logo-24.png', name: '카카오엔터테인먼트', w: 460, h: 200 },
+    { file: 'logo-25.png', name: 'DB Inc.', w: 460, h: 257 },
+    { file: 'logo-26.png', name: '이랜드', w: 361, h: 270 },
+    { file: 'logo-27.png', name: '동국제강그룹', w: 460, h: 87 },
+    { file: 'logo-28.png', name: 'CS윈드', w: 460, h: 99 },
     { file: 'logo-06.png', name: '한국농어촌공사', w: 337, h: 249 },
     { file: 'logo-09.png', name: '연세대학교', w: 460, h: 133 },
-  ],
-  /**
-   * 로고 파일이 없는 곳 — 이름으로 흐르는 둘째 줄 (2026-12-03 오너: 고정 말고 흐르게, 기업이 더 많다).
-   * 강사 이력(about.ts)과 사례·과정 글에 나온 곳만. 로고 줄과 겹치지 않는다. 로고 파일이 생기면 위로 옮긴다
-   */
-  names: [
-    '삼성전자 DS',
-    '한화솔루션',
-    '한국은행',
-    '네이버페이',
-    '카카오페이',
-    '현대캐피탈',
-    '현대카드',
-    '롯데케미칼',
-    '셀트리온',
-    'LIG넥스원',
-    'SK E&S',
-    'SK에코플랜트',
-    '넥슨코리아',
-    '카카오엔터테인먼트',
-    '미래에셋생명',
-    '코스맥스',
-    '동국제강그룹',
-    'DB Inc.',
-    '이랜드',
-    '한세실업',
-    'CS윈드',
-    '교보악사자산운용',
   ],
 }
 

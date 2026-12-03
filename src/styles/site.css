@@ -326,10 +326,9 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 .marquee__row li { flex: none; margin-right: clamp(36px, 4.4vw, 64px); }
 .marquee__row img { height: calc(var(--lh) * var(--u)); width: calc(var(--lh) * var(--la) * var(--u)); display: block; filter: grayscale(1); opacity: .66; mix-blend-mode: multiply; }
 @media (max-width: 720px) { .proof { --u: .78px; } }
-/* 둘째 줄 — 로고 파일이 없는 곳의 이름. 로고 줄과 반대로, 조금 더 느리게 흐른다 */
-.marquee--names { margin-top: var(--space-4); }
-.marquee--names .marquee__track { animation-duration: 70s; animation-direction: reverse; }
-.marquee__row--names li { font-size: clamp(17px, 1.6vw, 21px); font-weight: 650; letter-spacing: -.02em; color: var(--ink-muted); opacity: .8; white-space: nowrap; margin-right: clamp(32px, 3.6vw, 56px); }
+/* 둘째 줄 — 첫 줄과 반대로, 조금 다른 빠르기로 흐른다 */
+.marquee--reverse { margin-top: var(--space-4); }
+.marquee--reverse .marquee__track { animation-duration: 52s; animation-direction: reverse; }
 .proof .marquee:hover .marquee__track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
