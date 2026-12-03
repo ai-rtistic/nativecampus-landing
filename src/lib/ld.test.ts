@@ -10,6 +10,7 @@ describe('구조화 데이터', () => {
     expect(o.url).toBe('https://nativecampus.com')
     expect(o.parentOrganization.name).toBe('네이티브컴퍼니')
     expect(o.logo).toBe('https://nativecampus.com/icon-512.png')
+    expect(o.image).toBe('https://nativecampus.com/og/default.png')
   })
 
   it('WebSite', () => {
@@ -61,6 +62,7 @@ describe('Course · ProfilePage', () => {
     expect(c.offers[0].priceSpecification).toMatchObject({ price: 300000, priceCurrency: 'KRW', valueAddedTaxIncluded: false })
     expect(c.hasCourseInstance.map((i: any) => i.courseMode)).toEqual(['Onsite', 'Online'])
     expect(c.hasCourseInstance[0].courseWorkload).toBe('PT7H')
+    expect(c).not.toHaveProperty('isAccessibleForFree')
     expect(c.syllabusSections[0]).toEqual({ '@type': 'Syllabus', name: '프롬프트', timeRequired: 'PT2H' })
   })
 

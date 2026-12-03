@@ -20,6 +20,8 @@ export const orgLd = (): object => ({
   alternateName: BRAND_EN,
   url: SITE,
   logo: `${SITE}/icon-512.png`,
+  // 리치 결과 테스트가 지역 업체·회사 항목에 선택값 image를 권한다 (2026-12-04)
+  image: `${SITE}/og/default.png`,
   description: `${BRAND_DEF} ${BRAND_PITCH}`,
   knowsAbout: ['AI 기업교육', '생성형 AI', 'AI 에이전트', 'Claude', 'ChatGPT', '바이브코딩'],
   areaServed: 'KR',
@@ -109,7 +111,7 @@ export const courseLd = (c: {
           })),
         }
       : {}),
-    isAccessibleForFree: false,
+    // isAccessibleForFree는 넣지 않는다 — false면 구글이 페이지 글을 유료(페이월) 콘텐츠로 읽는다. 유료인 것은 교육이고 offers가 말한다
     offers: [
       {
         '@type': 'Offer',
