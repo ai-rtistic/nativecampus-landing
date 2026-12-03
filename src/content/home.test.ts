@@ -14,6 +14,15 @@ describe('설계 방식 — 커서가 쳐 넣는 마지막 문장', () => {
   it('조합 중간 글자까지 typedGlyphs에 있다 — 부분 글꼴에 들어가야 한다', () => {
     expect(how.typedGlyphs).toBe(glyphsFor([how.capAfter]))
   })
+  it('읽는 사람 목소리로 "우리 회사 업무" — "귀사"는 쓰지 않는다 (2026-12-03 오너: 그래야 내 것 같다)', () => {
+    for (const s of [how.title, how.capAfter, how.aria]) {
+      expect(s.replace(/ /g, ' ')).toContain('우리 회사 업무')
+      expect(s).not.toContain('귀사')
+    }
+  })
+  it('제목은 휴대폰에서 "우리 회사 / 업무로"로 갈라지지 않는다 — 셋을 붙는 공백으로 묶는다', () => {
+    expect(how.title).toContain('우리 회사 업무로')
+  })
 })
 
 describe('교육 대상 — 과정 소개로 읽혀야 한다 (2026-12-03 오너)', () => {
