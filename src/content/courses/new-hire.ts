@@ -4,7 +4,7 @@ import type { Course } from './types'
 export default {
   slug: 'new-hire',
   kind: 'audience',
-  title: '신입사원 AI 교육 — 입사 첫 달부터 쓰는 생성형 AI | native campus',
+  title: '신입사원 AI 교육 — 입사 첫 달부터 쓰는 생성형 AI | 네이티브캠퍼스',
   description:
     '신입사원 AI 교육을 입문 교육 일정 안에 하루로 넣습니다. 보안 수칙과 프롬프트를 배우고 메일 · 보고서 · 엑셀을 실습한 뒤 팀 과제로 마무리합니다. 롯데케미칼 · 미래에셋증권 · 한국은행 신입 과정을 맡았습니다.',
   h1: '신입사원 AI 교육, 부서 배치 전 하루',

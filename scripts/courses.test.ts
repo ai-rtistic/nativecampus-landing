@@ -42,7 +42,7 @@ describe('과정 페이지', () => {
     expect(c.faq.length).toBeGreaterThanOrEqual(3)
     expect(c.description.length).toBeGreaterThanOrEqual(80)
     expect(c.description.length).toBeLessThanOrEqual(160)
-    expect(c.title.endsWith('| native campus')).toBe(true)
+    expect(c.title.endsWith('| 네이티브캠퍼스')).toBe(true)
   })
 
   it('제목이 서로 다르다', () => {

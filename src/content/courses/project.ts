@@ -4,7 +4,7 @@ import type { Course } from './types'
 export default {
   slug: 'project',
   kind: 'audience',
-  title: '프로젝트형 AI 교육 — 1인 1과제를 1:1 코칭으로 완성 | native campus',
+  title: '프로젝트형 AI 교육 — 1인 1과제를 1:1 코칭으로 완성 | 네이티브캠퍼스',
   description:
     '프로젝트형 AI 교육(PBL)은 수강생마다 자기 업무 과제 하나를 정해 기획부터 완성까지 강사가 1:1로 코칭합니다. 15~30명, 2일 + 코칭부터 4주까지. 한화솔루션 · 네이버페이 · SK E&S 과정을 맡았습니다.',
   h1: '프로젝트형 AI 교육, 끝나면 업무 도구가 남습니다',

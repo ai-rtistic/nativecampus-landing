@@ -99,8 +99,8 @@ const aboutRoute: Route = {
 
 const privacy: Route = {
   path: '/privacy',
-  title: '개인정보처리방침 | native campus',
-  description: 'native campus(네이티브컴퍼니)의 개인정보처리방침. 문의 양식으로 받는 항목, 보관 기간, 보호책임자 연락처.',
+  title: '개인정보처리방침 | 네이티브캠퍼스',
+  description: '네이티브캠퍼스(네이티브컴퍼니)의 개인정보처리방침. 문의 양식으로 받는 항목, 보관 기간, 보호책임자 연락처.',
   jsonLd: [],
   render: () => <Privacy />,
 }
@@ -121,7 +121,7 @@ export const ROUTES: Route[] = [home, caseList, ...caseRoutes, courseList, ...co
 
 export const NOT_FOUND: Route = {
   path: '/404',
-  title: '페이지를 찾을 수 없습니다 | native campus',
+  title: '페이지를 찾을 수 없습니다 | 네이티브캠퍼스',
   description: '주소가 바뀌었거나 없는 페이지입니다.',
   jsonLd: [],
   noindex: true,

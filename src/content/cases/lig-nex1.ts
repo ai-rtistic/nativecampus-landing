@@ -8,7 +8,7 @@ export default {
   industry: '방산',
   partner: false,
   restricted: false,
-  title: 'LIG넥스원 AI 교육 사례 — 사내 자료 0건으로 만든 결과물 5종 | native campus',
+  title: 'LIG넥스원 AI 교육 사례 — 사내 자료 0건으로 만든 결과물 5종 | 네이티브캠퍼스',
   description:
     'LIG넥스원 전사 임직원 대상 생성형 AI 교육 사례. 2026년 4~5월 이틀 과정 4개 차수. 사내 자료 없이 공개 논문·뉴스와 가상 데이터로 논문 보고서, 사업 대시보드, 엑셀 취합 프로그램, 리서치 보고서를 만들었습니다.',
   h1: 'LIG넥스원 — 사내 자료 없이, 공개 자료와 가상 데이터로 만든 결과물 5종',

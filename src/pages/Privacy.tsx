@@ -12,7 +12,7 @@ export function Privacy() {
         </header>
         <div className="prose">
           <p>
-            {COMPANY.name}(이하 "회사")는 native campus(nativecampus.com)를 운영하며 「개인정보 보호법」 등 관련 법령을 지킵니다. 정보주체의 개인정보를 보호하고 관련 고충을 빠르게 처리하기 위해 다음과 같이 개인정보처리방침을 공개합니다.
+            {COMPANY.name}(이하 "회사")는 네이티브캠퍼스(nativecampus.com)를 운영하며 「개인정보 보호법」 등 관련 법령을 지킵니다. 정보주체의 개인정보를 보호하고 관련 고충을 빠르게 처리하기 위해 다음과 같이 개인정보처리방침을 공개합니다.
           </p>
           <h2>1. 처리하는 개인정보의 항목과 수집 방법</h2>
           <ul className="list-dot">

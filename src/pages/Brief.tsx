@@ -28,7 +28,7 @@ export function Brief() {
         </div>
         <article className="brief__paper">
           <header className="brief__head">
-            <img src="/logos/native-campus-kr.svg" alt="native campus 네이티브캠퍼스" width={150} height={39} />
+            <img src="/logos/native-campus-kr.svg" alt="네이티브캠퍼스" width={150} height={39} />
             <p className="caption muted">
               {brief.kicker} · {brief.asOf}
             </p>

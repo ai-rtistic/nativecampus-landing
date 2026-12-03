@@ -4,7 +4,7 @@ import type { Course } from './types'
 export default {
   slug: 'ai-agent',
   kind: 'topic',
-  title: 'AI 에이전트 교육 — 반복 업무를 에이전트에게 맡기는 실습 | native campus',
+  title: 'AI 에이전트 교육 — 반복 업무를 에이전트에게 맡기는 실습 | 네이티브캠퍼스',
   description:
     'AI 에이전트 교육. 챗봇과 에이전트의 차이부터 업무지시서, Skills, MCP 연결, 멀티에이전트, Agent SDK까지 실습합니다. 넥슨코리아·LIG넥스원·SK E&S에서 에이전트 과정을 운영했습니다.',
   h1: 'AI 에이전트 교육',

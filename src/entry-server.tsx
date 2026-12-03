@@ -17,10 +17,10 @@ export function render(path: string): { html: string; head: string } {
 
 /** llms.txt — AI 답변(ChatGPT·Perplexity 등)이 사이트를 한 번에 읽도록 회사 소개와 페이지 목록 */
 export function llmsTxt(): string {
-  const link = (r: (typeof ROUTES)[number]) => `- [${r.title.replace(/ \| native campus$/, '')}](${r.path === '/' ? `${SITE}/` : SITE + r.path}): ${r.description}`
+  const link = (r: (typeof ROUTES)[number]) => `- [${r.title.replace(/ \| 네이티브캠퍼스$/, '')}](${r.path === '/' ? `${SITE}/` : SITE + r.path}): ${r.description}`
   const group = (prefix: string) => ROUTES.filter((r) => r.path.startsWith(prefix)).map(link)
   return [
-    '# native campus (네이티브캠퍼스)',
+    '# 네이티브캠퍼스 (네이티브캠퍼스)',
     '',
     '> 기업 맞춤 AI 교육 브랜드. 귀사 업무를 먼저 듣고 커리큘럼을 짜고, 수강생은 귀사 업무로 실습해 각자 쓸 도구를 만들어 갑니다. 전 직원·신입·직무·리더 교육과 프로젝트형 과정을 운영합니다. 어학 교육은 하지 않습니다. native는 AI 네이티브를 뜻합니다.',
     '',

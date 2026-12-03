@@ -1,5 +1,5 @@
 /** 구조화 데이터(JSON-LD) — 검색·AI 답변이 읽는 회사·사이트·경로·FAQ 정보 */
-import { BRAND, BRAND_KO, COMPANY, SITE } from '../data/site'
+import { BRAND, BRAND_EN, COMPANY, SITE } from '../data/site'
 import { urlOf } from './head'
 
 export const ORG_ID = `${SITE}/#organization`
@@ -9,7 +9,7 @@ export const orgLd = (): object => ({
   '@type': ['Organization', 'EducationalOrganization'],
   '@id': ORG_ID,
   name: BRAND,
-  alternateName: BRAND_KO,
+  alternateName: BRAND_EN,
   url: SITE,
   logo: `${SITE}/icon-512.png`,
   description: '귀사 업무를 먼저 듣고 커리큘럼을 짜고, 귀사 업무로 실습해 쓸 도구를 남기는 AI 기업교육.',
@@ -24,7 +24,7 @@ export const websiteLd = (): object => ({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: BRAND,
-  alternateName: BRAND_KO,
+  alternateName: BRAND_EN,
   url: SITE,
   inLanguage: 'ko-KR',
   publisher: { '@id': ORG_ID },

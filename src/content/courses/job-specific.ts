@@ -4,7 +4,7 @@ import type { Course } from './types'
 export default {
   slug: 'job-specific',
   kind: 'audience',
-  title: '직무별 AI 교육 — 부서 업무가 곧 실습 예제 | native campus',
+  title: '직무별 AI 교육 — 부서 업무가 곧 실습 예제 | 네이티브캠퍼스',
   description:
     '직무별 AI 교육은 인사 · 재무 · 영업 · 구매 · 마케팅 부서 업무를 본뜬 예제로 실습합니다. 반나절~1일로 하거나 주 1회씩 4주로 나눕니다. 삼성전자 DS부문 · 현대캐피탈 · 코스맥스 직무별 과정을 맡았습니다.',
   h1: '직무별 AI 교육, 부서 업무로 실습합니다',

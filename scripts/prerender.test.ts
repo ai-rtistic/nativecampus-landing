@@ -45,7 +45,7 @@ describe('프리렌더 산출물', () => {
 
   it('llms.txt — 회사 소개와 모든 페이지 주소', () => {
     const txt = readFileSync('dist/llms.txt', 'utf8')
-    expect(txt.startsWith('# native campus')).toBe(true)
+    expect(txt.startsWith('# 네이티브캠퍼스')).toBe(true)
     for (const r of ROUTES) expect(txt).toContain(r.path === '/' ? `${SITE}/)` : `${SITE}${r.path})`)
   })
 

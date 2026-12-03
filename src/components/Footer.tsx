@@ -22,7 +22,7 @@ const COLUMNS = [
     ],
   },
   {
-    title: 'native campus',
+    title: '네이티브캠퍼스',
     links: [
       { href: '/cases', label: '고객 사례' },
       { href: '/about', label: '강사 소개' },
@@ -38,7 +38,7 @@ export function Footer() {
     <footer className="footer">
       <div className="wrap">
         <div className="footer__top">
-          <img src="/logos/native-campus-kr.svg" alt="native campus 네이티브캠퍼스" width={170} height={44} className="footer__logo" />
+          <img src="/logos/native-campus-kr.svg" alt="네이티브캠퍼스" width={170} height={44} className="footer__logo" />
           <div className="footer__cols">
             {COLUMNS.map((c) => (
               <div key={c.title}>

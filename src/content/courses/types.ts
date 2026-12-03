@@ -5,7 +5,7 @@
 export type Course = {
   slug: string
   kind: 'audience' | 'topic'
-  /** <title> — '{검색어} — {차별점 한 줄} | native campus' */
+  /** <title> — '{검색어} — {차별점 한 줄} | 네이티브캠퍼스' */
   title: string
   /** meta description 80~160자 */
   description: string

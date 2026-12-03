@@ -32,10 +32,10 @@ describe('사례 목록', () => {
   it('유쳐와 같은 9편, 같은 주소', () => {
     expect(CASES.map((c) => c.slug).sort()).toEqual([...SLUGS].sort())
   })
-  it('제목은 회사명으로 시작하고 | native campus로 끝난다, 서로 다르다', () => {
+  it('제목은 회사명으로 시작하고 | 네이티브캠퍼스로 끝난다, 서로 다르다 (2026-12-03 오너: 한글 표기)', () => {
     for (const c of CASES) {
       expect(c.title.startsWith(c.company)).toBe(true)
-      expect(c.title.endsWith('| native campus')).toBe(true)
+      expect(c.title.endsWith('| 네이티브캠퍼스')).toBe(true)
     }
     expect(new Set(CASES.map((c) => c.title)).size).toBe(CASES.length)
   })

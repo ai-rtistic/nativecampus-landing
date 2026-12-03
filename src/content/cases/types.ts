@@ -39,7 +39,7 @@ export type Case = {
   industry: string
   partner: boolean
   restricted: boolean
-  /** <title> — '{회사} AI 교육 사례 — {결과 한 줄} | native campus' */
+  /** <title> — '{회사} AI 교육 사례 — {결과 한 줄} | 네이티브캠퍼스' */
   title: string
   /** meta description, 80~160자 */
   description: string

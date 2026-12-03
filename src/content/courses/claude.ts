@@ -6,7 +6,7 @@ import type { Course } from './types'
 export default {
   slug: 'claude',
   kind: 'topic',
-  title: '클로드 교육 — 귀사의 Claude 환경에 맞춰 짜는 실무 과정 | native campus',
+  title: '클로드 교육 — 귀사의 Claude 환경에 맞춰 짜는 실무 과정 | 네이티브캠퍼스',
   description:
     '클로드(Claude) 기업 교육. Projects와 Skills, Claude Code 업무지시서(CLAUDE.md), 메일·캘린더 MCP 연결, Agent SDK까지 실습합니다. 한화솔루션 Claude Enterprise 과정을 운영했습니다.',
   h1: '클로드(Claude) 교육',

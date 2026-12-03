@@ -261,7 +261,7 @@ export const instructor = {
   title: 'AI를 연구하던 사람이 직접 가르칩니다.',
   sub: 'AI 기술 기반 스타트업 연구원 출신. NLP와 멀티모달 AI를 연구했습니다. 2025~2026년 기업·기관 50곳 이상에서 강의했습니다.',
   name: '이재준',
-  role: 'native campus 대표 강사',
+  role: '네이티브캠퍼스 대표 강사',
   photo: '/images/lee-jaejun.jpg',
   more: '강사 소개 보기',
 }
@@ -306,7 +306,7 @@ export const glance = {
   /** 두 줄로 끊는다 — 좁은 왼쪽 칸에서 '것,'만 아래로 떨어지지 않게 */
   title: ['품의서에 옮길 것,', '한 장에.'],
   sub: '견적 기준과 일정까지 공개합니다.',
-  copyTitle: 'native campus AI 기업교육 — 한눈에 보기',
+  copyTitle: '네이티브캠퍼스 AI 기업교육 — 한눈에 보기',
   rows: [
     { k: '견적 기준', v: '강사 시간당 30만 원, 기술 튜터 1명당 시간당 10만 원. VAT 별도.', open: true },
     { k: '일정', v: '문의 후 교육까지 보통 2~3주.', open: true },

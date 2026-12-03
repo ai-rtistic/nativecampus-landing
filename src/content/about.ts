@@ -3,10 +3,10 @@
  * 강의 이력은 회사와 시기만 — 과정명은 쓰지 않는다. 대기업만 (instructor.ts 목록이 이미 그 기준).
  */
 export const about = {
-  title: '이재준 — native campus 대표 강사 | AI 기업교육',
-  description: 'native campus 대표 강사 이재준. NLP·멀티모달 AI 연구원 출신으로, 2025~2026년 50곳 이상의 기업·기관에서 생성형 AI와 AI 에이전트를 가르쳤습니다.',
+  title: '이재준 — 네이티브캠퍼스 대표 강사 | AI 기업교육',
+  description: '네이티브캠퍼스 대표 강사 이재준. NLP·멀티모달 AI 연구원 출신으로, 2025~2026년 50곳 이상의 기업·기관에서 생성형 AI와 AI 에이전트를 가르쳤습니다.',
   name: '이재준',
-  role: 'native campus 대표 · 메인 강사',
+  role: '네이티브캠퍼스 대표 · 메인 강사',
   jobTitle: '네이티브컴퍼니 대표 — 기업 AI 교육',
   photo: '/images/lee-jaejun.jpg',
   h1: '연구하던 AI를, 이제 가르칩니다.',

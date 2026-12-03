@@ -7,7 +7,7 @@ export default {
   industry: '의류 제조',
   partner: false,
   restricted: false,
-  title: '한세실업 AI 교육 사례 — 테크팩 PDF를 엑셀 한 행으로, 세 번째 과정 | native campus',
+  title: '한세실업 AI 교육 사례 — 테크팩 PDF를 엑셀 한 행으로, 세 번째 과정 | 네이티브캠퍼스',
   description:
     '한세실업 원가·바이어 대응·내부회계 실무자 대상 AI 교육 사례. 2025년 파이썬 프로젝트 과정에 이어 2026년 Codex 기반 4회 16시간 과정까지. 테크팩 정리, 감사 증빙 수집, 생산실적 취합 도구를 만들었습니다.',
   h1: '한세실업 — 테크팩 PDF가 코스팅 시트 한 행이 되기까지',

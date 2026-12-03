@@ -5,7 +5,7 @@ import type { Course } from './types'
 export default {
   slug: 'chatgpt',
   kind: 'topic',
-  title: '챗GPT 교육 — 맞춤 GPT부터 Codex 업무 도구까지 | native campus',
+  title: '챗GPT 교육 — 맞춤 GPT부터 Codex 업무 도구까지 | 네이티브캠퍼스',
   description:
     '챗GPT(ChatGPT) 기업 교육. 프롬프트, ChatGPT 프로젝트와 맞춤 GPT, 데이터 분석, ChatGPT 데스크톱 Codex로 업무 도구 만들기까지 실습합니다. 삼성전자 DS부문·한세실업 과정을 운영했습니다.',
   h1: '챗GPT(ChatGPT) 교육',

@@ -6,7 +6,7 @@ export default {
   industry: '에너지',
   partner: false,
   restricted: false,
-  title: 'SK E&S AI 교육 사례 — 직원이 만드는 AI 에이전트, 2년 프로젝트 멘토링 | native campus',
+  title: 'SK E&S AI 교육 사례 — 직원이 만드는 AI 에이전트, 2년 프로젝트 멘토링 | 네이티브캠퍼스',
   description:
     'SK E&S 직원들이 자기 업무용 AI 에이전트를 직접 만들도록 2025년과 2026년 두 해 동안 멘토링했습니다. 첫해 7개 조가 과제 기획서 12건을 냈고, 이듬해 공시 판단·정보보안 문의·가스전 설비 이슈 3개 과제를 이어 갔습니다.',
   h1: 'SK E&S — 500개 도면을 뒤지던 엔지니어가 만드는 AI 설비 엔지니어',

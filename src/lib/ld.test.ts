@@ -2,18 +2,18 @@ import { describe, expect, it } from 'vitest'
 import { breadcrumbLd, faqLd, orgLd, websiteLd } from './ld'
 
 describe('구조화 데이터', () => {
-  it('Organization — 소문자 이름, 한글 이름, 운영사', () => {
+  it('Organization — 한글 이름, 영문 다른 이름, 운영사 (2026-12-03 오너: 화면은 한글)', () => {
     const o = orgLd() as Record<string, any>
     expect(o['@type']).toEqual(['Organization', 'EducationalOrganization'])
-    expect(o.name).toBe('native campus')
-    expect(o.alternateName).toBe('네이티브캠퍼스')
+    expect(o.name).toBe('네이티브캠퍼스')
+    expect(o.alternateName).toBe('native campus')
     expect(o.url).toBe('https://nativecampus.com')
     expect(o.parentOrganization.name).toBe('네이티브컴퍼니')
     expect(o.logo).toBe('https://nativecampus.com/icon-512.png')
   })
 
   it('WebSite', () => {
-    expect(websiteLd()).toMatchObject({ '@type': 'WebSite', name: 'native campus', url: 'https://nativecampus.com' })
+    expect(websiteLd()).toMatchObject({ '@type': 'WebSite', name: '네이티브캠퍼스', url: 'https://nativecampus.com' })
   })
 
   it('BreadcrumbList — 처음부터, 절대 주소로', () => {

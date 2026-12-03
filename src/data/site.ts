@@ -1,7 +1,8 @@
 /** 사이트 전역 값 — 주소·법정 고지·문의 폼. 바꿀 일이 생기면 여기 한 곳만 고친다. */
 export const SITE = 'https://nativecampus.com'
-export const BRAND = 'native campus'
-export const BRAND_KO = '네이티브캠퍼스'
+/** 화면에 쓰는 이름은 한글 (2026-12-03 오너). 영문은 검색용 다른 이름으로만 */
+export const BRAND = '네이티브캠퍼스'
+export const BRAND_EN = 'native campus'
 
 /** 법정 고지 (2026-12-02 오너). 메일은 개인정보처리방침·푸터 사업자 줄에만 쓴다 — 문의는 폼 하나로 받는다 */
 export const COMPANY = {

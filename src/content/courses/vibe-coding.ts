@@ -5,7 +5,7 @@ import type { Course } from './types'
 export default {
   slug: 'vibe-coding',
   kind: 'topic',
-  title: '바이브코딩 교육 — 코딩 없이 내 업무 도구를 완성하는 실습 | native campus',
+  title: '바이브코딩 교육 — 코딩 없이 내 업무 도구를 완성하는 실습 | 네이티브캠퍼스',
   description:
     '바이브코딩 기업 교육. 말로 지시해 엑셀 취합 도구, 대시보드, 실행 프로그램, 문서 챗봇을 만들고 1:1 코칭으로 완성합니다. 한화솔루션 비개발 직무 20여 명이 결과물 22건을 만들었습니다.',
   h1: '바이브코딩 교육',

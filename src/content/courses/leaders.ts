@@ -4,7 +4,7 @@ import type { Course } from './types'
 export default {
   slug: 'leaders',
   kind: 'audience',
-  title: '리더 AI 교육 — 맡길 일과 관리 기준을 정하는 특강·실습 | native campus',
+  title: '리더 AI 교육 — 맡길 일과 관리 기준을 정하는 특강·실습 | 네이티브캠퍼스',
   description:
     '임원 · 팀장 대상 리더 AI 교육입니다. 2~4시간 특강부터 직접 실습하는 1일 과정까지 짭니다. AI에 무엇을 맡기고 결과를 어떻게 검토할지 정합니다. 롯데지주 · SK에코플랜트 · 한세실업 리더 과정을 맡았습니다.',
   h1: '리더 AI 교육, 무엇을 맡기고 어떻게 관리할지',

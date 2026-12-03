@@ -4,7 +4,7 @@ import type { Course } from './types'
 export default {
   slug: 'all-employees',
   kind: 'audience',
-  title: '전 직원 AI 교육 — 수백 명을 같은 기준으로, 차수를 나눠 | native campus',
+  title: '전 직원 AI 교육 — 수백 명을 같은 기준으로, 차수를 나눠 | 네이티브캠퍼스',
   description:
     '전 직원 AI 교육을 반나절에서 2일 사이로 짭니다. 보안 수칙, 프롬프트, 문서 작성, AI 에이전트 실습까지 한 기준으로 맞춥니다. 한 차수는 80명까지이고, 더 많으면 차수를 나눕니다.',
   h1: '전 직원 AI 교육, 모두 같은 출발선에서',

@@ -7,7 +7,7 @@ export default {
   industry: '반도체',
   partner: true,
   restricted: true,
-  title: '삼성전자 DS부문 AI 교육 사례 — 14개월 이어진 직무별 하루 과정 | native campus',
+  title: '삼성전자 DS부문 AI 교육 사례 — 14개월 이어진 직무별 하루 과정 | 네이티브캠퍼스',
   description:
     '삼성전자 DS부문 People팀(인사)과 재경·구매·영업마케팅 등 Staff 직무 대상 AI 교육 사례입니다. 2025년 9월부터 14개월 동안 하루 과정을 여러 차수 열었고, 조별로 가상 데이터를 써서 직무 과제를 화면까지 만들었습니다.',
   h1: '삼성전자 DS부문 — 인사팀 6개 차수에서 Staff 6개 직무로, 14개월',

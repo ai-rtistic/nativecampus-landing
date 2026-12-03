@@ -11,8 +11,8 @@ export function Nav({ tone, current }: { tone: 'stage' | 'paper'; current?: stri
   return (
     <header className={`nav nav--${tone}`}>
       <div className="wrap nav__in">
-        <a className="nav__logo" href="/" aria-label="native campus 처음으로">
-          <img src={logo} alt="native campus" width={132} height={22} />
+        <a className="nav__logo" href="/" aria-label="네이티브캠퍼스 처음으로">
+          <img src={logo} alt="네이티브캠퍼스" width={132} height={22} />
         </a>
         <nav className="nav__links" aria-label="주요 메뉴">
           {LINKS.map((l) => (
