@@ -27,7 +27,7 @@ export const hero = {
    * 가운데 멀티에이전트·오른쪽 문서 챗봇은 scripts/made/*.html을 render.py로 그린다(과정표 multi-agent-pipeline·RAG 모듈의 실습 결과물 예시).
    */
   shots: [
-    { kind: '자동화', src: '/images/made/bank-of-korea.webp', alt: '데이터를 모아 집계하는 터미널 자동화 예시 화면' },
+    { kind: '대시보드', src: '/images/made/nexon-korea.webp', alt: '오늘의 지표를 한 화면에 모은 대시보드 예시 화면' },
     { kind: '멀티에이전트', src: '/images/made/multi-agent.webp', alt: '조사·분석·작성·검토 에이전트가 보고서 하나를 만드는 멀티에이전트 예시 화면' },
     { kind: '챗봇', src: '/images/made/doc-chat.webp', alt: '사내 규정 문서에서 출처를 달아 답하는 챗봇 예시 화면' },
   ],
