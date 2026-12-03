@@ -227,11 +227,12 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 /* 첫 화면 */
 .hero { padding: var(--space-12) 0 0; overflow: hidden; }
 /* 글 덩어리 하나: 페이지 가운데에 놓이고, 안의 글은 모두 같은 왼쪽 선에서 시작한다(타이핑해도 흔들리지 않게) */
-.hero__text { display: grid; justify-content: center; justify-items: start; text-align: left; gap: var(--space-2); }
+/* 가운데 정렬 (2026-12-03 오너: 왼쪽 정렬은 아래 가운데 사진과 어긋나고, 문구 사이 빈 줄에 커서만 왼쪽에 남아 어색하다) */
+.hero__text { display: grid; justify-content: center; justify-items: center; text-align: center; gap: var(--space-2); }
 .hero__label { font-size: clamp(17px, 1.7vw, 22px); font-weight: 600; letter-spacing: -.01em; }
 .hero__title { font-size: clamp(44px, 7.4vw, 96px); font-weight: 650; letter-spacing: -.04em; line-height: 1.02; text-wrap: balance; }
 .hero__sub { font-size: clamp(18px, 2vw, 24px); color: var(--ink-muted); line-height: 1.45; max-width: 28em; text-wrap: balance; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: flex-start; margin-top: var(--space-2); }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: center; margin-top: var(--space-2); }
 .hero__shots { position: relative; margin: var(--space-8) auto 0; width: min(1240px, 100%); aspect-ratio: 1240 / 600; }
 .hero__shot { position: absolute; display: block; height: auto; border-radius: 18px; outline: 1px solid var(--line); background: var(--surface); }
 .hero__shot--1 { width: 58%; left: 21%; top: 0; z-index: 2; }
@@ -443,7 +444,7 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 /* 첫 화면 제목 — 윗줄은 커서가 썼다 지웠다 하는 문구, 아랫줄 'AI 기업교육.'은 고정 */
 .hero__typed, .hero__fixed { display: block; white-space: nowrap; }
 /* 제목 덩어리는 가운데, 글은 왼쪽에서 시작 — 타이핑해도 줄이 흔들리지 않는다 */
-.hero__title { display: inline-grid; justify-items: start; text-align: left; }
+.hero__title { display: inline-grid; justify-items: center; text-align: center; }
 .hero__typed { display: grid; min-height: 1.02em; }
 .hero__typed > span { grid-area: 1 / 1; }
 .hero__sizer { visibility: hidden; }
@@ -660,7 +661,7 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 @media (max-width: 720px) { .proof__stats ul { gap: var(--space-2) 22px; } .proof__stats b { font-size: 24px; } .proof__stats span { font-size: 13px; } }
 /* 첫 화면 제품 화면 위 한 줄 안내 — 무엇의 화면인지 (2차 검토: 소프트웨어 회사로 읽히지 않게) */
 .hero__shots figcaption.hero__shotnote { position: absolute; top: -34px; left: 0; right: 0; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; text-align: center; }
-@media (max-width: 720px) { .hero__shots figcaption.hero__shotnote { position: static; margin-bottom: var(--space-1); text-align: left; } }
+@media (max-width: 720px) { .hero__shots figcaption.hero__shotnote { position: static; margin-bottom: var(--space-1); text-align: center; } }
 
 /* 다시 맡긴 곳: '…부터' 기록은 다음 기록까지 점선으로 잇는다 */
 .tl__gap { position: absolute; top: 50%; height: 0; margin-top: -1px; border-top: 2px dashed color-mix(in srgb, var(--native-blue) 55%, transparent); }
