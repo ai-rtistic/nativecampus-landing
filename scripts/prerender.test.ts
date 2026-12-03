@@ -70,9 +70,11 @@ describe('프리렌더 산출물', () => {
 
   it.each(ROUTES.filter((r) => r.path.startsWith('/cases/')).map((r) => r.path))('%s — Article에 발행일·수정일·그림', (path) => {
     const a = ldOf(path).find((b) => b['@type'] === 'Article')
-    expect(a.datePublished).toMatch(/^\d{4}-\d{2}-\d{2}$/)
-    expect(a.dateModified).toMatch(/^\d{4}-\d{2}-\d{2}$/)
-    expect(a.datePublished <= a.dateModified).toBe(true)
+    // 리치 결과 테스트: 날짜만 쓰면 '시간대 누락'이 뜬다 — 시간대 붙은 ISO 8601
+    const iso = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/
+    expect(a.datePublished).toMatch(iso)
+    expect(a.dateModified).toMatch(iso)
+    expect(Date.parse(a.datePublished) <= Date.parse(a.dateModified)).toBe(true)
     expect(a.image).toMatch(/^https:\/\/nativecampus\.com\/images\/cases\//)
   })
 

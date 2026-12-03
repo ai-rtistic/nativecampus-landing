@@ -17,8 +17,8 @@ if (!template.includes(ROOT) || !template.includes('<!--head-->')) throw new Err
 
 const fileOf = (path) => resolve(root, path === '/' ? 'dist/index.html' : `dist${path}.html`)
 
-// 한국 날짜로 — Vercel 빌드 서버는 UTC라 자정~오전 9시 빌드가 하루 전 날짜가 된다
-const today = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 10)
+// 한국 시각으로 — Vercel 빌드 서버는 UTC라 자정~오전 9시 빌드가 하루 전 날짜가 된다. 구조화 데이터 날짜는 시간대까지 적는다(리치 결과 테스트)
+const now = new Date(Date.now() + 9 * 3600_000).toISOString().slice(0, 19) + '+09:00'
 const git = (...args) => {
   try {
     return execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 30_000, env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } }).trim()
@@ -34,14 +34,14 @@ const { VERCEL_GIT_PROVIDER, VERCEL_GIT_REPO_OWNER, VERCEL_GIT_REPO_SLUG } = pro
 if (shallow() && VERCEL_GIT_PROVIDER === 'github' && VERCEL_GIT_REPO_OWNER && VERCEL_GIT_REPO_SLUG)
   git('fetch', '--unshallow', '--quiet', `https://github.com/${VERCEL_GIT_REPO_OWNER}/${VERCEL_GIT_REPO_SLUG}.git`)
 if (shallow()) console.warn('git 기록이 얕습니다 — 발행일이 실제보다 늦게 찍힐 수 있습니다')
-/** 수정일 — 내용 파일의 마지막 커밋. 커밋 안 한 변경이 있으면 오늘. 기록이 없으면 오늘 */
+/** 수정 시각 — 내용 파일의 마지막 커밋(%cI = 시간대 붙은 ISO). 커밋 안 한 변경이 있거나 기록이 없으면 지금 */
 const modifiedOf = (files) => {
-  if (!files.length) return today
-  if (git('status', '--porcelain', '--', ...files)) return today
-  return git('log', '-1', '--format=%cs', '--', ...files) || today
+  if (!files.length) return now
+  if (git('status', '--porcelain', '--', ...files)) return now
+  return git('log', '-1', '--format=%cI', '--', ...files) || now
 }
 /** 발행일 — 첫 파일이 처음 들어온 커밋 */
-const publishedOf = (files, modified) => (files.length ? git('log', '--diff-filter=A', '--format=%cs', '--', files[0]).split('\n').filter(Boolean).pop() : '') || modified
+const publishedOf = (files, modified) => (files.length ? git('log', '--diff-filter=A', '--format=%cI', '--', files[0]).split('\n').filter(Boolean).pop() : '') || modified
 const DATES = new Map(
   server.paths().map((p) => {
     const files = server.sourcesOf(p)
@@ -57,7 +57,7 @@ for (const path of [...server.paths(), '/404']) {
   await writeFile(fileOf(path), page)
 }
 
-const urls = server.paths().map((p) => `  <url><loc>${p === '/' ? server.SITE : server.SITE + p}</loc><lastmod>${DATES.get(p).modified}</lastmod></url>`)
+const urls = server.paths().map((p) => `  <url><loc>${p === '/' ? server.SITE : server.SITE + p}</loc><lastmod>${DATES.get(p).modified.slice(0, 10)}</lastmod></url>`)
 await writeFile(resolve(root, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`)
 await writeFile(resolve(root, 'dist/robots.txt'), server.robotsTxt())
 

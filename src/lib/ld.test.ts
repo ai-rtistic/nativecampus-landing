@@ -11,6 +11,7 @@ describe('구조화 데이터', () => {
     expect(o.parentOrganization.name).toBe('네이티브컴퍼니')
     expect(o.logo).toBe('https://nativecampus.com/icon-512.png')
     expect(o.image).toBe('https://nativecampus.com/og/default.png')
+    expect(o.address).toEqual({ '@type': 'PostalAddress', streetAddress: '원효로 115', addressLocality: '용산구', addressRegion: '서울특별시', addressCountry: 'KR' })
   })
 
   it('WebSite', () => {

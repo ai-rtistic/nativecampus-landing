@@ -6,10 +6,16 @@ import { urlOf } from './head'
 export const ORG_ID = `${SITE}/#organization`
 export const WEBSITE_ID = `${SITE}/#website`
 
+/** '서울특별시 용산구 원효로 115' → 시·도 / 시·군·구 / 나머지 (리치 결과 테스트가 addressLocality를 권한다). 우편번호는 기록에 없어 넣지 않는다 */
+const postalAddress = (full: string) => {
+  const [region, locality, ...street] = full.split(' ')
+  return { '@type': 'PostalAddress', streetAddress: street.join(' '), addressLocality: locality, addressRegion: region, addressCountry: 'KR' }
+}
+
 /** 다른 노드가 운영 조직을 가리킬 때 — @id에 이름·주소를 같이 둔다(@id를 풀지 않는 검사기도 이름을 읽게) */
 const orgRef = () => ({ '@type': 'Organization', '@id': ORG_ID, name: BRAND, url: SITE })
 
-/** 페이지 날짜 — 프리렌더가 git 기록에서 읽어 넣는다(scripts/prerender.mjs). YYYY-MM-DD */
+/** 페이지 날짜 — 프리렌더가 git 기록에서 읽어 넣는다(scripts/prerender.mjs). 시간대가 붙은 ISO 8601 (예: 2026-12-02T23:14:05+09:00) */
 export type PageDates = { published?: string; modified?: string }
 
 export const orgLd = (): object => ({
@@ -27,7 +33,7 @@ export const orgLd = (): object => ({
   areaServed: 'KR',
   telephone: COMPANY.tel,
   email: COMPANY.email,
-  address: { '@type': 'PostalAddress', streetAddress: COMPANY.address, addressCountry: 'KR' },
+  address: postalAddress(COMPANY.address),
   parentOrganization: { '@type': 'Organization', name: '네이티브컴퍼니' },
 })
 
