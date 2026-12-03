@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { contact as copy } from '../content/home'
-import { buildNote, submitInquiry, type Inquiry } from '../lib/inquiry'
+import { buildNote, INPUT_MAX, submitInquiry, type Inquiry } from '../lib/inquiry'
 import { formatDays } from '../lib/availability'
 import type { Carry } from './QuoteCalendar'
 
@@ -63,11 +63,11 @@ export function Contact({ carry }: { carry: Carry | null }) {
         <form className="contact__form" onSubmit={onSubmit}>
           {carry?.quote ? <p className="body-sm contact__carried">{copy.carried}</p> : null}
           <div className="contact__grid">
-            <Field label={copy.fields.company} placeholder={copy.placeholders.company} value={f.company} onChange={set('company')} required autoComplete="organization" />
-            <Field label={copy.fields.name} placeholder={copy.placeholders.name} value={f.name} onChange={set('name')} required autoComplete="name" />
-            <Field label={copy.fields.email} placeholder={copy.placeholders.email} value={f.email} onChange={set('email')} required type="email" autoComplete="email" />
-            <Field label={copy.fields.size} placeholder={copy.placeholders.size} value={f.size} onChange={set('size')} />
-            <Field label={copy.fields.when} placeholder={copy.placeholders.when} value={f.when} onChange={set('when')} />
+            <Field label={copy.fields.company} placeholder={copy.placeholders.company} value={f.company} onChange={set('company')} maxLength={INPUT_MAX.company} required autoComplete="organization" />
+            <Field label={copy.fields.name} placeholder={copy.placeholders.name} value={f.name} onChange={set('name')} maxLength={INPUT_MAX.name} required autoComplete="name" />
+            <Field label={copy.fields.email} placeholder={copy.placeholders.email} value={f.email} onChange={set('email')} maxLength={INPUT_MAX.email} required type="email" autoComplete="email" />
+            <Field label={copy.fields.size} placeholder={copy.placeholders.size} value={f.size} onChange={set('size')} maxLength={INPUT_MAX.size} />
+            <Field label={copy.fields.when} placeholder={copy.placeholders.when} value={f.when} onChange={set('when')} maxLength={INPUT_MAX.when} />
           </div>
           <div className="contact__hp" aria-hidden="true">
             <label>
@@ -77,7 +77,7 @@ export function Contact({ carry }: { carry: Carry | null }) {
           </div>
           <label className="field">
             <span>{copy.fields.note}</span>
-            <textarea className="input" value={f.note} onChange={set('note')} placeholder={copy.placeholders.note} required />
+            <textarea className="input" value={f.note} onChange={set('note')} maxLength={INPUT_MAX.note} placeholder={copy.placeholders.note} required />
           </label>
           <label className="consent body-sm">
             <input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} required />
@@ -99,7 +99,7 @@ export function Contact({ carry }: { carry: Carry | null }) {
   )
 }
 
-function Field(props: { label: string; value: string; onChange: (e: React.ChangeEvent<HTMLInputElement>) => void; placeholder?: string; required?: boolean; type?: string; autoComplete?: string }) {
+function Field(props: { label: string; value: string; maxLength?: number; onChange: (e: React.ChangeEvent<HTMLInputElement>) => void; placeholder?: string; required?: boolean; type?: string; autoComplete?: string }) {
   const { label, ...rest } = props
   return (
     <label className="field">

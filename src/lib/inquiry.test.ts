@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { availabilityState, buildNote, submitInquiry, type Inquiry } from './inquiry'
+import { availabilityState, buildNote, INPUT_MAX, submitInquiry, type Inquiry } from './inquiry'
 
 const fields: Inquiry = { company: '가나다', name: '홍길동', email: 'hong@example.com', size: '30명', when: '1월', note: '교육 문의', source: '/ · hero' }
 
@@ -71,6 +71,14 @@ describe('문의 전송 — native office 입구가 첫 수신처 (2026-12-03 �
   it('둘 다 실패하면 failed', async () => {
     const fetcher = vi.fn().mockRejectedValue(new TypeError('network'))
     await expect(submitInquiry(fields, meta, { form: GFORM, intake: INTAKE, fetcher })).resolves.toBe('failed')
+  })
+
+  it('입력 칸 길이는 입구 제한 안 — 넘치면 400이라 칸에서 미리 막는다', () => {
+    // 입구 제한: company 200 · name 100 · email 200 · people 50 · want 300 · message 5000
+    expect(INPUT_MAX).toEqual({ company: 200, name: 100, email: 200, size: 50, when: 300, note: 4500 })
+    // note는 견적 조건·희망 날짜 줄이 붙어 message가 되므로 여유를 둔다
+    const longest = buildNote('가'.repeat(INPUT_MAX.note), { headcount: 300, days: 10, hoursPerDay: 8, mode: 'onsite', cohorts: 4 }, Array.from({ length: 3 }, (_, i) => `2027-01-1${i}`))
+    expect(longest.length).toBeLessThanOrEqual(5000)
   })
 
   it('기본 입구 주소는 native office intake', async () => {

@@ -14,6 +14,10 @@ export type FormConfig = { action: string; fields: Record<InquiryField, string> 
 export type InquiryMeta = { page: string; hp: string }
 type Targets = { form?: FormConfig; intake?: string; fetcher?: typeof fetch }
 
+/** 입력 칸 최대 길이 — 입구 제한(company 200 · name 100 · email 200 · people 50 · want 300 · message 5000)을 넘으면 400.
+ * note는 견적 조건·희망 날짜 줄이 붙어 message가 되므로 4500으로 여유를 둔다 */
+export const INPUT_MAX = { company: 200, name: 100, email: 200, size: 50, when: 300, note: 4500 } as const
+
 /** 입구가 약속한 본문 — 비어 있는 선택 칸은 빼고 보낸다 */
 export function intakeBody(data: Inquiry, meta: InquiryMeta) {
   const opt = (v: string) => (v.trim() ? v.trim() : undefined)
