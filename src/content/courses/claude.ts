@@ -12,7 +12,7 @@ export default {
   h1: '클로드(Claude) 교육',
   kicker: 'Claude · Claude Code · Cowork',
   answer:
-    '클로드 교육은 Claude와 Claude Code를 귀사 업무에 붙이는 과정입니다. 팀 규칙은 CLAUDE.md에 적고, 반복 절차는 Skills로 묶습니다. 한화솔루션은 회사 도구가 Claude Enterprise로 정해졌습니다. 과정도 그 환경 하나로 다시 짰습니다.',
+    '네이티브캠퍼스의 클로드 교육은 Claude와 Claude Code를 귀사 업무에 붙이는 과정입니다. 반나절~1일이나 프로젝트형으로 짜고, 팀 규칙은 CLAUDE.md에 적고 반복 절차는 Skills로 묶습니다. 한화솔루션은 회사 도구가 Claude Enterprise로 정해져, 과정도 그 환경 하나로 다시 짰습니다.',
   fits: [
     '회사가 Claude를 도입했는데 쓰는 사람만 쓰고 있을 때',
     'Claude Code와 Cowork 중 무엇을 쓸지 정해야 할 때',

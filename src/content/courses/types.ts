@@ -30,6 +30,8 @@ export type Course = {
   /** 며칠 더 하면 붙는 모듈과 그 예 */
   /** end: 마지막 칸 — 원본 구성에 발표가 있을 때만 */
   extend?: { title: string; note: string; moduleIds: string[]; end?: { tag: string; title: string; text: string }; example?: { text: string; href?: string } }
+  /** 기본 구성 한 번의 시간 — 시간표(day)가 없는 과정만. 구조화 데이터 courseWorkload에 쓴다 (2026-12-04) */
+  hours?: number
   /** 함께 볼 과정 페이지 주소 (2~3) */
   related: string[]
 }

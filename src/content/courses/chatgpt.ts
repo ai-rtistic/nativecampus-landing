@@ -11,7 +11,7 @@ export default {
   h1: '챗GPT(ChatGPT) 교육',
   kicker: 'ChatGPT · GPTs · Codex',
   answer:
-    '챗GPT 교육은 ChatGPT를 귀사의 업무 도구로 쓰는 과정입니다. 질문법에서 시작해 맞춤 GPT를 만들고, Codex로 파일을 다루는 업무 도구까지 만듭니다. 삼성전자 DS부문 직무별 과정과 한세실업 Codex 과정을 운영했습니다.',
+    '네이티브캠퍼스의 챗GPT 교육은 ChatGPT를 귀사의 업무 도구로 쓰는 과정입니다. 반나절부터 4회 16시간까지, 질문법에서 시작해 맞춤 GPT를 만들고 Codex로 파일을 다루는 업무 도구까지 만듭니다. 삼성전자 DS부문 직무별 과정과 한세실업 Codex 과정을 운영했습니다.',
   fits: [
     '회사가 ChatGPT를 도입했지만 질문 몇 번에서 멈춰 있을 때',
     '팀의 검토 기준을 맞춤 GPT에 담아 함께 쓰고 싶을 때',

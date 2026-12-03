@@ -23,7 +23,9 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
     <div className="faq">
       {items.map((f) => (
         <details key={f.q} className="faq__item">
-          <summary>{f.q}</summary>
+          <summary>
+            <h3 className="faq__q">{f.q}</h3>
+          </summary>
           <p>{f.a}</p>
         </details>
       ))}
