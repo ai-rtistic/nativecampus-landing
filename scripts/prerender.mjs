@@ -26,8 +26,14 @@ const git = (...args) => {
     return ''
   }
 }
-// Vercel은 저장소를 얕게(최근 몇 커밋만) 받는다 — 오래된 날짜가 보이게 전체 기록을 한 번 받아 본다. 안 되면 있는 기록으로
-if (git('rev-parse', '--is-shallow-repository') === 'true') git('fetch', '--unshallow', '--quiet')
+// Vercel은 저장소를 얕게(최근 몇 커밋만) 받고 origin도 없다 — 오래된 발행일이 보이게 전체 기록을 받아 본다.
+// 공개 저장소라 Vercel이 알려 주는 GitHub 주소로 인증 없이 받는다. 안 되면 있는 기록으로
+const shallow = () => git('rev-parse', '--is-shallow-repository') === 'true'
+if (shallow()) git('fetch', '--unshallow', '--quiet')
+const { VERCEL_GIT_PROVIDER, VERCEL_GIT_REPO_OWNER, VERCEL_GIT_REPO_SLUG } = process.env
+if (shallow() && VERCEL_GIT_PROVIDER === 'github' && VERCEL_GIT_REPO_OWNER && VERCEL_GIT_REPO_SLUG)
+  git('fetch', '--unshallow', '--quiet', `https://github.com/${VERCEL_GIT_REPO_OWNER}/${VERCEL_GIT_REPO_SLUG}.git`)
+if (shallow()) console.warn('git 기록이 얕습니다 — 발행일이 실제보다 늦게 찍힐 수 있습니다')
 /** 수정일 — 내용 파일의 마지막 커밋. 커밋 안 한 변경이 있으면 오늘. 기록이 없으면 오늘 */
 const modifiedOf = (files) => {
   if (!files.length) return today
