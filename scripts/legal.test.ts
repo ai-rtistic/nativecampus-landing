@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { contact } from '../src/content/home'
-import { FORM } from '../src/data/site'
+import { FORM, INTAKE } from '../src/data/site'
 
 describe('문의 동의 문구', () => {
   it('목적·항목·보유 기간·거부 권리와 불이익을 모두 적는다', () => {
@@ -16,15 +16,19 @@ describe('문의 동의 문구', () => {
   })
 })
 
-describe('개인정보처리방침 잠금', () => {
-  it('구글폼을 연결하면(FORM.action) 처리방침에 Google 위탁·국외 이전을 적어야 한다', () => {
-    const privacy = readFileSync('src/pages/Privacy.tsx', 'utf8')
-    if (FORM.action) {
-      expect(privacy).toContain('Google')
-      expect(privacy).not.toContain('외부에 처리를 위탁하지 않습니다')
-    } else {
-      expect(privacy).toContain('외부에 처리를 위탁하지 않습니다')
+describe('개인정보처리방침 잠금 — 문의가 가는 곳은 모두 처리방침에 적는다', () => {
+  const privacy = readFileSync('src/pages/Privacy.tsx', 'utf8')
+  it('native office 입구(INTAKE)로 보내면 Supabase 위탁을 적는다', () => {
+    if (INTAKE) {
+      expect(privacy).toContain('Supabase, Inc.')
+      expect(privacy).not.toContain('위탁하지 않습니다')
     }
+  })
+  it('구글폼을 연결하면(FORM.action) Google 위탁·국외 이전도 적어야 한다', () => {
+    if (FORM.action) expect(privacy).toContain('Google')
+  })
+  it('어디로도 보내지 않을 때만 "위탁하지 않습니다"', () => {
+    if (!INTAKE && !FORM.action) expect(privacy).toContain('외부에 처리를 위탁하지 않습니다')
   })
 })
 
