@@ -21,14 +21,17 @@ export const hero = {
   sub: '귀사 업무로 실습하고, 견적 기준까지 공개합니다.',
   primary: { label: '커리큘럼 상담하기', href: '#contact' },
   secondary: { label: '견적·조건 한눈에 보기', href: '#glance' },
-  /** 제품 사진 — 수강생이 교육에서 만든 도구의 예시 화면(가짜 데이터). 가운데가 앞 */
   /** 브랜드 색(흑백 + 파랑)에 맞는 화면만 고른다 — 가운데가 앞. 화면마다 오른쪽 위에 '예시 화면 · 이름과 숫자는 가상' 표시가 박혀 있다 */
+  /**
+   * 세 장은 서로 다른 종류의 결과물 (2026-12-03 오너: 대시보드만 두 장이면 안 된다 — 멀티에이전트 등 다양하게).
+   * 가운데 멀티에이전트·오른쪽 문서 챗봇은 scripts/made/*.html을 render.py로 그린다(과정표 multi-agent-pipeline·RAG 모듈의 실습 결과물 예시).
+   */
   shots: [
-    { src: '/images/made/bank-of-korea.webp', alt: '데이터를 모아 집계하는 터미널 자동화 예시 화면' },
-    { src: '/images/made/samsung-ds.webp', alt: '계약 만료를 미리 알려 주는 대시보드 예시 화면' },
-    { src: '/images/made/nexon-korea.webp', alt: '오늘의 지표를 한 화면에 모은 대시보드 예시 화면' },
+    { kind: '자동화', src: '/images/made/bank-of-korea.webp', alt: '데이터를 모아 집계하는 터미널 자동화 예시 화면' },
+    { kind: '멀티에이전트', src: '/images/made/multi-agent.webp', alt: '조사·분석·작성·검토 에이전트가 보고서 하나를 만드는 멀티에이전트 예시 화면' },
+    { kind: '챗봇', src: '/images/made/doc-chat.webp', alt: '사내 규정 문서에서 출처를 달아 답하는 챗봇 예시 화면' },
   ],
-  shotNote: '수강생이 교육에서 만든 도구의 예시 화면입니다. 이름과 숫자는 가상입니다.',
+  shotNote: '수강생이 교육에서 만든 결과물의 예시 화면입니다. 이름과 숫자는 가상입니다.',
 }
 
 /** 근거 줄 — 숫자는 유쳐 content.ts stats(오너 확인), 로고는 유쳐 고객사 로고(대기업·기관). 로고 파일은 여백을 잘라 냈고 w·h는 그 크기다 */

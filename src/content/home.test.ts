@@ -36,3 +36,14 @@ describe('첫 화면 받침', () => {
     expect(hero.sub).not.toMatch(/강사|설계/)
   })
 })
+
+describe('첫 화면 결과물 사진 (2026-12-03 오너: 대시보드만 보이면 안 된다)', () => {
+  it('세 장이 서로 다른 종류의 결과물이다', () => {
+    const kinds = hero.shots.map((s) => s.kind)
+    expect(new Set(kinds).size).toBe(hero.shots.length)
+    expect(kinds).toContain('멀티에이전트')
+  })
+  it('설명은 도구가 아니라 결과물이라고 쓴다', () => {
+    expect(hero.shotNote).toBe('수강생이 교육에서 만든 결과물의 예시 화면입니다. 이름과 숫자는 가상입니다.')
+  })
+})

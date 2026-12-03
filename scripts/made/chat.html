@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- 사내 문서 Q&A 챗봇 — 과정표 RAG 트랙(문서를 넣고 출처를 달아 답하는 도우미)의 실습 결과물 예시. 문서·규정·숫자는 모두 가상 -->
+<html lang="ko"><meta charset="utf-8"><link rel="stylesheet" href="frame.css">
+<style>
+.docs { width: 228px; flex: none; border-right: 1px solid var(--line); background: #f7f8fb; padding: 18px 14px; display: flex; flex-direction: column; gap: 9px; }
+.docs h5 { font-size: 12.5px; font-weight: 600; color: var(--mut); }
+.doc { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 10px; background: #fff; border: 1px solid var(--line); }
+.doc i { width: 28px; height: 34px; border-radius: 4px; flex: none; display: grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 800; color: var(--a); background: color-mix(in srgb, var(--a) 12%, #fff); }
+.doc b { display: block; font-size: 13.5px; font-weight: 600; }
+.doc small { font-size: 11.5px; color: var(--mut); }
+.drop { margin-top: auto; padding: 12px; border: 1.5px dashed #c9cedb; border-radius: 10px; font-size: 12.5px; color: var(--mut); text-align: center; }
+.chat { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ctop { padding: 15px 22px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; }
+.ctop em { font-style: normal; font-size: 12px; font-weight: 600; color: var(--a); background: color-mix(in srgb, var(--a) 12%, #fff); padding: 3px 9px; border-radius: 10px; }
+.msgs { flex: 1; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.m { display: flex; gap: 10px; max-width: 86%; }
+.m.me { align-self: flex-end; flex-direction: row-reverse; }
+.av { width: 28px; height: 28px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; color: #fff; background: #b8bdca; }
+.m.bot .av { background: var(--a); }
+.bub { padding: 11px 14px; border-radius: 14px; font-size: 14.5px; line-height: 1.55; background: #f2f4f8; }
+.m.me .bub { background: var(--d); color: #fff; }
+.src { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.src span { font-size: 12px; padding: 3px 9px; border-radius: 7px; background: #fff; border: 1px solid #e1e4ea; border-left: 3px solid var(--a); color: #55596a; }
+.warn { background: #fff8ec; border: 1px solid #f3d9a8; }
+.input { margin: 0 22px 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: #9aa0ad; }
+.input b { background: var(--a); color: #fff; border-radius: 8px; padding: 5px 14px; font-size: 13.5px; }
+</style>
+<body><div class="stage">
+<span class="note">예시 화면 · 이름과 숫자는 가상입니다</span>
+<div class="win">
+  <div class="bar"><i></i><i></i><i></i><u>rules.local / 사내 규정 도우미</u></div>
+  <div class="body">
+    <aside class="docs">
+      <h5>넣은 문서 5개</h5>
+      <div class="doc"><i>PDF</i><span><b>출장·경비 규정</b><small>24쪽 · 20XX-03 개정</small></span></div>
+      <div class="doc"><i>PDF</i><span><b>복무 규정</b><small>18쪽</small></span></div>
+      <div class="doc"><i>DOC</i><span><b>경비 정산 FAQ</b><small>36문항</small></span></div>
+      <div class="doc"><i>XLS</i><span><b>증빙 서류 목록</b><small>시트 2개</small></span></div>
+      <div class="doc"><i>PDF</i><span><b>보안 수칙</b><small>9쪽</small></span></div>
+      <div class="drop">문서를 끌어다 놓으세요</div>
+    </aside>
+    <section class="chat">
+      <div class="ctop">사내 규정 도우미 <em>문서 5개에서만 답합니다</em></div>
+      <div class="msgs">
+        <div class="m me"><span class="av">나</span><div class="bub">출장비 정산은 언제까지 올려야 하나요?</div></div>
+        <div class="m bot"><span class="av">AI</span><div class="bub">출장에서 돌아온 날부터 14일 안에 올려야 합니다. 기한을 넘기면 부서장 확인을 함께 받아야 합니다.<div class="src"><span>출장·경비 규정 제12조</span><span>경비 정산 FAQ 7번</span></div></div></div>
+        <div class="m me"><span class="av">나</span><div class="bub">택시비도 영수증이 꼭 있어야 하나요?</div></div>
+        <div class="m bot"><span class="av">AI</span><div class="bub">네, 영수증이 필요합니다. 영수증이 없으면 사유서를 함께 내야 합니다.<div class="src"><span>증빙 서류 목록 · 교통비</span></div></div></div>
+        <div class="m me"><span class="av">나</span><div class="bub">해외 출장 로밍 요금도 지원되나요?</div></div>
+        <div class="m bot"><span class="av">AI</span><div class="bub warn">넣어 주신 문서에서는 로밍 요금에 관한 내용을 찾지 못했습니다. 담당 부서에 확인해 주세요.</div></div>
+      </div>
+      <div class="input">규정에 대해 물어보세요<b>보내기</b></div>
+    </section>
+  </div>
+</div>
+</div></body></html>
