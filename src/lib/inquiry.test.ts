@@ -3,31 +3,79 @@ import { availabilityState, buildNote, submitInquiry, type Inquiry } from './inq
 
 const fields: Inquiry = { company: '가나다', name: '홍길동', email: 'hong@example.com', size: '30명', when: '1월', note: '교육 문의', source: '/ · hero' }
 
-describe('문의 전송', () => {
-  it('구글폼 주소가 비어 있으면 아무 데도 보내지 않고 not-connected', async () => {
+const NOFORM = { action: '', fields: { company: '', name: '', email: '', size: '', when: '', note: '', source: '' } }
+const GFORM = { action: 'https://docs.google.com/forms/d/e/x/formResponse', fields: { company: 'entry.1', name: 'entry.2', email: 'entry.3', size: 'entry.4', when: 'entry.5', note: 'entry.6', source: 'entry.7' } }
+const INTAKE = 'https://example.supabase.co/functions/v1/intake'
+const meta = { page: 'https://nativecampus.com/', hp: '' }
+const ok = () => new Response(JSON.stringify({ ok: true, id: 'x' }), { status: 200 })
+
+describe('문의 전송 — native office 입구가 첫 수신처 (2026-12-03 오너: 세 사이트 폼 연결)', () => {
+  it('입구도 구글폼도 없으면 아무 데도 보내지 않고 not-connected', async () => {
     const fetcher = vi.fn()
-    await expect(submitInquiry(fields, { action: '', fields: { company: 'e.1', name: 'e.2', email: 'e.3', size: 'e.4', when: 'e.5', note: 'e.6', source: 'e.7' } }, fetcher)).resolves.toBe('not-connected')
+    await expect(submitInquiry(fields, meta, { form: NOFORM, intake: '', fetcher })).resolves.toBe('not-connected')
     expect(fetcher).not.toHaveBeenCalled()
   })
 
-  it('주소가 있으면 no-cors POST 한 번, entry id로 값을 담는다', async () => {
-    const fetcher = vi.fn().mockResolvedValue(new Response(null, { status: 200 }))
-    const form = { action: 'https://docs.google.com/forms/d/e/x/formResponse', fields: { company: 'entry.1', name: 'entry.2', email: 'entry.3', size: 'entry.4', when: 'entry.5', note: 'entry.6', source: 'entry.7' } }
-    await expect(submitInquiry(fields, form, fetcher)).resolves.toBe('sent')
+  it('입구에 JSON 한 번 — source campus, 인원·일정·내용·유입 경로를 약속한 이름으로', async () => {
+    const fetcher = vi.fn().mockResolvedValue(ok())
+    await expect(submitInquiry(fields, meta, { form: NOFORM, intake: INTAKE, fetcher })).resolves.toBe('sent')
     expect(fetcher).toHaveBeenCalledTimes(1)
     const [url, init] = fetcher.mock.calls[0]
-    expect(url).toBe(form.action)
+    expect(url).toBe(INTAKE)
     expect(init.method).toBe('POST')
-    expect(init.mode).toBe('no-cors')
-    const body = init.body as URLSearchParams
-    expect(body.get('entry.1')).toBe('가나다')
-    expect(body.get('entry.7')).toBe('/ · hero')
+    expect(init.headers).toEqual({ 'Content-Type': 'application/json' })
+    expect(JSON.parse(init.body)).toEqual({
+      source: 'campus', company: '가나다', name: '홍길동', email: 'hong@example.com',
+      people: '30명', want: '1월', message: '교육 문의', page: 'https://nativecampus.com/', ref: '/ · hero', hp: '',
+    })
   })
 
-  it('전송이 실패하면 failed', async () => {
+  it('비어 있는 선택 칸은 보내지 않는다', async () => {
+    const fetcher = vi.fn().mockResolvedValue(ok())
+    await submitInquiry({ ...fields, size: '', when: '' }, meta, { form: NOFORM, intake: INTAKE, fetcher })
+    const body = JSON.parse(fetcher.mock.calls[0][1].body)
+    expect(body).not.toHaveProperty('people')
+    expect(body).not.toHaveProperty('want')
+  })
+
+  it('허니팟 칸 값을 그대로 넘긴다 — 걸러내는 건 입구가 한다', async () => {
+    const fetcher = vi.fn().mockResolvedValue(ok())
+    await submitInquiry(fields, { ...meta, hp: 'spam' }, { form: NOFORM, intake: INTAKE, fetcher })
+    expect(JSON.parse(fetcher.mock.calls[0][1].body).hp).toBe('spam')
+  })
+
+  it('입구가 400이면 failed', async () => {
+    const fetcher = vi.fn().mockResolvedValue(new Response(JSON.stringify({ ok: false, error: 'bad' }), { status: 400 }))
+    await expect(submitInquiry(fields, meta, { form: NOFORM, intake: INTAKE, fetcher })).resolves.toBe('failed')
+  })
+
+  it('입구가 네트워크 오류면 failed', async () => {
     const fetcher = vi.fn().mockRejectedValue(new TypeError('network'))
-    const form = { action: 'https://docs.google.com/forms/d/e/x/formResponse', fields: { company: 'a', name: 'b', email: 'c', size: 'd', when: 'e', note: 'f', source: 'g' } }
-    await expect(submitInquiry(fields, form, fetcher)).resolves.toBe('failed')
+    await expect(submitInquiry(fields, meta, { form: NOFORM, intake: INTAKE, fetcher })).resolves.toBe('failed')
+  })
+
+  it('구글폼이 있으면 그쪽에도 no-cors로 entry id에 담아 보낸다', async () => {
+    const fetcher = vi.fn().mockResolvedValue(ok())
+    await expect(submitInquiry(fields, meta, { form: GFORM, intake: INTAKE, fetcher })).resolves.toBe('sent')
+    const g = fetcher.mock.calls.find(([u]) => u === GFORM.action)!
+    expect(g[1].mode).toBe('no-cors')
+    expect((g[1].body as URLSearchParams).get('entry.1')).toBe('가나다')
+    expect((g[1].body as URLSearchParams).get('entry.7')).toBe('/ · hero')
+  })
+
+  it('입구가 실패해도 구글폼이 가면 sent', async () => {
+    const fetcher = vi.fn((url: string) => (url === INTAKE ? Promise.reject(new TypeError('down')) : Promise.resolve(new Response(null, { status: 200 }))))
+    await expect(submitInquiry(fields, meta, { form: GFORM, intake: INTAKE, fetcher: fetcher as unknown as typeof fetch })).resolves.toBe('sent')
+  })
+
+  it('둘 다 실패하면 failed', async () => {
+    const fetcher = vi.fn().mockRejectedValue(new TypeError('network'))
+    await expect(submitInquiry(fields, meta, { form: GFORM, intake: INTAKE, fetcher })).resolves.toBe('failed')
+  })
+
+  it('기본 입구 주소는 native office intake', async () => {
+    const { INTAKE: real } = await import('../data/site')
+    expect(real).toBe('https://kbctvvuxypbfghvsqwej.supabase.co/functions/v1/intake')
   })
 })
 

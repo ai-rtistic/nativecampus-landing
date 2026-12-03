@@ -17,6 +17,9 @@ export const COMPANY = {
  * 문의 폼 — native campus 전용 구글폼(오너가 만들어 넘겨줌)의 formResponse 주소와 entry id.
  * action이 비어 있으면 제출해도 아무 데도 보내지 않고 '연결 전' 안내만 띄운다 (배포 전 점검 목록 1번).
  */
+/** 문의 첫 수신처 — 사내 시스템 native office의 입구(Supabase Edge Function, 서울). JSON POST, 인증 없음 (2026-12-03 오너: 세 사이트 폼 연결) */
+export const INTAKE = 'https://kbctvvuxypbfghvsqwej.supabase.co/functions/v1/intake'
+
 export const FORM = {
   action: '',
   fields: { company: '', name: '', email: '', size: '', when: '', note: '', source: '' },

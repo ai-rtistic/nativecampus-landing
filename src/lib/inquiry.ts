@@ -1,8 +1,8 @@
 /**
- * 문의 — 구글폼 formResponse로 보낸다(사이트를 떠나지 않고, 응답은 폼 시트에 쌓인다).
- * 폼 주소가 비어 있으면 아무 데도 보내지 않는다: 메일 주소는 화면에 적지 않기로 했으므로 mailto로 대신하지 않는다.
+ * 문의 — 첫 수신처는 사내 시스템 native office 입구(INTAKE, JSON). 구글폼 주소(FORM.action)가 있으면 그쪽에도 보낸다.
+ * 둘 중 하나라도 받으면 sent. 둘 다 비어 있으면 아무 데도 보내지 않는다: 메일 주소는 화면에 적지 않기로 했으므로 mailto로 대신하지 않는다.
  */
-import { FORM } from '../data/site'
+import { FORM, INTAKE } from '../data/site'
 import { formatDays, readAvailability, type Availability } from './availability'
 import { won } from './estimate'
 import { quoteFor, type QuoteInput } from './quote'
@@ -10,13 +10,42 @@ import { quoteFor, type QuoteInput } from './quote'
 export type InquiryField = keyof typeof FORM.fields
 export type Inquiry = Record<InquiryField, string>
 export type FormConfig = { action: string; fields: Record<InquiryField, string> }
+/** page: 보낸 화면 주소, hp: 사람에게는 보이지 않는 허니팟 칸 값(입구가 걸러 낸다) */
+export type InquiryMeta = { page: string; hp: string }
+type Targets = { form?: FormConfig; intake?: string; fetcher?: typeof fetch }
 
-export async function submitInquiry(
-  data: Inquiry,
-  form: FormConfig = FORM,
-  fetcher: typeof fetch = fetch,
-): Promise<'sent' | 'not-connected' | 'failed'> {
-  if (!form.action) return 'not-connected'
+/** 입구가 약속한 본문 — 비어 있는 선택 칸은 빼고 보낸다 */
+export function intakeBody(data: Inquiry, meta: InquiryMeta) {
+  const opt = (v: string) => (v.trim() ? v.trim() : undefined)
+  return {
+    source: 'campus',
+    company: data.company.trim(),
+    name: data.name.trim(),
+    email: data.email.trim(),
+    people: opt(data.size),
+    want: opt(data.when),
+    message: opt(data.note),
+    page: meta.page,
+    ref: data.source,
+    hp: meta.hp,
+  }
+}
+
+async function toIntake(url: string, data: Inquiry, meta: InquiryMeta, fetcher: typeof fetch): Promise<boolean> {
+  try {
+    const res = await fetcher(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(intakeBody(data, meta)),
+      signal: timeoutSignal(15000),
+    })
+    return res.ok
+  } catch {
+    return false
+  }
+}
+
+async function toGoogleForm(form: FormConfig, data: Inquiry, fetcher: typeof fetch): Promise<boolean> {
   const body = new URLSearchParams()
   for (const key of Object.keys(form.fields) as InquiryField[]) {
     if (form.fields[key]) body.set(form.fields[key], data[key])
@@ -24,10 +53,23 @@ export async function submitInquiry(
   try {
     // 구글폼은 CORS를 열지 않는다 — no-cors라 응답은 볼 수 없고, 네트워크 오류만 실패로 안다
     await fetcher(form.action, { method: 'POST', mode: 'no-cors', body })
-    return 'sent'
+    return true
   } catch {
-    return 'failed'
+    return false
   }
+}
+
+export async function submitInquiry(
+  data: Inquiry,
+  meta: InquiryMeta,
+  { form = FORM, intake = INTAKE, fetcher = fetch }: Targets = {},
+): Promise<'sent' | 'not-connected' | 'failed'> {
+  const sends: Promise<boolean>[] = []
+  if (intake) sends.push(toIntake(intake, data, meta, fetcher))
+  if (form.action) sends.push(toGoogleForm(form, data, fetcher))
+  if (sends.length === 0) return 'not-connected'
+  const results = await Promise.all(sends)
+  return results.some(Boolean) ? 'sent' : 'failed'
 }
 
 /** 하고 싶은 일 + 견적 섹션에서 정한 조건 + 고른 날짜 → 문의 내용 한 덩어리 */

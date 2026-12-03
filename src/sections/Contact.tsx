@@ -23,6 +23,7 @@ function useLastCta() {
 export function Contact({ carry }: { carry: Carry | null }) {
   const [f, setF] = useState({ company: '', name: '', email: '', size: '', when: '', note: '' })
   const [agree, setAgree] = useState(false)
+  const [hp, setHp] = useState('') // 허니팟 — 사람은 못 보는 칸. 채워져 오면 입구가 스팸으로 거른다
   const [status, setStatus] = useState<Status>('idle')
   const cta = useLastCta()
 
@@ -45,7 +46,7 @@ export function Contact({ carry }: { carry: Carry | null }) {
       note: buildNote(f.note, carry?.quote ?? null, carry?.days ?? []),
       source: `${location.pathname} · ${cta.current}`,
     }
-    setStatus(await submitInquiry(data))
+    setStatus(await submitInquiry(data, { page: location.href, hp }))
   }
 
   const message = status === 'sent' ? copy.sent : status === 'not-connected' ? copy.notConnected : status === 'failed' ? copy.failed : ''
@@ -67,6 +68,12 @@ export function Contact({ carry }: { carry: Carry | null }) {
             <Field label={copy.fields.email} placeholder={copy.placeholders.email} value={f.email} onChange={set('email')} required type="email" autoComplete="email" />
             <Field label={copy.fields.size} placeholder={copy.placeholders.size} value={f.size} onChange={set('size')} />
             <Field label={copy.fields.when} placeholder={copy.placeholders.when} value={f.when} onChange={set('when')} />
+          </div>
+          <div className="contact__hp" aria-hidden="true">
+            <label>
+              웹사이트
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} />
+            </label>
           </div>
           <label className="field">
             <span>{copy.fields.note}</span>
