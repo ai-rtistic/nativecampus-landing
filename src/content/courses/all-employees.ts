@@ -58,5 +58,34 @@ export default {
       a: '담당자와 직접 이야기하고 짭니다. 위 구성은 출발점이고, 귀사의 대상과 보안 환경에 맞춰 다시 짭니다.',
     },
   ],
+  // 과정표 줄(유쳐 content.ts courseLineup basic: 반나절~2일 · 수십~수백 명 · 차수 운영 · 강의 + 실습)과 한 차수 정원(pricing CAPACITY)
+  facts: [
+    { label: '기간', value: '반나절~2일' },
+    { label: '대상', value: '전 직원 · 차수 운영' },
+    { label: '인원', value: '한 차수 80명까지' },
+    { label: '방식', value: '강의 + 실습' },
+  ],
+  // 구성 예시 '1일(7시간)' = 반나절(원리 · 보안 수칙 · 활용 기준 · 프롬프트 2시간) + 업무 전용 AI + 메일 · 회의록. 순서는 moduleIds 순서
+  day: {
+    title: '하루 7시간은 이렇게 흘러갑니다',
+    note: '1일 7시간 구성 예시입니다. 앞의 4시간만 떼면 반나절 과정이 됩니다. 대상과 보안 환경을 듣고 순서와 시간을 고칩니다.',
+    blocks: [
+      { module: 'genai-basics', hours: 1, kind: 'learn' },
+      { module: 'ai-policy', hours: 1, kind: 'learn' },
+      { module: 'prompt-engineering', hours: 2, kind: 'learn' },
+      { module: 'custom-ai-gems', hours: 2, kind: 'learn' },
+      { module: 'ai-writing', hours: 1, kind: 'learn' },
+    ],
+  },
+  // 구성 예시 '2일' — 첫날 뒤에 에이전트(작업 폴더 → 뉴스 브리핑 대시보드). deep-research는 moduleIds에 있고 하루 시간표에 안 들어간 모듈
+  extend: {
+    title: '이틀로 늘리면',
+    note: '둘째 날은 AI 에이전트로 넘어갑니다. 작업 폴더를 정리하는 데서 시작해 뉴스 브리핑 대시보드를 직접 만듭니다. 조사 보고서 초안 실습도 더할 수 있습니다.',
+    moduleIds: ['agent-workspace', 'agent-first-result', 'deep-research'],
+    example: {
+      text: 'LIG넥스원은 2일 과정을 4개 차수로 나눠 운영했습니다. 사내 자료 없이 공개 논문과 가상 데이터로 대시보드와 엑셀 취합 프로그램을 만들었습니다.',
+      href: '/cases/lig-nex1',
+    },
+  },
   related: ['/courses/new-hire', '/courses/ai-agent', '/cases/lig-nex1'],
 } satisfies Course

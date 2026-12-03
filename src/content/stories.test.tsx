@@ -8,7 +8,7 @@ import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { CASES, findCase } from './cases'
 import type { Figure } from './cases/types'
-import { findCourse } from './courses'
+import { COURSES, findCourse } from './courses'
 import { findModule } from '../data/catalog'
 import { tutorsFor } from '../lib/estimate'
 import { CaseDetail } from '../pages/CaseDetail'
@@ -101,5 +101,35 @@ describe('상세 페이지에 도표가 그려진다', () => {
     const html = renderToString(<CourseDetail c={findCourse('new-hire')!} />)
     expect(html).toContain(findCourse('new-hire')!.day!.title)
     expect(html).toContain('튜터')
+  })
+})
+
+describe('모든 사례 — 도표가 내용을 설명한다 (2026-12-03 오너: 전체로 넓힘)', () => {
+  it.each(CASES.map((c) => [c.slug, c] as const))('%s — 인용을 뺀 도표가 2개 이상', (_slug, c) => {
+    const figs = c.sections.flatMap((s) => s.p.filter((b): b is Figure => typeof b !== 'string' && b.fig !== 'pull'))
+    expect(figs.length).toBeGreaterThanOrEqual(2)
+  })
+  it.each(CASES.map((c) => [c.slug, c] as const))('%s — 날짜 흐름의 표시는 기간 안에', (_slug, c) => {
+    for (const g of c.sections.flatMap((s) => s.p).filter((b): b is Extract<Figure, { fig: 'gantt' }> => typeof b !== 'string' && b.fig === 'gantt')) {
+      for (const r of g.rows) for (const m of r.marks) expect(m.from >= g.from && (m.to ?? m.from) <= g.to, `${r.label} ${m.at}`).toBe(true)
+    }
+  })
+})
+
+describe('모든 과정 — 한눈에와 시간표', () => {
+  it.each(COURSES.map((c) => [c.slug, c] as const))('%s — 한눈에 4칸, 시간표나 넓히기 중 하나는 있다', (_slug, c) => {
+    expect(c.facts?.length).toBe(4)
+    expect(Boolean(c.day || c.extend)).toBe(true)
+  })
+  it.each(COURSES.filter((c) => c.day).map((c) => [c.slug, c] as const))('%s — 시간표의 배우는 칸은 과정표 모듈 시간 그대로, 합계는 구성 예시에 있는 시간', (_slug, c) => {
+    for (const b of c.day!.blocks.filter((x) => x.kind === 'learn')) {
+      expect(findModule(b.module!), b.module).toBeTruthy()
+      expect(b.hours, b.module).toBe(findModule(b.module!)!.hours)
+    }
+    const total = c.day!.blocks.reduce((n, b) => n + b.hours, 0)
+    expect(c.plans.some((p) => `${p.name} ${p.detail}`.includes(`${total}시간`)), `${total}시간`).toBe(true)
+  })
+  it.each(COURSES.filter((c) => c.extend).map((c) => [c.slug, c] as const))('%s — 넓히기 모듈은 과정표에 있다', (_slug, c) => {
+    for (const id of c.extend!.moduleIds) expect(findModule(id), id).toBeTruthy()
   })
 })

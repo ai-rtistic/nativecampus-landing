@@ -8,13 +8,14 @@
  * gantt: 실제 날짜 흐름 · schedule: 하루 시간 배분 · process: 전후 작업 순서 · bars: 전후 시간 · groups: 결과물 지도
  */
 export type Figure =
-  | { fig: 'gantt'; title: string; from: string; to: string; rows: { label: string; marks: { from: string; to?: string; at: string; kind?: 'online' | 'prep' }[] }[]; caption: string }
+  | { fig: 'gantt'; title: string; from: string; to: string; rows: { label: string; marks: { from: string; to?: string; at: string; kind?: 'online' | 'offline' | 'prep' }[] }[]; caption: string }
   | { fig: 'schedule'; title: string; days: { day: string; blocks: { label: string; min?: number; kind: 'learn' | 'build' | 'show' }[] }[]; caption: string }
+  /** 머리표 기본은 '전 · 손으로' / '후 · {by}'. 아직 목표인 흐름은 after.label을 '목표'로 */
   | {
       fig: 'process'
       title: string
-      before: { steps: string[]; time: string }
-      after: { by: string; input: string; steps: string[]; output: string; time: string }
+      before: { steps: string[]; time?: string; label?: string; by?: string }
+      after: { by: string; input?: string; steps: string[]; output?: string; time?: string; label?: string }
       caption: string
     }
   | { fig: 'bars'; title: string; rows: { label: string; before: number; after: number; beforeText: string; afterText: string }[]; caption: string }

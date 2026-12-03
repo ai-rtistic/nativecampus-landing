@@ -85,5 +85,36 @@ export default {
       a: '담당자와 직접 이야기하고 짭니다. 귀사 업무에서 만들 도구를 함께 고르고 실습 예제로 씁니다. 위 구성은 출발점일 뿐입니다.',
     },
   ],
+  // 구성 예시(1일 7시간 · 공통 교육 2일 + 코칭 2회), 대상은 kicker(비개발 직무), 방식은 과정표 project 줄(실습 + 1:1 코칭), 한 차수 정원(pricing CAPACITY)
+  facts: [
+    { label: '기간', value: '1일 7시간 ~ 2일 + 코칭' },
+    { label: '대상', value: '비개발 직무' },
+    { label: '인원', value: '한 차수 80명까지' },
+    { label: '방식', value: '실습 + 1:1 코칭' },
+  ],
+  // 구성 예시 '1일(7시간)' = 작업 폴더 · 업무지시서 · Skills → 엑셀 취합 도구 만들기 · 검증 → 시연. 유쳐 intro 프리셋과 같은 7개 모듈(모두 1시간)
+  day: {
+    title: '하루 7시간은 이렇게 흘러갑니다',
+    note: '1일 7시간 구성 예시입니다. 만든 취합 도구는 원본과 건수 · 합계를 맞춰 검증합니다. 귀사 업무에서 고른 도구로 예제를 바꿉니다.',
+    blocks: [
+      { module: 'agent-workspace', hours: 1, kind: 'learn' },
+      { module: 'agent-instructions', hours: 1, kind: 'learn' },
+      { module: 'agent-skills', hours: 1, kind: 'learn' },
+      { module: 'excel-tool-build', hours: 1, kind: 'learn' },
+      { module: 'excel-tool-refine', hours: 1, kind: 'learn' },
+      { module: 'build-lab', hours: 1, kind: 'learn' },
+      { module: 'demo', hours: 1, kind: 'learn' },
+    ],
+  },
+  // 구성 예시 '공통 교육 2일 + 코칭 2회' — 대시보드 · 문서 챗봇 · 기획서. 디자인 가이드 · Windows 프로그램은 moduleIds에 있고 하루 시간표에 안 들어간 모듈
+  extend: {
+    title: '공통 교육 2일과 코칭으로 넓히면',
+    note: '하루 6시간씩 이틀 동안 대시보드, 문서 챗봇, 기획서를 익힙니다. 이어지는 코칭 시간에 각자 과제를 끝까지 만듭니다. Windows 실행 프로그램도 더할 수 있습니다.',
+    moduleIds: ['dashboard-build', 'design-system', 'rag-chatbot-experience', 'project-planning', 'win-app-build'],
+    example: {
+      text: '네이버페이에서는 두 기수 46명이 공통 교육과 1:1 코칭을 거쳐 직무별 현업 과제를 완성했습니다.',
+      href: '/cases/naverpay',
+    },
+  },
   related: ['/courses/project', '/courses/ai-agent', '/cases/hanwha-solutions'],
 } satisfies Course

@@ -76,5 +76,35 @@ export default {
       a: '담당자와 과제와 일정을 직접 정합니다. 위 구성은 출발점이고, 귀사 상황에 맞춰 다시 짭니다.',
     },
   ],
+  // 과정표 줄(유쳐 content.ts courseLineup project: 2일 + 코칭 · 4주 · PoC 멘토링 · 핵심 인재 15~30명 · 실습 + 1:1 코칭)
+  facts: [
+    { label: '기간', value: '2일 + 코칭 · 4주' },
+    { label: '대상', value: '핵심 인재' },
+    { label: '인원', value: '15~30명' },
+    { label: '방식', value: '실습 + 1:1 코칭' },
+  ],
+  // 구성 예시 '공통 이론 교육 6시간'의 하루를 moduleIds 앞 6개(모두 1시간)로 펼친 것. 제작 실습 · 시연은 코칭 쪽
+  day: {
+    title: '공통 교육 하루는 이렇게 흘러갑니다',
+    note: '공통 교육 6시간 하루의 구성 예시입니다. 과제를 찾고 기획한 뒤, 만들 때 쓸 기법을 익힙니다. 귀사 과제에 맞춰 모듈을 바꿉니다.',
+    blocks: [
+      { module: 'task-discovery', hours: 1, kind: 'learn' },
+      { module: 'project-planning', hours: 1, kind: 'learn' },
+      { module: 'agent-instructions', hours: 1, kind: 'learn' },
+      { module: 'agent-skills', hours: 1, kind: 'learn' },
+      { module: 'dashboard-build', hours: 1, kind: 'learn' },
+      { module: 'rag-chatbot-experience', hours: 1, kind: 'learn' },
+    ],
+  },
+  // 구성 예시 '2일 + 코칭 2회' — 코칭 시간에 각자 과제를 만들고 마지막에 발표
+  extend: {
+    title: '코칭으로 이어지면',
+    note: '코칭 시간에는 각자 자기 과제를 만듭니다. 기술 튜터가 한 명씩 점검하고, 마지막에 결과를 시연합니다.',
+    moduleIds: ['build-lab', 'demo'],
+    example: {
+      text: '한화솔루션에서는 비개발 직무 20여 명이 사전학습 2주와 오프라인 3일을 거쳐 업무 도구 22건을 완성했습니다.',
+      href: '/cases/hanwha-solutions',
+    },
+  },
   related: ['/courses/vibe-coding', '/courses/ai-agent', '/cases/hanwha-solutions'],
 } satisfies Course

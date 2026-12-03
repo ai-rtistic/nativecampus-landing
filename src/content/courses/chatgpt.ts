@@ -76,5 +76,31 @@ export default {
       a: '담당자와 직접 이야기하고 짭니다. 귀사가 허용한 ChatGPT 기능을 먼저 확인하고 교안을 맞춥니다. 위 구성은 고르는 목록이 아니라 출발점입니다.',
     },
   ],
+  // 구성 예시(반나절 4시간 · 1일 · Codex 4회 16시간), 과정표 tool 줄(팀 단위), 유쳐 method.base(강의 + 실습), 한 차수 정원(pricing CAPACITY)
+  facts: [
+    { label: '기간', value: '반나절 ~ 4회 16시간' },
+    { label: '대상', value: 'ChatGPT를 도입한 팀' },
+    { label: '인원', value: '한 차수 80명까지' },
+    { label: '방식', value: '강의 + 실습' },
+  ],
+  // 구성 예시 '반나절(4시간)' = 프롬프트 핵심 기법 2시간 + 맞춤 GPT 만들기 2시간
+  day: {
+    title: '반나절 4시간은 이렇게 흘러갑니다',
+    note: '반나절 4시간 구성 예시입니다. 다 만든 맞춤 GPT는 팀과 나눠 씁니다. 귀사가 허용한 ChatGPT 기능에 맞춰 고칩니다.',
+    blocks: [
+      { module: 'prompt-engineering', hours: 2, kind: 'learn' },
+      { module: 'custom-ai-gems', hours: 2, kind: 'learn' },
+    ],
+  },
+  // 구성 예시 '1일(직무별)'의 데이터 분석, 'Codex 4회(16시간)'의 에이전트 · Skills · VBA 도구
+  extend: {
+    title: '하루, 또는 4회로 늘리면',
+    note: '하루로 늘리면 데이터 분석을 더하고, 오후 약 3시간은 조별 직무 과제를 합니다. 4회 16시간이면 Codex로 에이전트와 Skills를 익히고 VBA 같은 업무 도구까지 만듭니다.',
+    moduleIds: ['data-analysis', 'agent-workspace', 'agent-instructions', 'agent-skills', 'vba-macro'],
+    example: {
+      text: '한세실업은 ChatGPT 데스크톱의 Codex로 4회 16시간을 진행했습니다. 테크팩 PDF의 표를 원가 엑셀로 옮기는 도구가 그 결과물 중 하나입니다.',
+      href: '/cases/hansae',
+    },
+  },
   related: ['/courses/ai-agent', '/courses/job-specific', '/cases/hansae'],
 } satisfies Course

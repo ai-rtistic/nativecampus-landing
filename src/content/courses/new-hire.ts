@@ -80,6 +80,7 @@ export default {
     title: '며칠이 더 있으면',
     note: '데이터 수집과 분석, 보고서 작성까지 넓힙니다. 매일 팀 프로젝트를 이어 가고 마지막 날 발표합니다.',
     moduleIds: ['data-collect', 'data-analysis', 'dashboard-build'],
+    end: { tag: '마지막 날', title: '팀 프로젝트 발표', text: '매일 이어 온 과제를 발표합니다' },
     example: { text: '한국은행 신입 행원 과정은 4일 28시간이었습니다. 과제 유형은 장별 보고서 자동 작성과 공개 통계 분석 보고서였습니다.', href: '/cases/bank-of-korea' },
   },
   related: ['/courses/all-employees', '/courses/ai-agent', '/cases/bank-of-korea'],

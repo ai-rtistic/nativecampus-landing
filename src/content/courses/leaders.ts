@@ -51,5 +51,19 @@ export default {
       a: '담당자와 바로 만나 조직 상황을 듣고 시간표를 고칩니다. 위 구성은 출발점입니다.',
     },
   ],
+  // 과정표 줄(유쳐 content.ts courseLineup leader: 2~4시간 ~ 1일 · 임원 · 팀장 소규모 · 특강 · 시연 · 실습)
+  facts: [
+    { label: '기간', value: '특강 2~4시간 ~ 1일' },
+    { label: '대상', value: '임원 · 팀장' },
+    { label: '인원', value: '소규모' },
+    { label: '방식', value: '특강 · 시연 · 실습' },
+  ],
+  // 특강은 시간 폭(2~4시간)만 있고 모듈 구성이 정해져 있지 않아 시간표를 두지 않는다. 1일 실습 · 실습 + 코칭 구성을 넓히기로 보인다
+  extend: {
+    title: '특강에 실습과 코칭을 더하면',
+    note: '하루 과정에서는 리더가 AI 에이전트로 결과물을 직접 만들고, 조직 AX 진단 워크숍을 합니다. 코칭까지 붙이면 각자 팀 과제를 완성해 발표합니다. 확산 계획과 성과 정리도 더할 수 있습니다.',
+    moduleIds: ['agent-first-result', 'ax-diagnosis', 'ai-champion', 'roi-report'],
+    example: { text: 'SK에코플랜트 팀장 30여 명 과정은 하루 실습, 온라인 코칭, 결과 발표 순서로 짰습니다.' },
+  },
   related: ['/courses/job-specific', '/courses/project', '/cases/nexon-korea'],
 } satisfies Course

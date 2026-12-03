@@ -124,11 +124,13 @@ function Extend({ ext, day }: { ext: NonNullable<Course['extend']>; day?: Course
             <span>{m.output}</span>
           </li>
         ))}
-        <li className="path__step path__step--end">
-          <span className="path__tag">마지막 날</span>
-          <b>팀 프로젝트 발표</b>
-          <span>매일 이어 온 과제를 발표합니다</span>
-        </li>
+        {ext.end ? (
+          <li className="path__step path__step--end">
+            <span className="path__tag">{ext.end.tag}</span>
+            <b>{ext.end.title}</b>
+            <span>{ext.end.text}</span>
+          </li>
+        ) : null}
       </ol>
       {ext.example ? (
         <p className="path__eg">
@@ -180,6 +182,8 @@ function Tutors() {
 export function CourseDetail({ c }: { c: Course }) {
   const modules = c.moduleIds.map((id) => findModule(id)!).filter(Boolean)
   const hours = modules.reduce((n, m) => n + m.hours, 0)
+  const shown = new Set([...(c.day?.blocks.map((b) => b.module) ?? []), ...(c.extend?.moduleIds ?? [])])
+  const rest = modules.filter((m) => !shown.has(m.id))
   return (
     <Page tone="paper" current="/courses">
       <article>
@@ -238,9 +242,9 @@ export function CourseDetail({ c }: { c: Course }) {
             </section>
           )}
 
-          {c.extend ? (
-            <Extend ext={c.extend} day={c.day} />
-          ) : (
+          {c.extend ? <Extend ext={c.extend} day={c.day} /> : null}
+
+          {c.day ? null : (
             <section className="cd-sec" aria-labelledby="plans-title">
               <div className="cd-sec__head">
                 <h2 id="plans-title" className="cd-sec__h">구성 예시</h2>
@@ -255,6 +259,22 @@ export function CourseDetail({ c }: { c: Course }) {
               </ul>
             </section>
           )}
+
+          {rest.length > 0 && c.day ? (
+            <section className="cd-sec" aria-labelledby="more-title">
+              <div className="cd-sec__head">
+                <h2 id="more-title" className="cd-sec__h">그 밖에 넣을 수 있는 모듈</h2>
+                <p className="cd-sec__sub">업무와 시간을 듣고 더합니다.</p>
+              </div>
+              <ul className="chips">
+                {rest.map((m) => (
+                  <li key={m.id} className="nc-chip">
+                    {short(m.title)} · {m.hours}시간
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
 
           <Tutors />
 

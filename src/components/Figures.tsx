@@ -101,8 +101,10 @@ function Process({ f }: { f: Extract<Figure, { fig: 'process' }> }) {
       <div className="proc">
         <div className="proc__col proc__col--before">
           <p className="proc__head">
-            <span>전 · 손으로</span>
-            <b>{f.before.time}</b>
+            <span>
+              {f.before.label ?? '전'} · {f.before.by ?? '손으로'}
+            </span>
+            {f.before.time ? <b>{f.before.time}</b> : null}
           </p>
           <ol className="proc__steps">
             {f.before.steps.map((s) => (
@@ -111,24 +113,30 @@ function Process({ f }: { f: Extract<Figure, { fig: 'process' }> }) {
           </ol>
         </div>
         <span className="proc__arrow" aria-hidden="true">→</span>
-        <div className="proc__col proc__col--after">
+        <div className={`proc__col proc__col--after${f.after.label === '목표' ? ' proc__col--goal' : ''}`}>
           <p className="proc__head">
-            <span>후 · {f.after.by}</span>
-            <b>{f.after.time}</b>
+            <span>
+              {f.after.label ?? '후'} · {f.after.by}
+            </span>
+            {f.after.time ? <b>{f.after.time}</b> : null}
           </p>
-          <p className="proc__io">
-            <span>넣는 것</span>
-            {f.after.input}
-          </p>
+          {f.after.input ? (
+            <p className="proc__io">
+              <span>넣는 것</span>
+              {f.after.input}
+            </p>
+          ) : null}
           <ol className="proc__steps">
             {f.after.steps.map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ol>
-          <p className="proc__io proc__io--out">
-            <span>나오는 것</span>
-            {f.after.output}
-          </p>
+          {f.after.output ? (
+            <p className="proc__io proc__io--out">
+              <span>나오는 것</span>
+              {f.after.output}
+            </p>
+          ) : null}
         </div>
       </div>
     </Frame>

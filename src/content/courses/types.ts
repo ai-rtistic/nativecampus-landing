@@ -28,7 +28,8 @@ export type Course = {
   /** 하루 시간표 예시 — learn 칸은 과정표 모듈(시간이 과정표와 같다), team은 팀 과제 */
   day?: { title: string; note: string; blocks: { module?: string; label?: string; hours: number; kind: 'learn' | 'team'; text?: string }[] }
   /** 며칠 더 하면 붙는 모듈과 그 예 */
-  extend?: { title: string; note: string; moduleIds: string[]; example?: { text: string; href?: string } }
+  /** end: 마지막 칸 — 원본 구성에 발표가 있을 때만 */
+  extend?: { title: string; note: string; moduleIds: string[]; end?: { tag: string; title: string; text: string }; example?: { text: string; href?: string } }
   /** 함께 볼 과정 페이지 주소 (2~3) */
   related: string[]
 }

@@ -85,5 +85,36 @@ export default {
       a: '담당자와 직접 이야기하고 짭니다. 위 구성은 출발점이고, 귀사 업무를 들은 뒤 다시 짭니다.',
     },
   ],
+  // 구성 예시(1일 7시간 · 멀티에이전트 2일), 유쳐 intro 프리셋 대상(전 직무 실무자), 과정표 basic 줄 방식(강의 + 실습), 한 차수 정원(pricing CAPACITY)
+  facts: [
+    { label: '기간', value: '1일 7시간 ~ 2일' },
+    { label: '대상', value: '전 직무 실무자' },
+    { label: '인원', value: '한 차수 80명까지' },
+    { label: '방식', value: '강의 + 실습' },
+  ],
+  // 구성 예시 '1일(7시간)' = 작업 폴더 · 업무지시서 · Skills → 엑셀 취합 도구 → 시연. 유쳐 intro 프리셋과 같은 7개 모듈(모두 1시간)
+  day: {
+    title: '하루 7시간은 이렇게 흘러갑니다',
+    note: '1일 7시간 구성 예시입니다. 기본기 세 가지를 먼저 잡고, 이어서 엑셀 취합 도구를 만들어 시연합니다. 귀사 업무에 맞춰 실습 예제를 바꿉니다.',
+    blocks: [
+      { module: 'agent-workspace', hours: 1, kind: 'learn' },
+      { module: 'agent-instructions', hours: 1, kind: 'learn' },
+      { module: 'agent-skills', hours: 1, kind: 'learn' },
+      { module: 'excel-tool-build', hours: 1, kind: 'learn' },
+      { module: 'excel-tool-refine', hours: 1, kind: 'learn' },
+      { module: 'build-lab', hours: 1, kind: 'learn' },
+      { module: 'demo', hours: 1, kind: 'learn' },
+    ],
+  },
+  // 구성 예시 '멀티에이전트 2일(하루 4시간)' — 기본기 위에 서브에이전트 · 검토 에이전트 · 조사→보고서 흐름(유쳐 multi-agent 프리셋의 멀티에이전트 모듈)
+  extend: {
+    title: '멀티에이전트로 넓히면',
+    note: '하루 4시간씩 이틀로 진행합니다. 에이전트 기본기 위에 서브에이전트와 검토 에이전트를 올리고, 조사에서 보고서까지 한 흐름으로 돌립니다.',
+    moduleIds: ['subagents', 'multi-agent-design', 'multi-agent-pipeline', 'agent-review-loop'],
+    example: {
+      text: '넥슨코리아는 반복 업무 29건을 다룬 하루 7시간 과정에서 시작했습니다. 이어서 10개 조가 4주 동안 팀 과제를 풀었습니다.',
+      href: '/cases/nexon-korea',
+    },
+  },
   related: ['/courses/claude', '/courses/vibe-coding', '/courses/modules'],
 } satisfies Course

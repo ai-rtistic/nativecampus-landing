@@ -57,5 +57,22 @@ export default {
       a: '담당자와 직접 이야기하고, 바로 시간표를 고칩니다. 과정표는 고르는 메뉴가 아니라 출발점입니다.',
     },
   ],
+  // 과정표 줄(유쳐 content.ts courseLineup job: 반나절~1일 · 주 1회 4주 · 부서 단위 · 직무 사례 실습)과 한 차수 정원(pricing CAPACITY)
+  facts: [
+    { label: '기간', value: '반나절~1일 · 주 1회 4주' },
+    { label: '대상', value: '부서 단위' },
+    { label: '인원', value: '한 차수 80명까지' },
+    { label: '방식', value: '직무 사례 실습' },
+  ],
+  // 구성 예시에 시간이 적힌 하루가 없어 시간표는 두지 않는다. 앞 모듈(취합 · 분석 · 대시보드)이 기본, 뒤 모듈을 부서와 기간에 맞춰 붙인다
+  extend: {
+    title: '주 1회 4주로 나누면',
+    note: '한 주에 한 번 모입니다. 배운 것을 일주일 동안 업무에 써 보고, 다음 시간에 막힌 곳을 같이 풉니다. 인사는 규정 질의응답 챗봇, 재무는 실적 대시보드처럼 부서마다 붙이는 모듈이 다릅니다.',
+    moduleIds: ['report-automation', 'vba-macro', 'rag-chatbot-experience', 'ppt-automation'],
+    example: {
+      text: '삼성전자 DS부문은 인사 조직 하루 과정을 6개 차수로 운영한 뒤 재경 · 구매 · 영업 직무로 넓혔습니다. 과제 유형은 실적 대시보드, 협력사 평가, 엑셀 취합 자동화였습니다.',
+      href: '/cases/samsung-ds',
+    },
+  },
   related: ['/courses/project', '/courses/modules', '/cases/samsung-ds'],
 } satisfies Course

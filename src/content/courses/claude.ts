@@ -82,5 +82,36 @@ export default {
       a: '담당자와 직접 이야기하고 짭니다. 귀사의 Claude 설정과 보안 기준을 먼저 듣습니다. 위 구성은 그 이야기의 출발점입니다.',
     },
   ],
+  // 구성 예시(반나절 · 1일 · 프로젝트형), 과정표 tool 줄(팀 단위), 유쳐 method.base(강의 + 실습), 한 차수 정원(pricing CAPACITY)
+  facts: [
+    { label: '기간', value: '반나절 ~ 1일 · 프로젝트형' },
+    { label: '대상', value: 'Claude를 도입한 팀' },
+    { label: '인원', value: '한 차수 80명까지' },
+    { label: '방식', value: '강의 + 실습' },
+  ],
+  // 구성 예시 '1일(8시간)' = 반나절(도구 고르기 · 작업 폴더 · CLAUDE.md · 보고서 Skill) + Projects 공유 + 메일 · 캘린더 + 검증 Skill. 순서는 moduleIds 순서
+  day: {
+    title: '하루 8시간은 이렇게 흘러갑니다',
+    note: '1일 8시간 구성 예시입니다. 앞의 4시간이 반나절 과정입니다. 귀사의 Claude 설정과 보안 기준에 맞춰 순서와 시간을 고칩니다.',
+    blocks: [
+      { module: 'agent-setup', hours: 1, kind: 'learn' },
+      { module: 'agent-workspace', hours: 1, kind: 'learn' },
+      { module: 'agent-instructions', hours: 1, kind: 'learn' },
+      { module: 'agent-skills', hours: 1, kind: 'learn' },
+      { module: 'custom-ai-gems', hours: 2, kind: 'learn' },
+      { module: 'mcp-connectors', hours: 1, kind: 'learn' },
+      { module: 'agent-skills-advanced', hours: 1, kind: 'learn' },
+    ],
+  },
+  // 구성 예시 '프로젝트형' — 사전학습 뒤 오프라인 3일, 각자 업무 도구를 만들고 전원 시연
+  extend: {
+    title: '프로젝트형으로 넓히면',
+    note: '사전학습 뒤 오프라인 3일 동안 진행합니다. 각자 자기 업무 도구를 Claude와 만들고, 마지막 날 전원이 시연합니다.',
+    moduleIds: ['project-planning', 'build-lab', 'demo'],
+    example: {
+      text: '한화솔루션 과정은 Claude Enterprise 환경 하나로 다시 짰습니다. 비개발 직무 20여 명이 업무 도구 22건을 만들었습니다.',
+      href: '/cases/hanwha-solutions',
+    },
+  },
   related: ['/courses/ai-agent', '/courses/vibe-coding', '/cases/hanwha-solutions'],
 } satisfies Course
