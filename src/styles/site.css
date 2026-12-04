@@ -6,7 +6,7 @@
 /* native campus 사이트 공통 — 값은 모두 tokens.css 변수. 그림자·그라데이션 없음, 굵기 650/500/400 */
 
 /* 사이트는 라이트 고정 (무대는 원래 검정). 다크 모드는 다음 판 */
-:root { color-scheme: light; }
+:root { color-scheme: only light; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { font-size: 17px; line-height: 1.6; text-rendering: optimizeLegibility; }
