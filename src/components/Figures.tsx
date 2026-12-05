@@ -167,22 +167,28 @@ function Bars({ f }: { f: Extract<Figure, { fig: 'bars' }> }) {
   )
 }
 
+/** 항목 하나가 몇 건인지 — '댓글 모니터링 요약 (2건)'은 2건 */
+export const itemCount = (item: string) => Number(item.match(/\((\d+)건\)$/)?.[1] ?? 1)
+export const groupCount = (items: string[]) => items.reduce((n, it) => n + itemCount(it), 0)
+
 /** 결과물 지도 — 업무 묶음별 개수와 이름 */
 function Groups({ f }: { f: Extract<Figure, { fig: 'groups' }> }) {
-  const total = f.groups.reduce((n, g) => n + g.items.length, 0)
+  const total = f.groups.reduce((n, g) => n + groupCount(g.items), 0)
   return (
     <Frame title={f.title} caption={f.caption}>
       <div className="groups">
-        <p className="groups__total">
-          <b>{total}</b>
-          <span>건</span>
-        </p>
+        {!f.noTotal && (
+          <p className="groups__total">
+            <b>{total}</b>
+            <span>건</span>
+          </p>
+        )}
         <div className="groups__grid">
           {f.groups.map((g) => (
             <section key={g.name} className="groups__g">
               <p className="groups__name">
                 {g.name}
-                <span>{g.items.length}</span>
+                <span>{groupCount(g.items)}</span>
               </p>
               <ul>
                 {g.items.map((it) => (

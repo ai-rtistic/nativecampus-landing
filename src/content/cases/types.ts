@@ -19,7 +19,8 @@ export type Figure =
       caption: string
     }
   | { fig: 'bars'; title: string; rows: { label: string; before: number; after: number; beforeText: string; afterText: string }[]; caption: string }
-  | { fig: 'groups'; title: string; groups: { name: string; items: string[] }[]; caption: string }
+  /** 항목 끝의 '(2건)'은 2건으로 센다. 대표 유형만 추린 지도처럼 합계가 제목의 건수와 다르면 noTotal */
+  | { fig: 'groups'; title: string; groups: { name: string; items: string[] }[]; caption: string; noTotal?: boolean }
   | { fig: 'photo'; src: string; alt: string; caption: string; w: number; h: number }
   /** 크게 띄우는 인용 — 참가자 보고서 원문, 이름 없이 역할만 */
   | { fig: 'pull'; text: string; who: string }

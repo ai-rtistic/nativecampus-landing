@@ -13,6 +13,7 @@ import { findModule } from '../data/catalog'
 import { tutorsFor } from '../lib/estimate'
 import { CaseDetail } from '../pages/CaseDetail'
 import { CourseDetail } from '../pages/CourseDetail'
+import { groupCount } from '../components/Figures'
 
 const figuresOf = (slug: string): Figure[] =>
   findCase(slug)!.sections.flatMap((s) => s.p.filter((b): b is Figure => typeof b !== 'string'))
@@ -131,5 +132,30 @@ describe('모든 과정 — 한눈에와 시간표', () => {
   })
   it.each(COURSES.filter((c) => c.extend).map((c) => [c.slug, c] as const))('%s — 넓히기 모듈은 과정표에 있다', (_slug, c) => {
     for (const id of c.extend!.moduleIds) expect(findModule(id), id).toBeTruthy()
+  })
+})
+
+describe('모든 사례 — 결과물 지도의 합계 (2026-12-05: 넥슨 29건이 25건으로 보이던 오류)', () => {
+  const groupsOf = CASES.flatMap((c) =>
+    c.sections.flatMap((s) => s.p.filter((b): b is Extract<Figure, { fig: 'groups' }> => typeof b !== 'string' && b.fig === 'groups').map((f) => ({ slug: c.slug, f }))),
+  )
+
+  it("'(2건)' 항목은 2건으로 센다", () => {
+    expect(groupCount(['댓글 모니터링 요약 (2건)', '배포 후 웹 페이지 점검'])).toBe(3)
+  })
+
+  it('제목에 N건이 있으면 큰 합계와 같거나, 합계를 숨긴다', () => {
+    for (const { slug, f } of groupsOf) {
+      const m = f.title.match(/(\d+)건/)
+      if (!m || f.noTotal) continue
+      const total = f.groups.reduce((n, g) => n + groupCount(g.items), 0)
+      expect(total, `${slug} ${f.title}`).toBe(Number(m[1]))
+    }
+  })
+
+  it('넥슨 사전과제 지도는 29건', () => {
+    const f = groupsOf.find((g) => g.slug === 'nexon-korea')!.f
+    expect(f.groups.map((g) => groupCount(g.items))).toEqual([8, 8, 5, 4, 4])
+    expect(renderToString(<CaseDetail c={findCase('nexon-korea')!} />)).toContain('<b>29</b>')
   })
 })
