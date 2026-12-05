@@ -1,11 +1,11 @@
 /**
- * 견적 · 일정 — 한눈에 보기를 합쳐 한 화면에 계산·날짜·문의 (2026-12-03 오너: 비효율적인 화면을 애플처럼).
+ * 견적 · 일정 — 한눈에 보기를 합쳐 한 화면에 조건·날짜·문의 (2026-12-03 오너: 비효율적인 화면을 애플처럼). 2026-12-05부터 금액은 내지 않는다.
  * 계산기·달력에 없는 품의서 항목만 따로 남기고, '항목 복사'는 예전 표 전체를 담는다.
  */
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { findRoute } from '../routes'
-import { glance, hero } from '../content/home'
+import { glance, hero, quote } from '../content/home'
 import { LINKS } from '../components/Nav'
 
 const home = renderToString(findRoute('/')!.render())
@@ -22,6 +22,10 @@ describe('견적 · 일정 한 구역', () => {
     for (const k of ['서류', '장소', '보안', '고용보험 환급']) expect(home).toContain(`<dt>${k}</dt>`)
     expect(home).toContain(glance.copy)
     expect(home).toContain(glance.brief.href)
+  })
+  it('금액 대신 견적서로 보낸다는 안내가 있다 (2026-12-05)', () => {
+    expect(home).toContain(quote.priceNote)
+    expect(home).not.toContain('qh__total')
   })
   it('첫 화면 버튼과 메뉴의 견적은 이 구역으로 온다', () => {
     expect(hero.secondary.href).toBe('#quote')

@@ -2,7 +2,7 @@
  * 빌드 산출물 점검 — npm run build 뒤에 돈다. 검색엔진이 JS 없이 받는 HTML에 제목·본문·정식 주소·구조화 데이터가 다 있는지.
  * dist가 없으면 실패한다 (빌드 없이 통과하는 척하지 않게).
  */
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { ROUTES } from '../src/routes'
 import { SITE } from '../src/data/site'
@@ -98,5 +98,21 @@ describe('프리렌더 산출물', () => {
 
   it('404는 noindex', () => {
     expect(readFileSync('dist/404.html', 'utf8')).toContain('<meta name="robots" content="noindex" />')
+  })
+})
+
+describe('빌드 산출물에 금액이 없다 (2026-12-05 오너: 견적 비공개)', () => {
+  const MONEY = /\d[\d,]*\s?원(?![가-힣])|\d+\s?만\s?원|만원|VAT 포함|시간당\s?\d|KRW|priceSpecification|"price"/
+  it.each(ROUTES.map((r) => r.path))('%s', (path) => {
+    expect(read(path).match(MONEY)?.[0] ?? null).toBeNull()
+  })
+  it('llms.txt와 자바스크립트 묶음', () => {
+    const files = ['dist/llms.txt', ...readdirSync('dist/assets').filter((f) => f.endsWith('.js')).map((f) => `dist/assets/${f}`)]
+    for (const f of files) {
+      const text = readFileSync(f, 'utf8')
+      expect(text.match(MONEY)?.[0] ?? null, f).toBeNull()
+      // 예전 단가 숫자(강사 30만·튜터 10만)가 코드에 남지 않았다
+      expect(text.match(/\b(300_?000|100_?000|3e5|1e5)\b/)?.[0] ?? null, f).toBeNull()
+    }
   })
 })

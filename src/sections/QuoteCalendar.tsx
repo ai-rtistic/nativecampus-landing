@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react'
 import { glance, quote as copy } from '../content/home'
-import { glanceText, withExample } from '../lib/glance'
+import { glanceText } from '../lib/glance'
 import { SITE } from '../data/site'
-import { won } from '../lib/estimate'
-import { RollingNumber } from '../components/RollingNumber'
 import { quoteFor, LIMITS, type QuoteInput } from '../lib/quote'
 import { availabilityState, timeoutSignal, type AvailabilityState } from '../lib/inquiry'
 import { dayStatus, firstOpenDay, formatDay, monthCells, monthOf, shiftMonth, type Availability } from '../lib/availability'
@@ -92,12 +90,6 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
                     </div>
                   </div>
                 ) : null}
-                <p className="qh__total">
-                  <RollingNumber text={won(q.total)} />
-                </p>
-                <p className="qh__meta">
-                  VAT 별도 · VAT 포함 {won(q.withVat)} · 1인당 {won(q.perPerson)}
-                </p>
                 <ul className="qh__parts">
                   <li>
                     {mode === 'onsite'
@@ -108,6 +100,7 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
                     {q.billableHours}시간으로 계산{q.minCharged ? ' (출강은 하루 최소 4시간)' : ''}
                   </li>
                 </ul>
+                <p className="qh__meta">{copy.priceNote}</p>
               </>
             ) : (
               <p className="muted qh__empty">{q.reason === 'empty' ? copy.empty : copy.range}</p>
@@ -155,7 +148,7 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
 
 /** 품의서에 옮길 것 — 계산기·달력에 없는 항목만 한 줄로. '항목 복사'는 예전 한눈에 보기 전체를 평문으로 넣는다 */
 function Memo() {
-  const rows = withExample(glance.rows, glance.example)
+  const rows = glance.rows
   const [state, setState] = useState<'idle' | 'done' | 'failed'>('idle')
   const copyRows = () => {
     const text = glanceText(glance.copyTitle, rows, SITE)

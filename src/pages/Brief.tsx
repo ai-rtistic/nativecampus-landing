@@ -4,14 +4,13 @@ import { audiences, glance, how, process, proof, why } from '../content/home'
 import { about } from '../content/about'
 import { COURSE_LINKS } from '../content/courses/links'
 import { COMPANY } from '../data/site'
-import { withExample } from '../lib/glance'
 
 const TOPICS = ['/courses/ai-agent', '/courses/claude', '/courses/chatgpt', '/courses/vibe-coding']
 
 /** 회사소개 한 장 — 화면에서는 종이처럼, 인쇄하면 A4 두 장 안팎 */
 export function Brief() {
   const s = brief.sections
-  const terms = withExample(glance.rows, glance.example)
+  const terms = glance.rows
   return (
     <Page tone="paper">
       <div className="brief">

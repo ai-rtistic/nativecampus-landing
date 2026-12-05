@@ -4,7 +4,6 @@
  */
 import { FORM, INTAKE } from '../data/site'
 import { formatDays, readAvailability, type Availability } from './availability'
-import { won } from './estimate'
 import { quoteFor, type QuoteInput } from './quote'
 
 export type InquiryField = keyof typeof FORM.fields
@@ -84,7 +83,7 @@ export function buildNote(note: string, quote: QuoteInput | null, days: string[]
     if (q.ok) {
       const mode = quote.mode === 'onsite' ? '출강' : '비대면'
       const cohorts = quote.mode === 'onsite' && q.cohorts > 1 ? ` · ${q.cohorts}차수` : ''
-      lines.push(`견적 조건: ${quote.headcount}명 · ${quote.days}일 · 하루 ${quote.hoursPerDay}시간 · ${mode}${cohorts} → VAT 별도 ${won(q.total)}`)
+      lines.push(`견적 조건: ${quote.headcount}명 · ${quote.days}일 · 하루 ${quote.hoursPerDay}시간 · ${mode}${cohorts}`)
     }
   }
   if (days.length > 0) lines.push(`희망 날짜: ${formatDays(days)}`)

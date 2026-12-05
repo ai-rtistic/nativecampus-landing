@@ -92,7 +92,7 @@ describe('문의 내용 묶기', () => {
     const note = buildNote('신입 교육 문의', { headcount: 30, days: 1, hoursPerDay: 7, mode: 'onsite', cohorts: null }, ['2027-01-12', '2027-01-14'])
     expect(note).toContain('신입 교육 문의')
     expect(note).toContain('견적 조건: 30명 · 1일 · 하루 7시간 · 출강')
-    expect(note).toContain('VAT 별도 3,500,000원')
+    expect(note).not.toMatch(/원|VAT/)
     expect(note).toContain('희망 날짜: 1월 12일(화), 1월 14일(목)')
   })
 

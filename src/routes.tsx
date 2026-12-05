@@ -152,12 +152,12 @@ const privacy: Route = {
   render: () => <Privacy />,
 }
 
-/** 비용 페이지 (2026-12-04) — '기업 AI 교육 비용' 검색어. 금액은 견적 계산기와 같은 코드로 계산 */
+/** 비용 페이지 (2026-12-04) — '기업 AI 교육 비용' 검색어. 2026-12-05부터 금액 없이 비용이 정해지는 방식만 */
 const pricingRoute: Route = {
   path: '/pricing',
   title: pricingCopy.title,
   description: pricingCopy.description,
-  jsonLd: [serviceLd(), breadcrumbLd([{ name: '교육 비용', path: '/pricing' }]), faqLd([{ q: '기업 AI 교육 비용은 얼마인가요?', a: pricingAnswer() }, ...pricingCopy.faq])],
+  jsonLd: [serviceLd(), breadcrumbLd([{ name: '교육 비용', path: '/pricing' }]), faqLd([{ q: '기업 AI 교육 비용은 어떻게 정해지나요?', a: pricingAnswer() }, ...pricingCopy.faq])],
   sources: ['src/content/pricing.ts', 'src/pages/Pricing.tsx', 'src/data/pricing.ts'],
   render: () => <Pricing />,
 }

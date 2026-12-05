@@ -1,6 +1,5 @@
 /** 구조화 데이터(JSON-LD) — 검색·AI 답변이 읽는 회사·사이트·경로·FAQ 정보 */
 import { BRAND, BRAND_DEF, BRAND_EN, BRAND_PITCH, COMPANY, SITE } from '../data/site'
-import { INSTRUCTOR_HOURLY, MIN_BILLABLE_HOURS_PER_DAY } from '../data/pricing'
 import { urlOf } from './head'
 
 export const ORG_ID = `${SITE}/#organization`
@@ -82,22 +81,18 @@ export const articleLd = (a: { path: string; headline: string; description: stri
   ...(a.about ? { about: { '@type': 'Organization', name: a.about } } : {}),
 })
 
-/** 공개 견적 기준 — 과정·서비스가 같이 쓴다 */
+/**
+ * 유료 교육이라는 것만 — 과정·서비스가 같이 쓴다. 구글 과정 정보는 offers.category가 필수라 남기고,
+ * 가격(price·priceSpecification)은 넣지 않는다 (2026-12-05 오너: 견적은 사이트에 비공개)
+ */
 const trainingOffer = () => ({
   '@type': 'Offer',
   category: 'Paid',
   url: `${SITE}/pricing`,
-  priceSpecification: {
-    '@type': 'UnitPriceSpecification',
-    price: INSTRUCTOR_HOURLY,
-    priceCurrency: 'KRW',
-    unitText: '강사 1시간',
-    valueAddedTaxIncluded: false,
-  },
-  description: `강사 시간당 ${INSTRUCTOR_HOURLY / 10_000}만 원(VAT 별도). 출강은 하루 최소 ${MIN_BILLABLE_HOURS_PER_DAY}시간, 인원에 따라 기술 튜터가 붙습니다.`,
+  description: '교육 시간과 인원에 따라 붙는 기술 튜터 수, 출강 여부로 정합니다. 금액은 문의 후 견적서로 드립니다.',
 })
 
-/** 비용 페이지 — 무엇을 얼마에 하는지 */
+/** 비용 페이지 — 무엇을 하고 비용이 어떻게 정해지는지 */
 export const serviceLd = (): object => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -111,7 +106,7 @@ export const serviceLd = (): object => ({
 
 /**
  * 과정 — 구글 '과정 정보'가 요구하는 offers(유료)와 hasCourseInstance(수업 방식·시간)를 채운다.
- * 수업 방식은 홈 FAQ대로 대면이 기본, 온라인도 된다. 값은 공개 견적 기준(강사 시간당 단가, VAT 별도) 그대로.
+ * 수업 방식은 홈 FAQ대로 대면이 기본, 온라인도 된다. 가격은 넣지 않는다.
  */
 export const courseLd = (c: {
   path: string

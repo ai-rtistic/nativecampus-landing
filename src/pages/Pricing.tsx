@@ -5,9 +5,8 @@ import { Updated } from '../components/PageMeta'
 import { FaqList } from '../sections/Faq'
 import { pricingCopy as p } from '../content/pricing'
 import { quoteFor } from '../lib/quote'
-import { won } from '../lib/estimate'
 
-/** 예시 한 줄 — 견적 계산기와 같은 코드(quoteFor)로 계산한다 */
+/** 예시 한 줄 — 견적 구역과 같은 코드(quoteFor)로 튜터 수·계산 시간을 낸다. 금액은 내지 않는다 (2026-12-05) */
 export const pricingRows = () =>
   p.examples.map((e) => {
     const r = quoteFor(e.q)
@@ -18,17 +17,11 @@ export const pricingRows = () =>
       when: `${e.q.days}일 × ${e.q.hoursPerDay}시간 · ${mode}`,
       tutors: e.q.mode === 'onsite' ? `${r.tutors}명` : '없음',
       billable: `${r.billableHours}시간${r.minCharged ? ' (최소 시간)' : ''}`,
-      total: won(r.total),
-      perPerson: won(r.perPerson),
     }
   })
 
-/** 요약 문단 — 규칙 두 문장 + 예시 한 문장 */
-export const pricingAnswer = () => {
-  const e = p.examples[p.answerExample]
-  const r = pricingRows()[p.answerExample]
-  return `${p.answer} 예를 들어 ${e.q.headcount}명이 하루 ${e.q.hoursPerDay}시간 출강 교육을 받으면 ${r.total}(VAT 별도), 1인당 ${r.perPerson}입니다.`
-}
+/** 첫 요약 문단 — 비용 FAQ의 답으로도 쓴다 */
+export const pricingAnswer = () => p.answer
 
 function Pairs({ items }: { items: { k: string; v: string }[] }) {
   return (
@@ -83,17 +76,11 @@ export function Pricing() {
                     <th scope="col" className="hide-sm">
                       시간
                     </th>
-                    <th scope="col" className="hide-sm">
-                      튜터
+                    <th scope="col" className="num">
+                      기술 튜터
                     </th>
-                    <th scope="col" className="hide-sm">
+                    <th scope="col" className="num">
                       계산 시간
-                    </th>
-                    <th scope="col" className="num">
-                      합계(VAT 별도)
-                    </th>
-                    <th scope="col" className="num">
-                      1인당
                     </th>
                   </tr>
                 </thead>
@@ -102,12 +89,10 @@ export function Pricing() {
                     <tr key={r.label}>
                       <th scope="row">{r.label}</th>
                       <td className="hide-sm">{r.when}</td>
-                      <td className="hide-sm">{r.tutors}</td>
-                      <td className="hide-sm">{r.billable}</td>
                       <td className="num">
-                        <b>{r.total}</b>
+                        <b>{r.tutors}</b>
                       </td>
-                      <td className="num">{r.perPerson}</td>
+                      <td className="num">{r.billable}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -157,7 +142,7 @@ export function Pricing() {
           </section>
         </div>
       </article>
-      <CtaBand title={p.ctaTitle} sub={p.ctaSub} cta="pricing" href="/#quote" label="견적 계산하기" />
+      <CtaBand title={p.ctaTitle} sub={p.ctaSub} cta="pricing" href="/#quote" label="조건 정하기" />
     </Page>
   )
 }

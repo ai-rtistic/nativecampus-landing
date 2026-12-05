@@ -1,38 +1,26 @@
 /**
- * 랜딩 견적 — 기본 4칸(인원·일수·하루 시간·출강/비대면)만 받는다 (2026-12-02 오너).
- * 출장비·직무 트랙 제작비·AI 구독 실비는 화면에 '해당 시 별도'로만 적고 여기서는 0으로 둔다.
- * 계산 규칙은 유쳐에서 옮긴 estimate.ts(pricing.ts) 그대로.
+ * 교육 조건 — 기본 4칸(인원·일수·하루 시간·출강/비대면)만 받는다 (2026-12-02 오너).
+ * 2026-12-05 오너: 금액은 사이트에 내지 않는다. 조건으로 정해지는 구성(차수·튜터 수·계산에 쓰는 시간)만 돌려주고,
+ * 문의에 그 조건을 그대로 실어 보낸다. 금액은 견적서로 낸다.
  */
-import { cohortOptions, cohortsFor, estimate, type EstimateInput } from './estimate'
+import { MIN_BILLABLE_HOURS_PER_DAY } from '../data/pricing'
+import { cohortOptions, cohortPlan, cohortsFor } from './cohorts'
 
 export type QuoteInput = { headcount: number; days: number; hoursPerDay: number; mode: 'onsite' | 'remote'; cohorts: number | null }
 
 export type Quote =
   | {
       ok: true
-      /** VAT 별도 */
-      total: number
-      withVat: number
-      /** VAT 별도 합계 ÷ 인원, 원 단위 반올림 — 품의서의 1인당 교육비 */
-      perPerson: number
       tutors: number
       cohorts: number
+      /** 한 차수에서 계산에 쓰는 시간 — 출강은 하루 최소 시간을 채운다 */
       billableHours: number
       minCharged: boolean
-      cohortChoices: { cohorts: number; size: number; total: number }[]
+      cohortChoices: { cohorts: number; size: number }[]
     }
   | { ok: false; reason: 'empty' | 'range' }
 
 export const LIMITS = { headcount: 1000, days: 20, hoursPerDay: 8 } as const
-
-const inputFor = (q: QuoteInput, cohorts: number | null): EstimateInput => ({
-  sessions: [{ id: 'quote', label: '교육', kind: q.mode === 'onsite' ? 'lecture' : 'remote', hoursPerDay: q.hoursPerDay, dayCount: q.days }],
-  headcount: q.headcount,
-  extraTutors: null,
-  cohorts,
-  build: { jobTracks: 0 },
-  expenses: { travelDays: 0, aiSubscription: false },
-})
 
 export function quoteFor(q: QuoteInput): Quote {
   const values = [q.headcount, q.days, q.hoursPerDay]
@@ -45,20 +33,15 @@ export function quoteFor(q: QuoteInput): Quote {
   )
     return { ok: false, reason: 'range' }
 
-  const r = estimate(inputFor(q, q.cohorts))
   const onsite = q.mode === 'onsite'
-  const cohortChoices = onsite
-    ? cohortOptions(q.headcount).map((p) => ({ cohorts: p.cohorts, size: p.size, total: estimate(inputFor(q, p.cohorts)).total }))
-    : []
+  const plan = cohortPlan(q.headcount, q.cohorts)
+  const perDay = onsite ? Math.max(q.hoursPerDay, MIN_BILLABLE_HOURS_PER_DAY) : q.hoursPerDay
   return {
     ok: true,
-    total: r.total,
-    withVat: Math.round(r.total * 1.1),
-    perPerson: Math.round(r.total / q.headcount),
-    tutors: onsite ? r.tutors : 0,
-    cohorts: onsite ? r.cohorts : cohortsFor('remote', q.headcount),
-    billableHours: r.billableHours,
-    minCharged: r.billableHours > r.actualHours,
-    cohortChoices,
+    tutors: onsite ? plan.tutors : 0,
+    cohorts: onsite ? plan.cohorts : cohortsFor('remote', q.headcount),
+    billableHours: perDay * q.days,
+    minCharged: perDay > q.hoursPerDay,
+    cohortChoices: onsite ? cohortOptions(q.headcount).map((p) => ({ cohorts: p.cohorts, size: p.size })) : [],
   }
 }

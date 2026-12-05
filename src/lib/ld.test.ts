@@ -60,7 +60,8 @@ describe('Course · ProfilePage', () => {
     const { courseLd } = await import('./ld')
     const c = courseLd({ path: '/courses/x', name: '과정', description: '설명', hours: 7, syllabus: [{ name: '프롬프트', hours: 2 }] }) as Record<string, any>
     expect(c.offers[0]).toMatchObject({ '@type': 'Offer', category: 'Paid' })
-    expect(c.offers[0].priceSpecification).toMatchObject({ price: 300000, priceCurrency: 'KRW', valueAddedTaxIncluded: false })
+    expect(c.offers[0]).not.toHaveProperty('priceSpecification')
+    expect(c.offers[0]).not.toHaveProperty('price')
     expect(c.hasCourseInstance.map((i: any) => i.courseMode)).toEqual(['Onsite', 'Online'])
     expect(c.hasCourseInstance[0].courseWorkload).toBe('PT7H')
     expect(c).not.toHaveProperty('isAccessibleForFree')
