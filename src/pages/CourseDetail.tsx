@@ -326,7 +326,7 @@ export function CourseDetail({ c }: { c: Course }) {
           </section>
         </div>
       </article>
-      <CtaBand title="과정표는 메뉴가 아닙니다." sub="출발점입니다. 귀사에 맞게 다시 짭니다." cta={`course-${c.slug}`} />
+      <CtaBand title="과정표는 출발점입니다." sub="귀사에 맞게 다시 짭니다." cta={`course-${c.slug}`} />
     </Page>
   )
 }

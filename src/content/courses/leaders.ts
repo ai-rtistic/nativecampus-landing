@@ -19,8 +19,8 @@ export default {
   ],
   moduleIds: ['genai-basics', 'leader-ai', 'ax-diagnosis', 'ai-champion', 'ai-policy', 'agent-first-result', 'roi-report'],
   plans: [
-    { name: '특강 2~4시간', detail: 'AI 전환 흐름과 시연을 봅니다. 팀에 맡길 일과 결과 검토 기준을 정하고, 사내 활용 수칙을 확인합니다.' },
-    { name: '1일 실습', detail: '특강에 직접 실습을 더합니다. 리더가 AI 에이전트로 결과물을 만들고, 조직 AX 진단 워크숍을 합니다.' },
+    { name: '특강 2~4시간', detail: 'AI 전환 흐름과 시연을 봅니다. 팀에 맡길 일과 결과 검토 기준을 정하고 사내 활용 수칙을 확인합니다.' },
+    { name: '1일 실습', detail: '특강에 직접 실습을 더합니다. 리더가 AI 에이전트로 결과물을 만들고 조직 AX 진단 워크숍을 합니다.' },
     { name: '실습 + 코칭', detail: '하루 실습 뒤 온라인 코칭이 이어집니다. 각자 팀 과제를 완성해 발표합니다.' },
   ],
   cases: [
@@ -29,7 +29,7 @@ export default {
     { company: '한세실업', text: '리더 과정에 이어 실무자 프로젝트와 심화 과정을 맡았습니다.', href: '/cases/hansae' },
     {
       company: '넥슨코리아',
-      text: '반복 업무 자동화 하루 과정에서 시작해, 10개 조가 4주 동안 팀 과제를 푸는 과정으로 이어졌습니다.',
+      text: '반복 업무 자동화 하루 과정에서 시작해 10개 조가 4주 동안 팀 과제를 푸는 과정으로 이어졌습니다.',
       href: '/cases/nexon-korea',
     },
   ],
@@ -63,7 +63,7 @@ export default {
   hours: 2,
   extend: {
     title: '특강에 실습과 코칭을 더하면',
-    note: '하루 과정에서는 리더가 AI 에이전트로 결과물을 직접 만들고, 조직 AX 진단 워크숍을 합니다. 코칭까지 붙이면 각자 팀 과제를 완성해 발표합니다. 확산 계획과 성과 정리도 더할 수 있습니다.',
+    note: '하루 과정에서는 리더가 AI 에이전트로 결과물을 직접 만들고 조직 AX 진단 워크숍을 합니다. 코칭까지 붙이면 각자 팀 과제를 완성해 발표합니다. 확산 계획과 성과 정리도 더할 수 있습니다.',
     moduleIds: ['agent-first-result', 'ax-diagnosis', 'ai-champion', 'roi-report'],
     example: { text: 'SK에코플랜트 팀장 30여 명 과정은 하루 실습, 온라인 코칭, 결과 발표 순서로 짰습니다.' },
   },

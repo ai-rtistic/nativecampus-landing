@@ -12,7 +12,7 @@ export default {
   h1: '클로드(Claude) · 클로드 코드 교육',
   kicker: 'Claude · Claude Code · Cowork',
   answer:
-    '네이티브캠퍼스의 클로드 교육은 Claude와 Claude Code를 귀사 업무에 붙이는 과정입니다. 반나절~1일이나 프로젝트형으로 짜고, 팀 규칙은 CLAUDE.md에 적고 반복 절차는 Skills로 묶습니다. 한화솔루션은 회사 도구가 Claude Enterprise로 정해져, 과정도 그 환경 하나로 다시 짰습니다.',
+    '네이티브캠퍼스의 클로드 교육은 Claude와 Claude Code를 귀사 업무에 붙이는 과정입니다. 반나절~1일이나 프로젝트형으로 짭니다. 팀 규칙은 CLAUDE.md에 적고 반복 절차는 Skills로 묶습니다. 한화솔루션은 회사 도구가 Claude Enterprise로 정해져 과정도 그 환경 하나로 다시 짰습니다.',
   fits: [
     '회사가 Claude를 도입했는데 쓰는 사람만 쓰고 있을 때',
     'Claude Code와 Cowork 중 무엇을 쓸지 정해야 할 때',
@@ -56,7 +56,7 @@ export default {
     },
     {
       company: '코스맥스',
-      text: '한 팀 대상 후속 실습 — Claude Code에 한국어 지시서를 주는 측정 데이터 통합·대시보드 과제',
+      text: '한 팀 대상 후속 실습 — 측정 데이터 통합·대시보드 과제를 Claude Code에 한국어 지시서로 맡김',
       href: '/cases/cosmax',
     },
   ],
@@ -67,7 +67,7 @@ export default {
     },
     {
       q: '다른 AI 도구도 함께 다루나요?',
-      a: '귀사가 도구를 정했다면 그 도구 하나에 맞춥니다. 한화솔루션도 여러 도구를 고루 보는 구성을 접었습니다. 대신 Claude Enterprise 환경 하나로 다시 짰습니다.',
+      a: '귀사가 도구를 정했다면 그 도구 하나에 맞춥니다. 한화솔루션도 여러 도구를 고루 보는 구성을 접고 Claude Enterprise 환경 하나로 다시 짰습니다.',
     },
     {
       q: '사내 자료를 Claude에 올려도 되나요?',

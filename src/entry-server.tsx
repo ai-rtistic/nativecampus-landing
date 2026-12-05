@@ -31,11 +31,11 @@ export function llmsTxt(): string {
   return [
     '# 네이티브캠퍼스 (native campus)',
     '',
-    `> ${BRAND_DEF} ${BRAND_PITCH} 전 직원·신입·직무·리더 교육과 프로젝트형 과정, AI 에이전트·클로드·챗GPT·바이브코딩 과정을 운영합니다. 어학 교육은 하지 않습니다. native는 AI 네이티브를 뜻합니다.`,
+    `> ${BRAND_DEF} ${BRAND_PITCH} 전 직원·신입·직무·리더 교육과 프로젝트형 과정, AI 에이전트·클로드·챗GPT·바이브코딩 과정을 운영합니다. 어학 교육은 하지 않습니다. '네이티브'는 AI 네이티브를 뜻합니다.`,
     '',
     `- 운영: ${COMPANY.name} · 대표 ${COMPANY.ceo} · ${COMPANY.address}`,
     '- 견적 기준: 강사 시간당 30만 원, 기술 튜터 1명당 시간당 10만 원(VAT 별도), 출강은 하루 최소 4시간',
-    '- 과정표는 고르는 메뉴가 아니라 출발점이며, 대상과 업무에 맞춰 다시 짭니다.',
+    '- 과정표는 출발점이며 대상과 업무에 맞춰 다시 짭니다.',
     '',
     '## 처음',
     ...ROUTES.filter((r) => ['/', '/pricing', '/about', '/brief', '/privacy'].includes(r.path)).map(link),
