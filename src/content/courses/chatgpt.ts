@@ -80,7 +80,7 @@ export default {
   facts: [
     { label: '기간', value: '반나절 ~ 4회 16시간' },
     { label: '대상', value: 'ChatGPT를 도입한 팀' },
-    { label: '인원', value: '한 차수 80명까지' },
+    { label: '인원', value: '한 차수 40명까지' },
     { label: '방식', value: '강의 + 실습' },
   ],
   // 구성 예시 '반나절(4시간)' = 프롬프트 핵심 기법 2시간 + 맞춤 GPT 만들기 2시간

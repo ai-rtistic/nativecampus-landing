@@ -27,6 +27,10 @@ describe('견적 · 일정 한 구역', () => {
     expect(home).toContain(quote.priceNote)
     expect(home).not.toContain('qh__total')
   })
+  it('차수 고르기 버튼은 없다 — 40명이 넘으면 따로 문의 (2026-12-06)', () => {
+    expect(home).not.toContain('qh__cohorts')
+    expect(quote.overCap).toContain('40명')
+  })
   it('첫 화면 버튼과 메뉴의 견적은 이 구역으로 온다', () => {
     expect(hero.secondary.href).toBe('#quote')
     expect(LINKS.find((n) => n.label === '견적')?.href).toBe('/#quote')

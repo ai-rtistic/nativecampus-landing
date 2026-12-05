@@ -60,7 +60,7 @@ export default {
   facts: [
     { label: '기간', value: '1일 ~ 4일 · 프로젝트형' },
     { label: '대상', value: '은행 · 증권 · 카드 · 캐피탈' },
-    { label: '인원', value: '한 차수 80명까지' },
+    { label: '인원', value: '한 차수 40명까지' },
     { label: '방식', value: '강의 + 실습' },
   ],
   // 구조화 데이터 courseWorkload — 신입 1일 8시간 구성

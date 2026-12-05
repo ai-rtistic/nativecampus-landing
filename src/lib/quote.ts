@@ -3,8 +3,8 @@
  * 2026-12-05 오너: 금액은 사이트에 내지 않는다. 조건으로 정해지는 구성(차수·튜터 수·계산에 쓰는 시간)만 돌려주고,
  * 문의에 그 조건을 그대로 실어 보낸다. 금액은 견적서로 낸다.
  */
-import { MIN_BILLABLE_HOURS_PER_DAY } from '../data/pricing'
-import { cohortOptions, cohortPlan, cohortsFor } from './cohorts'
+import { CAPACITY, MIN_BILLABLE_HOURS_PER_DAY } from '../data/pricing'
+import { cohortPlan, cohortsFor } from './cohorts'
 
 export type QuoteInput = { headcount: number; days: number; hoursPerDay: number; mode: 'onsite' | 'remote'; cohorts: number | null }
 
@@ -16,7 +16,8 @@ export type Quote =
       /** 한 차수에서 계산에 쓰는 시간 — 출강은 하루 최소 시간을 채운다 */
       billableHours: number
       minCharged: boolean
-      cohortChoices: { cohorts: number; size: number }[]
+      /** 출강인데 한 차수 정원(40명)을 넘는다 — 차수 구성은 문의 뒤에 따로 정한다 (2026-12-06 오너) */
+      overCap: boolean
     }
   | { ok: false; reason: 'empty' | 'range' }
 
@@ -42,6 +43,6 @@ export function quoteFor(q: QuoteInput): Quote {
     cohorts: onsite ? plan.cohorts : cohortsFor('remote', q.headcount),
     billableHours: perDay * q.days,
     minCharged: perDay > q.hoursPerDay,
-    cohortChoices: onsite ? cohortOptions(q.headcount).map((p) => ({ cohorts: p.cohorts, size: p.size })) : [],
+    overCap: onsite && q.headcount > CAPACITY.lecture,
   }
 }

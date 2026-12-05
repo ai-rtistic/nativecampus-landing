@@ -37,7 +37,7 @@ export default {
   facts: [
     { label: '기간', value: '1일 7시간 · 차수 반복' },
     { label: '대상', value: '전 직군' },
-    { label: '인원', value: '한 차수 80명까지' },
+    { label: '인원', value: '한 차수 40명까지' },
     { label: '방식', value: '출강 · 직군별 실습' },
   ],
   // 구조화 데이터 courseWorkload — 1일 7시간

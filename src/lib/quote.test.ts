@@ -25,22 +25,14 @@ describe('교육 조건 — 기본 4칸으로 구성만 정한다 (2026-12-05: �
     expect(quoteFor({ ...base, headcount: 16, days: 1, hoursPerDay: 2, mode: 'remote' })).toMatchObject({ cohorts: 2 })
   })
 
-  it('100명은 기본 2차수(50명씩, 튜터 3명) — 3차수를 고를 수 있다', () => {
-    const q = quoteFor({ ...base, headcount: 100 })
-    expect(q).toMatchObject({ ok: true, cohorts: 2, tutors: 3 })
-    if (!q.ok) throw new Error('not ok')
-    expect(q.cohortChoices).toEqual([
-      { cohorts: 2, size: 50 },
-      { cohorts: 3, size: 34 },
-    ])
-    expect(quoteFor({ ...base, headcount: 100, cohorts: 3 })).toMatchObject({ cohorts: 3, tutors: 2 })
+  it('한 차수는 40명까지 — 40명은 튜터 3명, 41명부터는 정원 초과로 따로 문의 (2026-12-06 오너)', () => {
+    expect(quoteFor({ ...base, headcount: 40 })).toMatchObject({ ok: true, tutors: 3, cohorts: 1, overCap: false })
+    expect(quoteFor({ ...base, headcount: 41 })).toMatchObject({ ok: true, overCap: true })
+    expect(quoteFor({ ...base, headcount: 100 })).toMatchObject({ ok: true, overCap: true })
   })
 
-  it('60명까지는 차수 선택지가 없고, 비대면도 없다', () => {
-    const q60 = quoteFor({ ...base, headcount: 60 })
-    const qr = quoteFor({ ...base, headcount: 100, mode: 'remote' })
-    expect(q60.ok && q60.cohortChoices).toEqual([])
-    expect(qr.ok && qr.cohortChoices).toEqual([])
+  it('비대면은 정원 초과로 막지 않는다', () => {
+    expect(quoteFor({ ...base, headcount: 100, mode: 'remote' })).toMatchObject({ ok: true, overCap: false })
   })
 
   it('빈 값 · 0 · NaN은 empty', () => {

@@ -89,7 +89,7 @@ export default {
   facts: [
     { label: '기간', value: '1일 7시간 ~ 2일' },
     { label: '대상', value: '전 직무 실무자' },
-    { label: '인원', value: '한 차수 80명까지' },
+    { label: '인원', value: '한 차수 40명까지' },
     { label: '방식', value: '강의 + 실습' },
   ],
   // 구성 예시 '1일(7시간)' = 작업 폴더 · 업무지시서 · Skills → 엑셀 취합 도구 → 시연. 유쳐 intro 프리셋과 같은 7개 모듈(모두 1시간)

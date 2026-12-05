@@ -149,7 +149,7 @@ function Extend({ ext, day }: { ext: NonNullable<Course['extend']>; day?: Course
 
 /** 인원에 맞춰 붙는 기술 튜터 — 견적 계산과 같은 규칙(tutorsFor) */
 function Tutors() {
-  const sizes = [15, 35, 50, 65, CAPACITY.lecture]
+  const sizes = [15, 35, CAPACITY.lecture]
   const max = tutorsFor(CAPACITY.lecture)
   return (
     <section className="cd-sec" aria-labelledby="tutor-title">
@@ -175,7 +175,9 @@ function Tutors() {
           )
         })}
       </ul>
-      <p className="cd-sec__note">15명까지 1명, 35명까지 2명, 그 위로는 15명마다 1명씩 더 붙습니다. 견적 계산과 같은 규칙입니다.</p>
+      <p className="cd-sec__note">
+        15명까지 1명, 35명까지 2명, {CAPACITY.lecture}명까지 {max}명이 붙습니다. {CAPACITY.lecture}명이 넘으면 차수 구성을 따로 정하니 인원을 적어 문의해 주세요.
+      </p>
     </section>
   )
 }

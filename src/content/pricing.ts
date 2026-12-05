@@ -3,7 +3,8 @@
  * 2026-12-05 오너: 견적 금액과 단가는 사이트에 공개하지 않는다("견적은 홈페이지에 비공개로"). 이 페이지는 비용이 무엇으로 정해지는지만 설명하고
  * 금액은 문의 뒤 견적서로 낸다. 숫자는 손으로 적지 않는다 — 운영 규칙은 data/pricing.ts, 튜터 수·계산 시간은 lib/quote.ts가 낸다.
  */
-import { CAPACITY, MIN_BILLABLE_HOURS_PER_DAY, TRAINEES_PER_EXTRA_TUTOR, TRAINEES_PER_TUTOR, BASE_CLASS_SIZE } from '../data/pricing'
+import { CAPACITY, MIN_BILLABLE_HOURS_PER_DAY, TRAINEES_PER_TUTOR, BASE_CLASS_SIZE } from '../data/pricing'
+import { tutorsFor } from '../lib/cohorts'
 import type { QuoteInput } from '../lib/quote'
 
 export const pricingCopy = {
@@ -17,10 +18,10 @@ export const pricingCopy = {
     { k: '교육 시간', v: '강사가 가르치는 시간이 기준입니다. 교육 시간이 길수록 비용이 늘어납니다.' },
     {
       k: '기술 튜터',
-      v: `차수 인원이 ${TRAINEES_PER_TUTOR}명까지 1명, ${BASE_CLASS_SIZE}명까지 2명, 그 위로 ${TRAINEES_PER_EXTRA_TUTOR}명마다 1명씩 붙습니다. 강사가 앞에서 가르치는 동안 자리를 돌며 막힌 실습을 풉니다.`,
+      v: `차수 인원이 ${TRAINEES_PER_TUTOR}명까지 1명, ${BASE_CLASS_SIZE}명까지 2명, ${CAPACITY.lecture}명까지 ${tutorsFor(CAPACITY.lecture)}명이 붙습니다. 강사가 앞에서 가르치는 동안 자리를 돌며 막힌 실습을 풉니다.`,
     },
     { k: '최소 시간', v: `출강은 하루 ${MIN_BILLABLE_HOURS_PER_DAY}시간보다 짧아도 ${MIN_BILLABLE_HOURS_PER_DAY}시간으로 셉니다. 비대면은 최소 시간이 없습니다.` },
-    { k: '차수', v: `한 차수는 ${CAPACITY.lecture}명까지입니다. 그보다 많으면 같은 내용을 차수로 나눠 반복합니다.` },
+    { k: '차수', v: `한 차수는 ${CAPACITY.lecture}명까지입니다. 그보다 많으면 차수 구성을 따로 정하니 인원을 적어 문의해 주세요.` },
     { k: '비대면', v: '강사만 들어가므로 기술 튜터가 붙지 않습니다.' },
   ],
   examplesTitle: '인원·시간별 구성 예시',
@@ -29,8 +30,8 @@ export const pricingCopy = {
     { label: '15명 · 반나절', q: { headcount: 15, days: 1, hoursPerDay: 4, mode: 'onsite', cohorts: null } },
     { label: '30명 · 2시간 특강', q: { headcount: 30, days: 1, hoursPerDay: 2, mode: 'onsite', cohorts: null } },
     { label: '30명 · 하루', q: { headcount: 30, days: 1, hoursPerDay: 7, mode: 'onsite', cohorts: null } },
-    { label: '50명 · 하루', q: { headcount: 50, days: 1, hoursPerDay: 8, mode: 'onsite', cohorts: null } },
-    { label: '80명 · 이틀', q: { headcount: 80, days: 2, hoursPerDay: 7, mode: 'onsite', cohorts: null } },
+    { label: '40명 · 하루', q: { headcount: 40, days: 1, hoursPerDay: 8, mode: 'onsite', cohorts: null } },
+    { label: '40명 · 이틀', q: { headcount: 40, days: 2, hoursPerDay: 7, mode: 'onsite', cohorts: null } },
     { label: '15명 · 비대면 반나절', q: { headcount: 15, days: 1, hoursPerDay: 4, mode: 'remote', cohorts: null } },
   ] satisfies { label: string; q: QuoteInput }[],
   extrasTitle: '해당할 때만 따로 붙는 것',

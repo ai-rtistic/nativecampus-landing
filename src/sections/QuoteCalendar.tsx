@@ -14,8 +14,7 @@ const WEEK = ['일', '월', '화', '수', '목', '금', '토']
 export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
   const [form, setForm] = useState({ headcount: '30', days: '1', hoursPerDay: '7' })
   const [mode, setMode] = useState<QuoteInput['mode']>('onsite')
-  const [cohorts, setCohorts] = useState<number | null>(null)
-  const input: QuoteInput = { headcount: Number(form.headcount), days: Number(form.days), hoursPerDay: Number(form.hoursPerDay), mode, cohorts }
+  const input: QuoteInput = { headcount: Number(form.headcount), days: Number(form.days), hoursPerDay: Number(form.hoursPerDay), mode, cohorts: null }
   const q = quoteFor(input)
 
   const [cal, setCal] = useState<AvailabilityState>({ kind: 'loading' })
@@ -34,7 +33,6 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [k]: e.target.value })
-    if (k === 'headcount') setCohorts(null)
   }
 
   return (
@@ -72,34 +70,16 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
             </div>
             {q.ok ? (
               <>
-                {q.cohortChoices.length > 0 ? (
-                  <div className="qh__cohorts">
-                    <span className="caption muted">{q.cohortChoices[0].cohorts === 1 ? copy.cohortQuestion : copy.cohortSplit}</span>
-                    <div className="chips">
-                      {q.cohortChoices.map((c) => (
-                        <button
-                          key={c.cohorts}
-                          type="button"
-                          className={`nc-chip${q.cohorts === c.cohorts ? ' nc-chip--on' : ''}`}
-                          aria-pressed={q.cohorts === c.cohorts}
-                          onClick={() => setCohorts(c.cohorts)}
-                        >
-                          {c.cohorts === 1 ? '한 번에' : `${c.cohorts}차수`} · {c.size}명씩
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ) : null}
-                <ul className="qh__parts">
-                  <li>
-                    {mode === 'onsite'
-                      ? `강사 1명 + 기술 튜터 ${q.tutors}명${q.cohorts > 1 ? ` · ${q.cohorts}차수` : ''}`
-                      : `강사 1명 · 비대면${q.cohorts > 1 ? ` · ${q.cohorts}회차` : ''}`}
-                  </li>
-                  <li>
-                    {q.billableHours}시간으로 계산{q.minCharged ? ' (출강은 하루 최소 4시간)' : ''}
-                  </li>
-                </ul>
+                {q.overCap ? (
+                  <p className="qh__fine">{copy.overCap}</p>
+                ) : (
+                  <ul className="qh__parts">
+                    <li>{mode === 'onsite' ? `강사 1명 + 기술 튜터 ${q.tutors}명` : `강사 1명 · 비대면${q.cohorts > 1 ? ` · ${q.cohorts}회차` : ''}`}</li>
+                    <li>
+                      {q.billableHours}시간으로 계산{q.minCharged ? ' (출강은 하루 최소 4시간)' : ''}
+                    </li>
+                  </ul>
+                )}
                 <p className="qh__meta">{copy.priceNote}</p>
               </>
             ) : (

@@ -15,13 +15,11 @@ export const TRAINEES_PER_TUTOR = 15
 export const BASE_CLASS_SIZE = 35
 export const TRAINEES_PER_EXTRA_TUTOR = 15
 
-/** 한 차수 최대 인원 (오너 결정 2026-11-06). 넘으면 차수가 갈라진다. 최소 인원은 없다(시간 기준 과금). */
+/** 한 차수 최대 인원 (2026-12-06 오너: 80명은 너무 많다, 최대 40명. 그보다 많으면 따로 문의). 최소 인원은 없다(시간 기준 과금). */
 export const CAPACITY = {
-  lecture: 80,
-  coaching: 80,
+  lecture: 40,
+  coaching: 40,
   /** 비대면 사후 코칭 한 회차 — 강사 혼자 원격 1:1이라 사람 수에 비례한다 */
   remote: 15,
 } as const
 
-/** 이 인원을 넘으면 한 번에 진행할지 차수를 나눌지 고객이 고른다 (오너 결정 2026-11-06) */
-export const COHORT_CHOICE_ABOVE = 60

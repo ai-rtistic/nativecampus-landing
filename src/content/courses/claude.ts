@@ -86,7 +86,7 @@ export default {
   facts: [
     { label: '기간', value: '반나절 ~ 1일 · 프로젝트형' },
     { label: '대상', value: 'Claude를 도입한 팀' },
-    { label: '인원', value: '한 차수 80명까지' },
+    { label: '인원', value: '한 차수 40명까지' },
     { label: '방식', value: '강의 + 실습' },
   ],
   // 구성 예시 '1일(8시간)' = 반나절(도구 고르기 · 작업 폴더 · CLAUDE.md · 보고서 Skill) + Projects 공유 + 메일 · 캘린더 + 검증 Skill. 순서는 moduleIds 순서

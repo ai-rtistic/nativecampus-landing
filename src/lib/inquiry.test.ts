@@ -93,7 +93,13 @@ describe('문의 내용 묶기', () => {
     expect(note).toContain('신입 교육 문의')
     expect(note).toContain('견적 조건: 30명 · 1일 · 하루 7시간 · 출강')
     expect(note).not.toMatch(/원|VAT/)
+    expect(note).not.toContain('정원 초과')
     expect(note).toContain('희망 날짜: 1월 12일(화), 1월 14일(목)')
+  })
+
+  it('한 차수 정원(40명)을 넘으면 차수 구성은 협의로 적는다', () => {
+    const note = buildNote('', { headcount: 100, days: 1, hoursPerDay: 7, mode: 'onsite', cohorts: null }, [])
+    expect(note).toBe('견적 조건: 100명 · 1일 · 하루 7시간 · 출강 · 한 차수 정원 초과(차수 구성 협의)')
   })
 
   it('견적·날짜가 없으면 하고 싶은 일만', () => {

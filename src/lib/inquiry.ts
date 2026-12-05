@@ -82,7 +82,7 @@ export function buildNote(note: string, quote: QuoteInput | null, days: string[]
     const q = quoteFor(quote)
     if (q.ok) {
       const mode = quote.mode === 'onsite' ? '출강' : '비대면'
-      const cohorts = quote.mode === 'onsite' && q.cohorts > 1 ? ` · ${q.cohorts}차수` : ''
+      const cohorts = q.overCap ? ' · 한 차수 정원 초과(차수 구성 협의)' : ''
       lines.push(`견적 조건: ${quote.headcount}명 · ${quote.days}일 · 하루 ${quote.hoursPerDay}시간 · ${mode}${cohorts}`)
     }
   }

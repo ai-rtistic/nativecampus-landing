@@ -72,7 +72,7 @@ export default {
   facts: [
     { label: '기간', value: '반나절 ~ 4회 16시간' },
     { label: '대상', value: 'ChatGPT를 쓰는 팀' },
-    { label: '인원', value: '한 차수 80명까지' },
+    { label: '인원', value: '한 차수 40명까지' },
     { label: '방식', value: '실습 + 코칭' },
   ],
   // 반나절 구성 예시 — 칸은 과정표 모듈 시간 그대로(모두 1시간)
