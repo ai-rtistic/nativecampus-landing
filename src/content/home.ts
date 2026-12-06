@@ -236,7 +236,7 @@ export const audiences = {
     { slug: 'project', name: '프로젝트형 AI 교육', line: '수강생마다 자기 업무 과제 하나를 1:1 코칭으로 완성합니다. 끝나면 실제로 쓰는 업무 도구가 남습니다.', time: '2일 + 코칭 2회, 또는 4주', size: '15~30명', clients: '한화솔루션 · 넥슨코리아 · SK E&S' },
     { slug: 'all-employees', name: '전 직원 AI 교육', line: '모든 직원이 같은 기준으로 생성형 AI를 쓰게 합니다.', time: '반나절~2일', size: '한 차수 40명까지, 많으면 차수로', clients: 'LIG D&A · 셀트리온' },
     { slug: 'new-hire', name: '신입사원 AI 교육', line: '입문 교육에 하루를 넣어 메일·보고서·엑셀을 AI로 다룹니다.', time: '1일', size: '신입 기수 단위', clients: '롯데케미칼 · 미래에셋증권' },
-    { slug: 'job-specific', name: '직무별 AI 교육', line: '부서마다 그 부서의 실제 업무를 예제로 실습합니다.', time: '반나절~1일, 또는 주 1회 4주', size: '부서 단위', clients: '현대캐피탈 · 카카오엔터테인먼트' },
+    { slug: 'job-specific', name: '직무별 AI 교육', line: '부서마다 그 부서 업무를 본뜬 예제로 실습합니다.', time: '반나절~1일, 또는 주 1회 4주', size: '부서 단위', clients: '현대캐피탈 · 카카오엔터테인먼트' },
     { slug: 'leaders', name: '리더 AI 교육', line: '임원과 팀장이 AI에 맡길 일과 관리 기준을 정합니다.', time: '2~4시간 특강에서 1일', size: '임원·팀장', clients: '롯데지주 · SK에코플랜트' },
   ],
   labels: { time: '시간', size: '인원', clients: '운영한 곳', more: '과정 보기' },
