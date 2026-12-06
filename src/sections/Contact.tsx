@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { contact as copy } from '../content/home'
-import { buildNote, INPUT_MAX, submitInquiry, type Inquiry } from '../lib/inquiry'
+import { afterSubmit, buildNote, INPUT_MAX, submitInquiry, type Inquiry } from '../lib/inquiry'
 import { formatDays } from '../lib/availability'
 import type { Carry } from './QuoteCalendar'
 
@@ -46,7 +46,8 @@ export function Contact({ carry }: { carry: Carry | null }) {
       note: buildNote(f.note, carry?.quote ?? null, carry?.days ?? []),
       source: `${location.pathname} · ${cta.current}`,
     }
-    setStatus(await submitInquiry(data, { page: location.href, hp }))
+    // 받았으면 /thanks로 옮긴다 — 옮겨 가는 동안은 '받았습니다' 안내가 보인다
+    setStatus(afterSubmit(await submitInquiry(data, { page: location.href, hp }), hp, (path) => location.assign(path)))
   }
 
   const message = status === 'sent' ? copy.sent : status === 'not-connected' ? copy.notConnected : status === 'failed' ? copy.failed : ''

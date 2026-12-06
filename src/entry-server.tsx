@@ -1,5 +1,5 @@
 import { renderToString } from 'react-dom/server'
-import { ROUTES, NOT_FOUND, findRoute } from './routes'
+import { ROUTES, NOT_FOUND, UNLISTED, findRoute } from './routes'
 import { headFor } from './lib/head'
 
 import { BRAND_DEF, COMPANY, SITE } from './data/site'
@@ -14,6 +14,9 @@ export const sourcesOf = (path: string): string[] => findRoute(path)?.sources ??
 
 /** 검색에 내보내는 주소 — sitemap과 프리렌더 목록 */
 export const paths = (): string[] => ROUTES.map((r) => r.path)
+
+/** 프리렌더만 하고 sitemap·rss·llms.txt에는 넣지 않는 주소 (noindex) — /thanks */
+export const unlistedPaths = (): string[] => UNLISTED.map((r) => r.path)
 
 export function render(path: string, dates?: PageDates): { html: string; head: string } {
   const route = path === '/404' ? NOT_FOUND : findRoute(path)

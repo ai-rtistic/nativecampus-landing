@@ -109,6 +109,18 @@ describe('프리렌더 산출물', () => {
   it('404는 noindex', () => {
     expect(readFileSync('dist/404.html', 'utf8')).toContain('<meta name="robots" content="noindex" />')
   })
+
+  it('/thanks — 프리렌더되고 noindex, 정식 주소(canonical)는 없다 (Google Ads 전환 주소)', () => {
+    const html = read('/thanks')
+    expect(html).toContain('<meta name="robots" content="noindex" />')
+    expect(html).not.toContain('rel="canonical"')
+    expect(html).toContain('<title>문의 접수 완료 | 네이티브캠퍼스</title>')
+    expect(html.match(/<h1[\s>]/g)?.length).toBe(1)
+  })
+
+  it('/thanks — sitemap·rss·llms.txt에 없다 (IndexNow도 sitemap을 읽으므로 빠진다)', () => {
+    for (const f of ['dist/sitemap.xml', 'dist/rss.xml', 'dist/llms.txt']) expect(readFileSync(f, 'utf8'), f).not.toContain('/thanks')
+  })
 })
 
 describe('빌드 산출물에 금액이 없다 (2026-12-05 오너: 견적 비공개)', () => {

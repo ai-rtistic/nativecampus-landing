@@ -75,6 +75,18 @@ export async function submitInquiry(
   return results.some(Boolean) ? 'sent' : 'failed'
 }
 
+/** 문의 접수 완료 페이지 — Google Ads 전환 주소(광고 설정의 '견적 요청 후 표시되는 웹페이지') */
+export const THANKS_PATH = '/thanks'
+
+/**
+ * 보낸 뒤 — 받았으면 접수 완료 페이지로 옮긴다(주소가 바뀌어야 광고 전환이 잡힌다). 나머지는 그 자리에 안내만.
+ * 허니팟 칸이 채워진 제출(로봇)은 옮기지 않는다 — 전환 수에 섞이지 않게
+ */
+export function afterSubmit(result: Awaited<ReturnType<typeof submitInquiry>>, hp: string, go: (path: string) => void) {
+  if (result === 'sent' && !hp.trim()) go(THANKS_PATH)
+  return result
+}
+
 /** 하고 싶은 일 + 견적 섹션에서 정한 조건 + 고른 날짜 → 문의 내용 한 덩어리 */
 export function buildNote(note: string, quote: QuoteInput | null, days: string[]): string {
   const lines = [note.trim()]

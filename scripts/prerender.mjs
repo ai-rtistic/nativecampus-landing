@@ -50,7 +50,8 @@ const DATES = new Map(
   }),
 )
 
-for (const path of [...server.paths(), '/404']) {
+// 검색용 주소 + noindex 주소(/thanks — sitemap에는 안 넣는다) + 404
+for (const path of [...server.paths(), ...server.unlistedPaths(), '/404']) {
   const { html, head } = server.render(path, DATES.get(path))
   const page = template.replace('<!--head-->', head).replace(ROOT, `<div id="root">${html}</div>`)
   await mkdir(dirname(fileOf(path)), { recursive: true })
@@ -65,4 +66,4 @@ await writeFile(resolve(root, 'dist/llms.txt'), server.llmsTxt())
 await writeFile(resolve(root, 'dist/rss.xml'), server.rssXml(DATES))
 
 await rm(resolve(root, '.prerender'), { recursive: true, force: true })
-console.log(`prerendered ${server.paths().length + 1} pages`)
+console.log(`prerendered ${server.paths().length + server.unlistedPaths().length + 1} pages`)

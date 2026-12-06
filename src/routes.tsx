@@ -10,6 +10,7 @@ import { Modules, modulesCopy } from './pages/Modules'
 import { About } from './pages/About'
 import { Privacy } from './pages/Privacy'
 import { Brief } from './pages/Brief'
+import { Thanks } from './pages/Thanks'
 import { Pricing, pricingAnswer } from './pages/Pricing'
 import { pricingCopy } from './content/pricing'
 import { brief } from './content/brief'
@@ -19,7 +20,7 @@ import type { Course } from './content/courses'
 import { COURSES } from './content/courses'
 import { COURSE_LINKS } from './content/courses/links'
 import { about } from './content/about'
-import { faq } from './content/home'
+import { contact, faq } from './content/home'
 import { CASES } from './content/cases'
 
 export type Route = HeadInfo & {
@@ -191,8 +192,25 @@ export const NOT_FOUND: Route = {
   render: () => <NotFound />,
 }
 
+/**
+ * 문의 접수 완료 (2026-12-07) — 폼을 보내면 옮겨 오는 주소. Google Ads가 '견적 요청 후 표시되는 페이지'로 전환을 센다.
+ * 프리렌더는 해서 직접 열어도 404가 아니지만, 검색에는 내보내지 않는다: noindex, ROUTES 밖이라 sitemap·rss·llms.txt·IndexNow에서 빠진다
+ */
+export const THANKS: Route = {
+  path: '/thanks',
+  title: '문의 접수 완료 | 네이티브캠퍼스',
+  description: `${contact.thanks.title} ${contact.thanks.body}`,
+  jsonLd: [],
+  sources: [],
+  noindex: true,
+  render: () => <Thanks />,
+}
+
+/** 검색에 내보내지 않지만 프리렌더하는 페이지 — 404는 따로 dist/404.html로 쓴다 */
+export const UNLISTED: Route[] = [THANKS]
+
 /** 주소 → 페이지. 끝 슬래시와 .html(정적 호스팅이 붙이는 경우)은 떼고 찾는다 */
 export const findRoute = (path: string): Route | undefined => {
   const clean = path.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/+$/, '$1') || '/'
-  return ROUTES.find((r) => r.path === clean)
+  return ROUTES.find((r) => r.path === clean) ?? UNLISTED.find((r) => r.path === clean)
 }

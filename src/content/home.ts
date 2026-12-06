@@ -366,4 +366,6 @@ export const contact = {
   notConnected: '문의 폼 연결 전입니다. 적으신 내용은 그대로 남아 있습니다.',
   failed: '보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.',
   carried: '견적 섹션에서 고른 조건이 함께 갑니다.',
+  /** 보내기에 성공하면 옮겨 가는 접수 완료 페이지(/thanks) — Google Ads 전환 주소. 위 sent 문구와 같은 약속만 쓴다 */
+  thanks: { title: '문의를 받았습니다.', body: '적어 주신 업무 메일로 답장드립니다.' },
 }

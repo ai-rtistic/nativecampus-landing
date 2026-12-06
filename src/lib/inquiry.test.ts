@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { buildNote, INPUT_MAX, submitInquiry, type Inquiry } from './inquiry'
+import { afterSubmit, buildNote, INPUT_MAX, submitInquiry, THANKS_PATH, type Inquiry } from './inquiry'
 
 const fields: Inquiry = { company: '가나다', name: '홍길동', email: 'hong@example.com', size: '30명', when: '1월', note: '교육 문의', source: '/ · hero' }
 
@@ -123,5 +123,24 @@ describe('시간 초과 신호', () => {
       AbortSignal.timeout = original
       vi.useRealTimers()
     }
+  })
+})
+
+describe('보낸 뒤 접수 완료 페이지로 (2026-12-07 Google Ads 전환 주소)', () => {
+  it('받았으면 /thanks로 옮긴다', () => {
+    const go = vi.fn()
+    expect(afterSubmit('sent', '', go)).toBe('sent')
+    expect(THANKS_PATH).toBe('/thanks')
+    expect(go).toHaveBeenCalledWith('/thanks')
+  })
+  it.each(['failed', 'not-connected'] as const)('%s면 그 자리에 둔다', (result) => {
+    const go = vi.fn()
+    expect(afterSubmit(result, '', go)).toBe(result)
+    expect(go).not.toHaveBeenCalled()
+  })
+  it('허니팟이 채워진 제출(로봇)은 옮기지 않는다 — 전환에 섞이지 않게', () => {
+    const go = vi.fn()
+    expect(afterSubmit('sent', 'http://spam.example', go)).toBe('sent')
+    expect(go).not.toHaveBeenCalled()
   })
 })
