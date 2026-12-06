@@ -116,7 +116,7 @@ function Extend({ ext, day }: { ext: NonNullable<Course['extend']>; day?: Course
         <li className="path__step path__step--base">
           <span className="path__tag">기본</span>
           <b>{base.length ? `하루 ${base.reduce((n, b) => n + b.hours, 0)}시간` : '기본 구성'}</b>
-          <span>{base.length ? '위 시간표 그대로' : '과정표 모듈'}</span>
+          <span>{base.length ? '위 시간표 그대로' : '위 모듈에서 골라'}</span>
         </li>
         {mods.map((m) => (
           <li key={m.id} className="path__step">
@@ -133,6 +133,9 @@ function Extend({ ext, day }: { ext: NonNullable<Course['extend']>; day?: Course
           </li>
         ) : null}
       </ol>
+      <p className="cd-sec__note">
+        모듈 시간은 강의와 따라 하는 실습만 셉니다. 그 밖의 시간에는 각자 직접 만들어 보고, 강사와 기술 튜터가 자리를 돌며 봐 줍니다.
+      </p>
       {ext.example ? (
         <p className="path__eg">
           {ext.example.text}{' '}
@@ -184,7 +187,9 @@ function Tutors() {
 
 export function CourseDetail({ c }: { c: Course }) {
   const modules = c.moduleIds.map((id) => findModule(id)!).filter(Boolean)
-  const hours = modules.reduce((n, m) => n + m.hours, 0)
+  // 아래 '더하기'에 나오는 모듈은 위 목록에서 뺀다 — 같은 모듈이 두 번 보이고 시간 합계가 과정 길이를 넘던 문제 (2026-12-06 HR 관점 점검)
+  const added = new Set(c.extend?.moduleIds ?? [])
+  const baseModules = modules.filter((m) => !added.has(m.id))
   const shown = new Set([...(c.day?.blocks.map((b) => b.module) ?? []), ...(c.extend?.moduleIds ?? [])])
   const rest = modules.filter((m) => !shown.has(m.id))
   return (
@@ -235,12 +240,10 @@ export function CourseDetail({ c }: { c: Course }) {
             <section className="cd-sec" aria-labelledby="mods-title">
               <div className="cd-sec__head">
                 <h2 id="mods-title" className="cd-sec__h">주로 넣는 모듈</h2>
-                <p className="cd-sec__sub">
-                  {modules.length}개 · 합계 {hours}시간. 귀사 업무를 듣고 빼거나 더합니다.
-                </p>
+                <p className="cd-sec__sub">모듈마다 시간이 적혀 있습니다. 귀사 업무와 교육 시간에 맞춰 이 가운데서 고르고, 필요하면 더합니다.</p>
               </div>
               <div className="modules">
-                {modules.map((m) => (
+                {baseModules.map((m) => (
                   <ModuleCard key={m.id} m={m} />
                 ))}
               </div>
