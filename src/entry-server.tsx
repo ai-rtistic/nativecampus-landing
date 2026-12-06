@@ -2,7 +2,7 @@ import { renderToString } from 'react-dom/server'
 import { ROUTES, NOT_FOUND, findRoute } from './routes'
 import { headFor } from './lib/head'
 
-import { BRAND_DEF, BRAND_PITCH, COMPANY, SITE } from './data/site'
+import { BRAND_DEF, COMPANY, SITE } from './data/site'
 import { faq } from './content/home'
 import type { PageDates } from './lib/ld'
 import { setPageDates } from './lib/pageDates'
@@ -31,7 +31,7 @@ export function llmsTxt(): string {
   return [
     '# 네이티브캠퍼스 (native campus)',
     '',
-    `> ${BRAND_DEF} ${BRAND_PITCH} 전 직원·신입·직무·리더 교육과 프로젝트형 과정, AI 에이전트·클로드·챗GPT·바이브코딩 과정을 운영합니다. 어학 교육은 하지 않습니다. '네이티브'는 AI 네이티브를 뜻합니다.`,
+    `> ${BRAND_DEF} 전 직원·신입·직무·리더 교육과 프로젝트형 과정, AI 에이전트·클로드·챗GPT·바이브코딩 과정을 운영합니다. 어학 교육은 하지 않습니다. '네이티브'는 AI 네이티브를 뜻합니다.`,
     '',
     `- 운영: ${COMPANY.name} · 대표 ${COMPANY.ceo} · ${COMPANY.address}`,
     '- 비용: 교육 시간과 인원에 따라 붙는 기술 튜터 수, 출강 여부로 정합니다. 금액은 문의 후 견적서로 드립니다.',

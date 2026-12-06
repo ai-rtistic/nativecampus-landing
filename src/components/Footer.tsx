@@ -1,4 +1,4 @@
-import { BRAND_DEF, BRAND_PITCH, COMPANY } from '../data/site'
+import { BRAND_DEF, COMPANY } from '../data/site'
 
 const COLUMNS = [
   {
@@ -65,9 +65,7 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <p className="footer__about caption">
-          {BRAND_DEF} {BRAND_PITCH}
-        </p>
+        <p className="footer__about caption">{BRAND_DEF}</p>
         <p className="footer__biz caption">
           {COMPANY.name} · 대표 {COMPANY.ceo} · 사업자등록번호 {COMPANY.bizId} · {COMPANY.address} · {COMPANY.tel} · {COMPANY.email}
         </p>

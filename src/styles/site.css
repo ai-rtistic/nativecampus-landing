@@ -238,9 +238,9 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 .hero__shots figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 720px) {
   .hero { padding-top: var(--space-8); }
-  .hero__shots { aspect-ratio: auto; margin-top: var(--space-6); padding: 0 var(--layout-margin); }
-  .hero__shot { position: static; width: 100% !important; }
-  .hero__shot--0, .hero__shot--2 { display: none; }
+  /* 폰에서도 웹처럼 세 장을 겹쳐 보인다 (2026-12-06 오너) */
+  .hero__shots { margin-top: calc(var(--space-6) + 28px); width: calc(100% - 24px); }
+  .hero__shot { border-radius: 10px; }
 }
 
 /* 수강생이 만든 것 */
@@ -312,7 +312,6 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 .hero__shot--1 { transform: translateY(calc(var(--p) * -3%)) scale(calc(1 + var(--p) * .12)); transform-origin: 50% 20%; }
 .hero__shot--0 { transform: translate(calc(var(--p) * -16%), calc(var(--p) * 10%)) scale(calc(1 - var(--p) * .04)); }
 .hero__shot--2 { transform: translate(calc(var(--p) * 16%), calc(var(--p) * 10%)) scale(calc(1 - var(--p) * .04)); }
-@media (max-width: 720px) { .hero__shot--1 { transform: scale(calc(1 + var(--p) * .06)); } }
 
 /* 근거 줄 — 로고가 한 줄로 흐른다 */
 .proof { background: var(--surface-soft); padding: var(--space-6) 0; }
@@ -341,8 +340,8 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 .words { --p: 1; margin: var(--space-2) 0 0; max-width: 16em; font-size: clamp(32px, 5vw, 64px); font-weight: 650; letter-spacing: -.035em; line-height: 1.16; }
 .fx .words { --p: 0; }
 .words__line { display: block; }
-/* 문장이 화면을 지나는 동안(대략 진행률 .16~.5) 단어 n개가 차례로 켜진다 */
-.words__w { opacity: calc(.16 + .84 * clamp(0, (var(--p) - .16) / .34 * (var(--n) + 2) - var(--i), 1)); }
+/* 문장이 화면 가운데를 지나는 동안(진행률 .05~.6) 단어 n개가 차례로 켜진다 */
+.words__w { opacity: calc(.16 + .84 * clamp(0, (var(--p) - .05) / .55 * (var(--n) + 2) - var(--i), 1)); }
 
 .ledger__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-3); border-top: 1px solid var(--line); }
 .ledger__grid li { border-bottom: 1px solid var(--line); transition-delay: calc(var(--d, 0) * 40ms); }
@@ -410,7 +409,7 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 }
 
 /* 진행 순서 — 선이 채워진다 */
-.process { --p: 1; --fill: clamp(0, (var(--p) - .22) / .34, 1); }
+.process { --p: 1; --fill: clamp(0, (var(--p) - .1) / .6, 1); }
 .fx .process { --p: 0; }
 .steps { list-style: none; margin: 0; padding: var(--space-4) 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-3); position: relative; }
 .steps::before, .steps::after { content: ''; position: absolute; left: 0; top: 0; height: 2px; }
@@ -502,7 +501,7 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 @media (max-width: 720px) { .fx .shots__frame { aspect-ratio: auto; height: min(72svh, 640px); } }
 
 /* 다시 부른 기록 — 같은 시간축 위의 달력 */
-.repeat { --p: 1; --fill: clamp(0, (var(--p) - .2) / .32, 1); }
+.repeat { --p: 1; --fill: clamp(0, (var(--p) - .1) / .6, 1); }
 .fx .repeat { --p: 0; }
 .tl { --label: 380px; display: grid; }
 .tl__axis { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); padding-bottom: var(--space-1); border-bottom: 1px solid var(--line); }
@@ -647,7 +646,7 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 @media (max-width: 720px) { .proof__stats ul { gap: var(--space-2) 22px; } .proof__stats b { font-size: 24px; } .proof__stats span { font-size: 13px; } }
 /* 첫 화면 제품 화면 위 한 줄 안내 — 무엇의 화면인지 (2차 검토: 소프트웨어 회사로 읽히지 않게) */
 .hero__shots figcaption.hero__shotnote { position: absolute; top: -34px; left: 0; right: 0; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; text-align: center; }
-@media (max-width: 720px) { .hero__shots figcaption.hero__shotnote { position: static; margin-bottom: var(--space-1); text-align: center; } }
+@media (max-width: 720px) { .hero__shots figcaption.hero__shotnote { top: auto; bottom: 100%; margin-bottom: var(--space-1); } }
 
 /* 다시 맡긴 곳: '…부터' 기록은 다음 기록까지 점선으로 잇는다 */
 .tl__gap { position: absolute; top: 50%; height: 0; margin-top: -1px; border-top: 2px dashed color-mix(in srgb, var(--native-blue) 55%, transparent); }

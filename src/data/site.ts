@@ -11,7 +11,6 @@ export const BRAND_EN = 'native campus'
  * 화면 글자라 영문 이름은 넣지 않는다(2026-12-03 오너) — 영문은 구조화 데이터 alternateName과 llms.txt 제목에만.
  */
 export const BRAND_DEF = '네이티브캠퍼스는 네이티브컴퍼니의 기업 AI 교육 브랜드입니다.'
-export const BRAND_PITCH = '수강생은 자기 회사 업무를 본뜬 예제로 실습합니다.'
 
 /** 법정 고지 (2026-12-02 오너). 메일은 개인정보처리방침·푸터 사업자 줄에만 쓴다 — 문의는 폼 하나로 받는다 */
 export const COMPANY = {

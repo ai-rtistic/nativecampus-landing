@@ -7,7 +7,10 @@ import { describe, expect, it } from 'vitest'
 import { COURSES, findCourse } from './courses'
 import { why, how } from './home'
 import { findModule } from '../data/catalog'
-import { BRAND_PITCH } from '../data/site'
+import * as site from '../data/site'
+import { readFileSync } from 'node:fs'
+import { Footer } from '../components/Footer'
+import { orgLd } from '../lib/ld'
 import { CourseDetail } from '../pages/CourseDetail'
 
 const text = (html: string) => html.replace(/<!-- -->/g, '').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/\s+/g, ' ')
@@ -60,11 +63,34 @@ describe('프로젝트형 — 1:1 코칭은 강사와 기술 튜터가 함께', 
 
 describe("'자기 업무로 실습' — 실습은 업무를 본뜬 예제(가상 데이터)라는 FAQ와 맞춘다", () => {
   it('홈 숫자 띠 · 수업 방식 문장 · 브랜드 한 줄', () => {
-    for (const s of [...why.scenes.map((i) => i.line), how.capAfter, how.aria, BRAND_PITCH]) {
+    for (const s of [...why.scenes.map((i) => i.line), how.capAfter, how.aria]) {
       expect(s).not.toMatch(/업무로 실습/)
     }
   })
   it.each(COURSES.map((c) => [c.slug, c] as const))('%s — 과정 제목 · 첫 문단', (_s, c) => {
     for (const s of [c.h1, c.title, c.answer, c.description]) expect(s).not.toMatch(/업무로 실습/)
+  })
+})
+
+describe("푸터 '수강생은 … 실습합니다' 문장 삭제 (2026-12-06 오너)", () => {
+  it('푸터 · 구조화 데이터 · 브랜드 상수에 없다', () => {
+    expect(text(renderToString(<Footer />))).not.toContain('수강생은')
+    expect(JSON.stringify(orgLd())).not.toContain('수강생은')
+    expect('BRAND_PITCH' in site).toBe(false)
+  })
+})
+
+describe('첫 화면 결과물 화면 세 장 — 폰에서도 웹처럼 (2026-12-06 오너)', () => {
+  it('폰 크기에서 양옆 두 장을 숨기지 않는다', () => {
+    const css = readFileSync('src/styles/site.css', 'utf8')
+    expect(css).not.toMatch(/\.hero__shot--0,\s*\.hero__shot--2\s*\{\s*display:\s*none/)
+  })
+})
+
+describe('강의 이력은 2024년 12월부터 (2026-12-06 오너, 강사 프로필 2024.12 – 2026)', () => {
+  it.each(['src/content/about.ts', 'src/content/home.ts', 'src/pages/Brief.tsx'])('%s — 기간을 2024~2026년으로 적는다', (path) => {
+    const src = readFileSync(path, 'utf8')
+    expect(src).not.toContain('2025~2026')
+    expect(src).toContain('2024~2026')
   })
 })

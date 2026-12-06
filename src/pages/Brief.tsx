@@ -44,7 +44,7 @@ export function Brief() {
               </li>
             ))}
           </ul>
-          <p className="caption muted">2025~2026년 기준</p>
+          <p className="caption muted">2024~2026년 기준</p>
 
           <h2 className="brief__h2">{s.repeat}</h2>
           <table className="brief__table">

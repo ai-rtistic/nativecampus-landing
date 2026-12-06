@@ -1,5 +1,5 @@
 /** 구조화 데이터(JSON-LD) — 검색·AI 답변이 읽는 회사·사이트·경로·FAQ 정보 */
-import { BRAND, BRAND_DEF, BRAND_EN, BRAND_PITCH, COMPANY, SITE } from '../data/site'
+import { BRAND, BRAND_DEF, BRAND_EN, COMPANY, SITE } from '../data/site'
 import { urlOf } from './head'
 
 export const ORG_ID = `${SITE}/#organization`
@@ -27,7 +27,7 @@ export const orgLd = (): object => ({
   logo: `${SITE}/icon-512.png`,
   // 리치 결과 테스트가 지역 업체·회사 항목에 선택값 image를 권한다 (2026-12-04)
   image: `${SITE}/og/default.png`,
-  description: `${BRAND_DEF} ${BRAND_PITCH}`,
+  description: BRAND_DEF,
   knowsAbout: ['AI 기업교육', '생성형 AI', 'AI 에이전트', 'Claude', 'ChatGPT', '바이브코딩'],
   areaServed: 'KR',
   telephone: COMPANY.tel,
