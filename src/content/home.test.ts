@@ -1,5 +1,7 @@
+import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { audiences, hero, how, proof } from './home'
+import { audiences, faq, hero, how, proof } from './home'
+import { ROUTES } from '../routes'
 import { COURSES } from './courses'
 import { glyphsFor } from '../lib/hangul'
 
@@ -72,5 +74,29 @@ describe('함께한 기업·기관 띠 (2026-12-03 오너: 고정 말고 흐르�
   it('글자 줄 없이 로고만 25곳 이상', () => {
     expect('names' in proof).toBe(false)
     expect(proof.logos.length).toBeGreaterThanOrEqual(25)
+  })
+})
+
+describe('자주 묻는 질문 — 오너가 직접 답한 사실 (2026-12-06)', () => {
+  const a = (q: string) => faq.items.find((f) => f.q === q)?.a ?? ''
+  it('질문 11개, 순서 그대로', () => {
+    expect(faq.items.map((f) => f.q)).toEqual([
+      '커리큘럼은 어떻게 짜나요?', '강사는 언제 정해지나요?', '사내 데이터를 외부 AI에 넣어야 하나요?', 'AI 도구 계정은 누가 준비하나요?',
+      '인원 제한이 있나요?', '온라인이나 지방 출강도 되나요?', '교육 장소와 결제 조건은 어떻게 정하나요?', '수강생은 무엇을 준비하면 되나요?',
+      '품의와 정산 서류를 받을 수 있나요?', '고용보험 환급이 되나요?', '문의 후 교육까지 얼마나 걸리나요?',
+    ])
+  })
+  it('강사는 제안서에 여러 강사의 이력을 담아 고르게 한다', () => {
+    expect(a('강사는 언제 정해지나요?')).toContain('여러 강사의 이력')
+  })
+  it('AI 도구 계정 — 회사 준비가 기본, 어려우면 교육용 계정에 비용 추가', () => {
+    expect(a('AI 도구 계정은 누가 준비하나요?')).toContain('ChatGPT, Gemini, Claude 유료 계정 등')
+    expect(a('AI 도구 계정은 누가 준비하나요?')).toContain('비용이 추가됩니다')
+  })
+  it('서류에 결과 보고서와 세금계산서가 있다', () => {
+    expect(a('품의와 정산 서류를 받을 수 있나요?')).toContain('결과 보고서와 세금계산서')
+  })
+  it.each(ROUTES.map((r) => [r.path, r] as const))('%s — 계정 비용을 실비·구독비로 쓰지 않는다', (_p, r) => {
+    expect(renderToString(r.render())).not.toMatch(/실비|구독비|AI 도구 구독/)
   })
 })
