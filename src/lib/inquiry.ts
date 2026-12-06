@@ -3,7 +3,7 @@
  * 둘 중 하나라도 받으면 sent. 둘 다 비어 있으면 아무 데도 보내지 않는다: 메일 주소는 화면에 적지 않기로 했으므로 mailto로 대신하지 않는다.
  */
 import { FORM, INTAKE } from '../data/site'
-import { formatDays, readAvailability, type Availability } from './availability'
+import { formatDays } from './availability'
 import { quoteFor, type QuoteInput } from './quote'
 
 export type InquiryField = keyof typeof FORM.fields
@@ -88,19 +88,6 @@ export function buildNote(note: string, quote: QuoteInput | null, days: string[]
   }
   if (days.length > 0) lines.push(`희망 날짜: ${formatDays(days)}`)
   return lines.filter(Boolean).join('\n')
-}
-
-export type AvailabilityState = { kind: 'loading' } | { kind: 'manual' } | { kind: 'calendar'; availability: Availability }
-
-/** /api/availability 응답 → 달력 또는 직접 적는 칸. 형식이 틀리면 빈 날로 믿지 않는다 */
-export async function availabilityState(res: Response | null): Promise<AvailabilityState> {
-  if (!res || !res.ok) return { kind: 'manual' }
-  try {
-    const availability = readAvailability(await res.json())
-    return availability ? { kind: 'calendar', availability } : { kind: 'manual' }
-  } catch {
-    return { kind: 'manual' }
-  }
 }
 
 /** ms 뒤에 끊기는 신호 — AbortSignal.timeout이 없는 브라우저(Safari 16 미만)는 setTimeout으로 대신한다 */

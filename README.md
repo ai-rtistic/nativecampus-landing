@@ -53,7 +53,7 @@
 
 1. **문의 폼**: native campus 전용 구글폼을 만들고 `formResponse` 주소와 entry id 7개를 `src/data/site.ts`의 `FORM`에 넣는다. 항목은 회사, 이름, 이메일, 인원, 희망 시기, 내용, 유입 경로다. 비어 있으면 제출해도 '연결 전' 안내만 뜬다.
 2. **메일**: contact@nativecampus.com으로 메일이 실제로 들어오는지 확인한다. nativecampus.com의 MX 설정이 필요하다. 이 주소는 개인정보처리방침과 푸터에 적혀 있다.
-3. **희망 일정 달력**: Vercel 환경변수 `AVAILABILITY_URL`을 넣는다(유쳐와 같은 Apps Script 웹 앱 주소). 로컬은 `.env.local`에 넣는다(커밋하지 않음). 없으면 날짜를 직접 적는 칸으로 바뀐다.
+3. **희망 일정 달력**: 오늘부터 90일, 주말·공휴일만 닫는다. 오너 캘린더로 날짜를 닫던 `AVAILABILITY_URL`(Apps Script)은 2026-12-06에 뺐다. 강사 일정이 네이티브오피스에 모이면 '배정 가능한 강사가 없는 날'만 닫는 방식으로 되살린다.
 4. **저장소와 배포**: GitHub 저장소 생성 → Vercel 프로젝트 연결(빌드 `npm run build`, 출력 `dist`) → 가비아 DNS로 nativecampus.com 연결. 모두 오너 승인 뒤에 한다.
 5. **검색 등록**: Google Search Console과 네이버 서치어드바이저에 사이트를 등록하고 sitemap을 제출한다. 소유 확인 태그는 `index.html` 머리에 넣는다.
 6. **개인정보처리방침 검토**: 문의 응답이 구글폼(Google)에 저장되므로, 처리 위탁·국외 이전 고지가 필요한지 확인한다. 지금 문안은 유쳐와 같이 '위탁 없음'으로 되어 있다.

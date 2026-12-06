@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react'
-import { glance, quote as copy } from '../content/home'
-import { glanceText } from '../lib/glance'
-import { SITE } from '../data/site'
+import { quote as copy } from '../content/home'
 import { quoteFor, LIMITS, type QuoteInput } from '../lib/quote'
-import { availabilityState, timeoutSignal, type AvailabilityState } from '../lib/inquiry'
-import { dayStatus, firstOpenDay, formatDay, monthCells, monthOf, shiftMonth, type Availability } from '../lib/availability'
+import { dayStatus, firstOpenDay, formatDay, monthCells, monthOf, shiftMonth, todayInKorea, windowFrom, type Availability } from '../lib/availability'
 
-export type Carry = { quote: QuoteInput | null; days: string[]; manual: string }
+export type Carry = { quote: QuoteInput | null; days: string[] }
 
 const MAX_DAYS = 3
 const WEEK = ['일', '월', '화', '수', '목', '금', '토']
@@ -17,19 +14,11 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
   const input: QuoteInput = { headcount: Number(form.headcount), days: Number(form.days), hoursPerDay: Number(form.hoursPerDay), mode, cohorts: null }
   const q = quoteFor(input)
 
-  const [cal, setCal] = useState<AvailabilityState>({ kind: 'loading' })
+  // 오늘은 브라우저에서 센다 — 미리 그린 HTML에 빌드한 날의 달력이 박히지 않게
+  const [range, setRange] = useState<Availability | null>(null)
   const [picked, setPicked] = useState<string[]>([])
-  const [manual, setManual] = useState('')
 
-  useEffect(() => {
-    let alive = true
-    fetch('/api/availability', { signal: timeoutSignal(9000) })
-      .then((res) => availabilityState(res), () => availabilityState(null))
-      .then((s) => alive && setCal(s))
-    return () => {
-      alive = false
-    }
-  }, [])
+  useEffect(() => setRange(windowFrom(todayInKorea())), [])
 
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [k]: e.target.value })
@@ -92,77 +81,25 @@ export function QuoteCalendar({ onSend }: { onSend: (carry: Carry) => void }) {
 
           <div className="qh__cal">
             <p className="qh__cal-title">{copy.calendarTitle}</p>
-            {cal.kind === 'calendar' ? (
-              <>
-                <p className="caption muted">{copy.calendarNote}</p>
-                <Calendar availability={cal.availability} picked={picked} onPick={setPicked} />
-              </>
-            ) : cal.kind === 'manual' ? (
-              <label className="field">
-                <span>{copy.manualLabel}</span>
-                <input className="input" value={manual} onChange={(e) => setManual(e.target.value)} placeholder="예: 1월 둘째 주 화·목" />
-                <span className="caption muted">{copy.manualNote}</span>
-              </label>
-            ) : (
-              <p className="body-sm muted">일정표를 불러오는 중입니다.</p>
-            )}
+            <p className="caption muted">{copy.calendarNote}</p>
+            {range ? <Calendar availability={range} picked={picked} onPick={setPicked} /> : <div className="cal cal--wait" aria-hidden="true" />}
             <div className="qh__send">
               <p className="caption muted">{picked.length > 0 ? `고른 날짜: ${picked.map(formatDay).join(', ')}` : '날짜는 골라도, 비워 둬도 됩니다.'}</p>
               <a
                 className="nc-btn nc-btn--primary"
                 href="#contact"
                 data-cta="quote"
-                onClick={() => onSend({ quote: q.ok ? input : null, days: picked, manual })}
+                onClick={() => onSend({ quote: q.ok ? input : null, days: picked })}
               >
                 {copy.send}
               </a>
             </div>
           </div>
         </div>
-
-        <Memo />
       </div>
     </section>
   )
 }
-
-/** 품의서에 옮길 것 — 계산기·달력에 없는 항목만 한 줄로. '항목 복사'는 예전 한눈에 보기 전체를 평문으로 넣는다 */
-function Memo() {
-  const rows = glance.rows
-  const [state, setState] = useState<'idle' | 'done' | 'failed'>('idle')
-  const copyRows = () => {
-    const text = glanceText(glance.copyTitle, rows, SITE)
-    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => setState('done'), () => setState('failed'))
-    else setState('failed')
-  }
-  const shown = glance.rows.filter((r) => MEMO_KEYS.includes(r.k))
-  return (
-    <div className="qh__memo">
-      <p className="qh__memo-title">품의서에 옮길 것</p>
-      <dl className="qh__memo-list">
-        {shown.map((r) => (
-          <div key={r.k}>
-            <dt>{r.k}</dt>
-            <dd>{r.v}</dd>
-          </div>
-        ))}
-      </dl>
-      <div className="qh__memo-actions">
-        <a className="nc-btn" href={glance.brief.href}>
-          {glance.brief.label}
-        </a>
-        <button type="button" className="nc-btn" onClick={copyRows}>
-          {glance.copy}
-        </button>
-        <span className="caption muted" aria-live="polite">
-          {state === 'done' ? glance.copied : state === 'failed' ? glance.failed : ''}
-        </span>
-      </div>
-    </div>
-  )
-}
-
-const MEMO_KEYS = ['서류', '장소', '보안', '고용보험 환급']
 
 /** 문장 속 숫자 칸 — 글자 수만큼 넓어진다 */
 function InlineNumber(props: { label: string; value: string; max: number; onChange: (e: React.ChangeEvent<HTMLInputElement>) => void }) {
@@ -223,7 +160,7 @@ function Calendar({ availability, picked, onPick }: { availability: Availability
               className={`cal__d cal__d--${status}${on ? ' is-on' : ''}`}
               disabled={status !== 'open'}
               aria-pressed={on}
-              aria-label={`${formatDay(day)}${status === 'closed' ? ' 마감' : status === 'open' ? '' : ' 선택 불가'}`}
+              aria-label={`${formatDay(day)}${status === 'open' ? '' : ' 선택 불가'}`}
               onClick={() => toggle(day)}
             >
               {Number(day.slice(8))}

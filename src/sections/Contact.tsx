@@ -32,7 +32,7 @@ export function Contact({ carry }: { carry: Carry | null }) {
     setF((prev) => ({
       ...prev,
       size: carry.quote ? `${carry.quote.headcount}명` : prev.size,
-      when: carry.days.length > 0 ? formatDays(carry.days) : carry.manual || prev.when,
+      when: carry.days.length > 0 ? formatDays(carry.days) : prev.when,
     }))
   }, [carry])
 

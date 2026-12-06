@@ -7,8 +7,6 @@ import { describe, expect, it } from 'vitest'
 import { ROUTES } from '../routes'
 import { llmsTxt } from '../entry-server'
 import { buildNote } from '../lib/inquiry'
-import { glance } from './home'
-import { glanceText } from '../lib/glance'
 
 /** 금액으로 읽히는 글 — '3,500,000원' '30만 원' '만원' 'VAT 포함 ...' '시간당 30' 그리고 구조화 데이터의 가격 칸 */
 export const MONEY = /\d[\d,]*\s?원(?![가-힣])|\d+\s?만\s?원|만원|VAT 포함|시간당\s?\d|KRW|priceSpecification|"price"/
@@ -28,9 +26,8 @@ describe('사이트에 금액이 나오지 않는다', () => {
     expect(llmsTxt().match(MONEY)?.[0] ?? null).toBeNull()
   })
 
-  it('문의에 실리는 조건 줄과 품의서 복사 글', () => {
+  it('문의에 실리는 조건 줄', () => {
     const note = buildNote('문의', { headcount: 30, days: 1, hoursPerDay: 7, mode: 'onsite', cohorts: null }, [])
     expect(note).not.toMatch(MONEY)
-    expect(glanceText(glance.copyTitle, glance.rows, 'https://nativecampus.com')).not.toMatch(MONEY)
   })
 })

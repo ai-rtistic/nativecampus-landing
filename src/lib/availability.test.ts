@@ -1,32 +1,29 @@
 import { describe, expect, it } from 'vitest'
-import { dayStatus, firstOpenDay, formatDay, formatDays, isDay, monthCells, openDayCount, readAvailability, shiftMonth } from './availability'
+import { dayStatus, firstOpenDay, formatDay, formatDays, monthCells, openDayCount, shiftMonth, todayInKorea, windowFrom } from './availability'
 
-const a = { from: '2026-11-30', to: '2027-02-27', closed: ['2026-12-01', '2026-12-02'] }
+const a = { from: '2026-11-30', to: '2027-02-27' }
 
-describe('마감 날짜 응답', () => {
-  it('날짜 세 칸만 남긴다 — 다른 값이 와도 내보내지 않는다', () => {
-    expect(readAvailability({ ...a, title: '고객사 교육' })).toEqual(a)
+describe('고를 수 있는 기간 — 브라우저에서 오늘부터 90일 (2026-12-06 오너: 마감 날짜 불러오기 없앰)', () => {
+  it('한국 날짜로 오늘을 센다 — UTC 15시는 한국 다음 날 0시', () => {
+    expect(todayInKorea(Date.UTC(2026, 11, 6, 14, 59))).toBe('2026-12-06')
+    expect(todayInKorea(Date.UTC(2026, 11, 6, 15, 0))).toBe('2026-12-07')
   })
-  it.each([[{ error: 'unavailable' }], [null], [{ ...a, closed: 'x' }], [{ ...a, closed: ['2026-13-01'] }], [{ ...a, from: 'x' }]])('틀린 응답은 null — 빈 날로 믿지 않는다 %#', (raw) => {
-    expect(readAvailability(raw)).toBeNull()
-  })
-  it('없는 날짜를 거른다', () => {
-    expect(isDay('2026-12-31')).toBe(true)
-    expect(isDay('2026-02-31')).toBe(false)
+  it('오늘부터 90일 뒤까지', () => {
+    expect(windowFrom('2026-12-06')).toEqual({ from: '2026-12-06', to: '2027-03-06' })
   })
 })
 
 describe('달력', () => {
-  it('오늘·범위 밖·주말·마감을 가른다', () => {
+  it('오늘·범위 밖·주말을 가르고 나머지 평일은 모두 열려 있다', () => {
     expect(dayStatus('2026-11-30', a)).toBe('out')
     expect(dayStatus('2027-03-01', a)).toBe('out')
     expect(dayStatus('2026-12-05', a)).toBe('weekend')
-    expect(dayStatus('2026-12-01', a)).toBe('closed')
+    expect(dayStatus('2026-12-01', a)).toBe('open')
     expect(dayStatus('2026-12-03', a)).toBe('open')
   })
-  it('마감이 이어지면 첫 가능일은 그 뒤 평일', () => {
-    expect(firstOpenDay(a)).toBe('2026-12-03')
-    expect(firstOpenDay({ from: '2026-12-04', to: '2026-12-06', closed: [] })).toBeNull()
+  it('첫 가능일은 오늘 다음 평일 — 범위에 평일이 없으면 null', () => {
+    expect(firstOpenDay(a)).toBe('2026-12-01')
+    expect(firstOpenDay({ from: '2026-12-04', to: '2026-12-06' })).toBeNull()
   })
   it('1일 앞을 빈칸으로 채운다 — 2026년 12월 1일은 화요일', () => {
     const cells = monthCells('2026-12')
@@ -39,34 +36,20 @@ describe('달력', () => {
     expect(shiftMonth('2027-01', -1)).toBe('2026-12')
   })
   it('공휴일과 대체공휴일은 고를 수 없다 — 대체 대상이 아닌 현충일 다음 날은 열려 있다', () => {
-    const year = { from: '2026-11-30', to: '2027-12-31', closed: [] }
+    const year = { from: '2026-11-30', to: '2027-12-31' }
     expect(dayStatus('2026-12-25', year)).toBe('holiday')
     expect(dayStatus('2027-02-09', year)).toBe('holiday')
     expect(dayStatus('2027-02-06', year)).toBe('weekend')
     expect(dayStatus('2027-06-07', year)).toBe('open')
   })
 
-  it('그 달에 고를 수 있는 날 수 — 주말, 공휴일, 마감을 뺀다', () => {
-    expect(openDayCount('2026-12', a)).toBe(20)
+  it('그 달에 고를 수 있는 날 수 — 주말과 공휴일을 뺀다', () => {
+    expect(openDayCount('2026-12', a)).toBe(22)
     expect(openDayCount('2026-11', a)).toBe(0)
   })
 
   it('화면에 쓰는 날짜', () => {
     expect(formatDay('2026-12-03')).toBe('12월 3일(목)')
     expect(formatDays(['2026-12-03', '2026-12-04'])).toBe('12월 3일(목), 12월 4일(금)')
-  })
-})
-
-describe('준비 기간 없음 — 비어 있는 날은 모두 고른다 (2026-12-03 오너: 모두 열기)', () => {
-  it('내일부터 비어 있는 평일은 모두 고를 수 있다', () => {
-    const a = { from: '2026-12-03', to: '2027-03-03', closed: [] }
-    expect(dayStatus('2026-12-04', a)).toBe('open')
-    expect(dayStatus('2026-12-07', a)).toBe('open')
-    expect(dayStatus('2026-12-16', a)).toBe('open')
-  })
-  it('주말·공휴일·마감 표시는 그대로', () => {
-    const a = { from: '2026-12-03', to: '2027-03-03', closed: ['2026-12-21'] }
-    expect(dayStatus('2026-12-05', a)).toBe('weekend')
-    expect(dayStatus('2026-12-21', a)).toBe('closed')
   })
 })

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { availabilityState, buildNote, INPUT_MAX, submitInquiry, type Inquiry } from './inquiry'
+import { buildNote, INPUT_MAX, submitInquiry, type Inquiry } from './inquiry'
 
 const fields: Inquiry = { company: '가나다', name: '홍길동', email: 'hong@example.com', size: '30명', when: '1월', note: '교육 문의', source: '/ · hero' }
 
@@ -104,19 +104,6 @@ describe('문의 내용 묶기', () => {
 
   it('견적·날짜가 없으면 하고 싶은 일만', () => {
     expect(buildNote('문의', null, [])).toBe('문의')
-  })
-})
-
-describe('달력 응답', () => {
-  it('응답이 없거나 실패면 직접 적는 칸', async () => {
-    expect(await availabilityState(null)).toEqual({ kind: 'manual' })
-    expect(await availabilityState(new Response('{}', { status: 502 }))).toEqual({ kind: 'manual' })
-    expect(await availabilityState(new Response('not json', { status: 200 }))).toEqual({ kind: 'manual' })
-  })
-
-  it('올바른 응답이면 달력', async () => {
-    const body = JSON.stringify({ from: '2026-12-02', to: '2027-03-02', closed: ['2026-12-10'] })
-    expect(await availabilityState(new Response(body, { status: 200 }))).toEqual({ kind: 'calendar', availability: { from: '2026-12-02', to: '2027-03-02', closed: ['2026-12-10'] } })
   })
 })
 

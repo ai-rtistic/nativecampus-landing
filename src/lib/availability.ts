@@ -1,10 +1,15 @@
 /**
- * 희망 일정 달력 — 마감 날짜 응답 검증과 날짜 계산 (2026-11-06). 순수 함수.
+ * 희망 일정 달력 — 날짜 계산 (2026-11-06). 순수 함수.
  * 날짜는 'YYYY-MM-DD' 문자열(한국 날짜)로만 다뤄 브라우저 시간대의 영향을 받지 않는다.
- * import는 api/availability.ts에서도 쓴다 — 이 파일은 다른 모듈에 기대지 않는다.
+ * 2026-12-06 오너: 오너 캘린더의 '바쁨'으로 날짜를 닫던 마감 처리를 뺐다. 강사가 여럿이면 오너가 바빠도 다른 강사가 나갈 수 있다.
+ * 강사 일정이 네이티브오피스에 모이면 '배정 가능한 강사가 없는 날'만 닫는 방식으로 되살린다.
  */
-export type Availability = { from: string; to: string; closed: string[] }
-export type DayStatus = 'out' | 'weekend' | 'holiday' | 'closed' | 'open'
+export type Availability = { from: string; to: string }
+export type DayStatus = 'out' | 'weekend' | 'holiday' | 'open'
+
+/** 달력이 보여 주는 기간 — 오늘부터 이 날수 뒤까지 */
+const DAYS_AHEAD = 90
+const KST_MS = 9 * 60 * 60 * 1000
 
 /**
  * 공휴일·대체공휴일 (2026-11-06 기준 2027년 월력요항 집계). 임시공휴일은 지정되면 더한다.
@@ -24,23 +29,18 @@ const toDate = (day: string) => {
 }
 const toDay = (date: Date) => date.toISOString().slice(0, 10)
 
-export const isDay = (v: unknown): v is string => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && toDay(toDate(v)) === v
+/** 한국 날짜로 오늘 */
+export const todayInKorea = (now: number = Date.now()) => toDay(new Date(now + KST_MS))
 
-/** Apps Script 응답 → 날짜만 남긴 값. 형식이 틀리거나 error면 null — 빈 날로 믿지 않는다 */
-export function readAvailability(raw: unknown): Availability | null {
-  if (typeof raw !== 'object' || raw === null) return null
-  const { from, to, closed } = raw as Record<string, unknown>
-  if (!isDay(from) || !isDay(to) || !Array.isArray(closed) || !closed.every(isDay)) return null
-  return { from, to, closed }
-}
+/** 오늘부터 DAYS_AHEAD일 뒤까지 */
+export const windowFrom = (today: string): Availability => ({ from: today, to: toDay(new Date(toDate(today).getTime() + DAYS_AHEAD * 86_400_000)) })
 
 /** 오늘(from)과 범위 밖은 고를 수 없고, 주말과 공휴일도 받지 않는다. 준비 기간으로 닫는 날은 없다 (2026-12-03 오너: 모두 열기) */
 export function dayStatus(day: string, availability: Availability): DayStatus {
   if (day <= availability.from || day > availability.to) return 'out'
   const weekday = toDate(day).getUTCDay()
   if (weekday === 0 || weekday === 6) return 'weekend'
-  if (HOLIDAYS.has(day)) return 'holiday'
-  return availability.closed.includes(day) ? 'closed' : 'open'
+  return HOLIDAYS.has(day) ? 'holiday' : 'open'
 }
 
 export const monthOf = (day: string) => day.slice(0, 7)

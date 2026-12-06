@@ -1,11 +1,11 @@
 /**
  * 견적 · 일정 — 한눈에 보기를 합쳐 한 화면에 조건·날짜·문의 (2026-12-03 오너: 비효율적인 화면을 애플처럼). 2026-12-05부터 금액은 내지 않는다.
- * 계산기·달력에 없는 품의서 항목만 따로 남기고, '항목 복사'는 예전 표 전체를 담는다.
+ * '품의서에 옮길 것' 블록과 달력의 마감 날짜는 2026-12-06 오너 결정으로 뺐다.
  */
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { findRoute } from '../routes'
-import { glance, hero, quote } from '../content/home'
+import { hero, quote } from '../content/home'
 import { LINKS } from '../components/Nav'
 
 const home = renderToString(findRoute('/')!.render())
@@ -18,10 +18,13 @@ describe('견적 · 일정 한 구역', () => {
   it('숫자 칸 셋은 문장 속에 있고 화면 읽기용 이름이 있다', () => {
     for (const label of ['인원', '일수', '하루 시간']) expect(home).toContain(`<span class="sr-only">${label}</span>`)
   })
-  it('품의서에 옮길 것 — 서류·장소·보안·고용보험 환급만, 복사·PDF 버튼', () => {
-    for (const k of ['서류', '장소', '보안', '고용보험 환급']) expect(home).toContain(`<dt>${k}</dt>`)
-    expect(home).toContain(glance.copy)
-    expect(home).toContain(glance.brief.href)
+  it('품의서에 옮길 것 블록은 없다 — 복사·PDF 버튼도 없다 (2026-12-06)', () => {
+    expect(home).not.toContain('품의서에 옮길 것')
+    expect(home).not.toContain('qh__memo')
+    expect(home).not.toContain('항목 복사하기')
+  })
+  it('달력 안내는 날짜 고르기만 — 일정이 있어 닫힌 날은 없다 (2026-12-06)', () => {
+    expect(quote.calendarNote).toBe('날짜를 3개까지 고르세요.')
   })
   it('금액 대신 견적서로 보낸다는 안내가 있다 (2026-12-05)', () => {
     expect(home).toContain(quote.priceNote)

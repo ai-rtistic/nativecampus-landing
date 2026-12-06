@@ -159,7 +159,7 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
 .cal__w { padding: 4px 0; }
 .cal__d { font: inherit; font-size: 15px; aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; font-variant-numeric: tabular-nums; }
 .cal__d:disabled { cursor: default; border-color: transparent; color: color-mix(in srgb, var(--ink-muted) 60%, transparent); background: transparent; }
-.cal__d--closed:disabled { text-decoration: line-through; }
+.cal--wait { min-height: 321px; } /* 첫 그림에서 달력 자리를 비워 두기만 한다 — 오늘은 브라우저에서 센다 */
 .cal__d:not(:disabled):hover { border-color: var(--ink-muted); }
 .cal__d.is-on { background: var(--native-blue); border-color: var(--native-blue); color: var(--on-blue); }
 
@@ -952,23 +952,11 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 .qh__cal .cal__d { aspect-ratio: auto; height: 44px; }
 .qh__send { margin-top: var(--space-2); display: grid; gap: 10px; }
 .qh__send .nc-btn { justify-self: stretch; justify-content: center; }
-.qh__memo { margin-top: var(--space-2); background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-6); display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--space-2) var(--space-4); align-items: start; }
-.qh__memo-title { font-size: 15px; font-weight: 650; padding-top: 2px; }
-.qh__memo-list { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); }
-.qh__memo-list div { display: grid; gap: 4px; align-content: start; }
-.qh__memo-list dt { font-size: 13px; font-weight: 600; color: var(--ink-muted); }
-.qh__memo-list dd { margin: 0; font-size: 14.5px; line-height: 1.5; }
-.qh__memo-actions { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 @media (max-width: 1023px) {
   .qh__grid { grid-template-columns: 1fr; }
-  .qh__memo { grid-template-columns: 1fr; }
-  .qh__memo-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .qh__memo-actions { grid-column: auto; }
 }
 @media (max-width: 560px) {
   .qh__calc, .qh__cal { padding: var(--space-3); }
-  .qh__memo { padding: var(--space-3); }
-  .qh__memo-list { grid-template-columns: 1fr; }
 }
 
 /* 최종 업데이트 · 비용 한 줄 (2026-12-04 SEO·GEO) */
