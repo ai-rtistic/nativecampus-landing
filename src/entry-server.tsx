@@ -51,6 +51,46 @@ export function llmsTxt(): string {
   ].join('\n')
 }
 
+const xmlEsc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+/** ISO 8601 → RSS 날짜(RFC 822). '2026-12-04T09:00:00+09:00' → 'Fri, 04 Dec 2026 00:00:00 GMT' */
+const rfc822 = (iso: string) => new Date(iso).toUTCString()
+
+/**
+ * rss.xml — 네이버 서치어드바이저가 사이트맵과 함께 제출하라고 권하는 피드(2026-12-06 SEO). 수집 로봇이 주기적으로 다시 읽는다.
+ * 사례·과정·비용·소개처럼 내용이 있는 페이지를 최근 수정한 순서로. 첫 화면과 개인정보처리방침은 뺀다.
+ */
+export function rssXml(dates: Map<string, PageDates>): string {
+  const items = ROUTES.filter((r) => r.path !== '/' && r.path !== '/privacy' && !r.noindex)
+    .map((r) => ({ r, d: dates.get(r.path) ?? {} }))
+    .sort((a, b) => Date.parse(b.d.modified ?? '') - Date.parse(a.d.modified ?? '') || a.r.path.localeCompare(b.r.path))
+  const latest = items.map((i) => i.d.modified).filter(Boolean).sort().pop()
+  const item = ({ r, d }: (typeof items)[number]) =>
+    [
+      '    <item>',
+      `      <title>${xmlEsc(r.title.replace(/ \| 네이티브캠퍼스$/, ''))}</title>`,
+      `      <link>${SITE}${r.path}</link>`,
+      `      <guid isPermaLink="true">${SITE}${r.path}</guid>`,
+      `      <description>${xmlEsc(r.description)}</description>`,
+      ...(d.published ? [`      <pubDate>${rfc822(d.published)}</pubDate>`] : []),
+      '    </item>',
+    ].join('\n')
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '  <channel>',
+    '    <title>네이티브캠퍼스 — AI 기업교육 과정과 고객 사례</title>',
+    `    <link>${SITE}</link>`,
+    `    <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml" />`,
+    `    <description>${xmlEsc(BRAND_DEF)} 대상별·주제별 AI 교육 과정과 기업·기관 교육 사례.</description>`,
+    '    <language>ko</language>',
+    ...(latest ? [`    <lastBuildDate>${rfc822(latest)}</lastBuildDate>`] : []),
+    ...items.map(item),
+    '  </channel>',
+    '</rss>',
+    '',
+  ].join('\n')
+}
+
 /**
  * 검색·AI 답변 로봇 — 이름을 적은 로봇은 `*` 묶음을 보지 않으므로(RFC 9309) 막을 곳(/api/)을 묶음마다 다시 적는다 (2026-12-04).
  * 검색: Googlebot·Bingbot·Yeti(네이버)·Daum. AI 답변·학습: OpenAI·Perplexity·Anthropic·Google-Extended·Applebot-Extended.

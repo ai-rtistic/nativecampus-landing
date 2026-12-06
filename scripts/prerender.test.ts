@@ -50,6 +50,16 @@ describe('프리렌더 산출물', () => {
     for (const r of ROUTES) expect(txt).toContain(r.path === '/' ? `${SITE}/)` : `${SITE}${r.path})`)
   })
 
+  it('rss.xml — 내용 페이지가 모두 있고 첫 화면·개인정보처리방침은 빠진다 (네이버 서치어드바이저 RSS 제출용)', () => {
+    const xml = readFileSync('dist/rss.xml', 'utf8')
+    expect(xml).toMatch(/^<\?xml version="1.0" encoding="UTF-8"\?>\n<rss version="2.0"/)
+    const links = [...xml.matchAll(/<link>([^<]+)<\/link>/g)].map((m) => m[1])
+    const want = ROUTES.filter((r) => r.path !== '/' && r.path !== '/privacy').map((r) => SITE + r.path)
+    expect(links.slice(1).sort()).toEqual(want.sort())
+    for (const d of xml.matchAll(/<pubDate>([^<]+)<\/pubDate>/g)) expect(Number.isNaN(Date.parse(d[1]))).toBe(false)
+    expect(read('/')).toContain('<link rel="alternate" type="application/rss+xml" title="네이티브캠퍼스" href="/rss.xml" />')
+  })
+
   const ldOf = (path: string) => [...read(path).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
 
   it.each(ROUTES.map((r) => r.path))('%s — 공유 카드 그림(og:image)이 있고 파일도 있다', (path) => {

@@ -1,0 +1,23 @@
+# 바뀐 페이지를 네이버·Bing(ChatGPT 검색이 쓰는 색인)에 매일 알린다 — IndexNow (2026-12-06 SEO)
+# 배포가 하루에도 여러 번 있어 손으로 npm run indexnow를 돌리다 빠뜨린다. 하루 한 번, 실제 sitemap에서 lastmod가 최근 2일 안인 주소만 보낸다.
+# 바뀐 게 없으면 아무것도 보내지 않는다. 키는 public/<32자리 hex>.txt — 원래 공개 파일이라 비밀이 필요 없다.
+name: indexnow
+
+on:
+  schedule:
+    - cron: '30 1 * * *' # 매일 10:30 (한국 시각)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/indexnow.mjs --recent 2

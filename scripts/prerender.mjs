@@ -62,6 +62,7 @@ await writeFile(resolve(root, 'dist/sitemap.xml'), `<?xml version="1.0" encoding
 await writeFile(resolve(root, 'dist/robots.txt'), server.robotsTxt())
 
 await writeFile(resolve(root, 'dist/llms.txt'), server.llmsTxt())
+await writeFile(resolve(root, 'dist/rss.xml'), server.rssXml(DATES))
 
 await rm(resolve(root, '.prerender'), { recursive: true, force: true })
 console.log(`prerendered ${server.paths().length + 1} pages`)
