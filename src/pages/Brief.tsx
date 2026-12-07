@@ -128,7 +128,7 @@ export function Brief() {
           <h2 className="brief__h2">{s.contact}</h2>
           <p>{brief.contactLine}</p>
           <p className="caption muted brief__company">
-            {COMPANY.name} · 대표 {COMPANY.ceo} · 사업자등록번호 {COMPANY.bizId} · {COMPANY.address} · {COMPANY.tel} · {COMPANY.email}
+            {COMPANY.nameWithFormer} · 대표 {COMPANY.ceo} · 사업자등록번호 {COMPANY.bizId} · {COMPANY.address} · {COMPANY.tel} · {COMPANY.email}
           </p>
         </article>
       </div>

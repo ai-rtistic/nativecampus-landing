@@ -67,7 +67,7 @@ export function Footer() {
         </div>
         <p className="footer__about caption">{BRAND_DEF}</p>
         <p className="footer__biz caption">
-          {COMPANY.name} · 대표 {COMPANY.ceo} · 사업자등록번호 {COMPANY.bizId} · {COMPANY.address} · {COMPANY.tel} · {COMPANY.email}
+          {COMPANY.nameWithFormer} · 대표 {COMPANY.ceo} · 사업자등록번호 {COMPANY.bizId} · {COMPANY.address} · {COMPANY.tel} · {COMPANY.email}
         </p>
         <p className="footer__legal caption">
           <a href="/privacy">개인정보처리방침</a>
