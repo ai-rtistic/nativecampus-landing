@@ -41,7 +41,7 @@ export function llmsTxt(): string {
     '- 과정표는 출발점이며 대상과 업무에 맞춰 다시 짭니다.',
     '',
     '## 처음',
-    ...ROUTES.filter((r) => ['/', '/pricing', '/about', '/brief', '/privacy'].includes(r.path)).map(link),
+    ...ROUTES.filter((r) => ['/', '/pricing', '/about', '/privacy'].includes(r.path)).map(link),
     '',
     '## 과정',
     ...group('/courses'),

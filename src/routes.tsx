@@ -9,11 +9,9 @@ import { CourseDetail } from './pages/CourseDetail'
 import { Modules, modulesCopy } from './pages/Modules'
 import { About } from './pages/About'
 import { Privacy } from './pages/Privacy'
-import { Brief } from './pages/Brief'
 import { Thanks } from './pages/Thanks'
 import { Pricing, pricingAnswer } from './pages/Pricing'
 import { pricingCopy } from './content/pricing'
-import { brief } from './content/brief'
 import { articleLd, breadcrumbLd, courseLd, faqLd, itemListLd, orgLd, profileLd, serviceLd, websiteLd, type PageDates } from './lib/ld'
 import { findModule } from './data/catalog'
 import type { Course } from './content/courses'
@@ -163,15 +161,6 @@ const pricingRoute: Route = {
   render: () => <Pricing />,
 }
 
-const briefRoute: Route = {
-  path: '/brief',
-  title: brief.title,
-  description: brief.description,
-  jsonLd: [breadcrumbLd([{ name: '회사소개 한 장', path: '/brief' }])],
-  sources: ['src/content/brief.ts', 'src/pages/Brief.tsx'],
-  render: () => <Brief />,
-}
-
 /** 모든 페이지에 운영 조직·사이트 노드를 둔다 — 저자·제공자·소속의 @id 참조가 페이지 안에서 풀리게 */
 const withSite = (r: Route): Route => ({
   ...r,
@@ -180,7 +169,7 @@ const withSite = (r: Route): Route => ({
 })
 
 /** 검색에 내보내는 페이지 — sitemap도 이 목록으로 만든다 */
-export const ROUTES: Route[] = [home, caseList, ...caseRoutes, courseList, ...courseRoutes, modules, pricingRoute, aboutRoute, briefRoute, privacy].map(withSite)
+export const ROUTES: Route[] = [home, caseList, ...caseRoutes, courseList, ...courseRoutes, modules, pricingRoute, aboutRoute, privacy].map(withSite)
 
 export const NOT_FOUND: Route = {
   path: '/404',

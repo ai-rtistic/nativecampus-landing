@@ -134,9 +134,6 @@ export function Pricing() {
                 <a className="arrow" href="/cases">
                   고객 사례
                 </a>
-                <a className="arrow" href="/brief">
-                  회사소개 한 장
-                </a>
               </p>
             </div>
           </section>

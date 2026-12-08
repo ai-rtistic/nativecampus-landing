@@ -88,7 +88,7 @@ describe('첫 화면 결과물 화면 세 장 — 폰에서도 웹처럼 (2026-1
 })
 
 describe('강의 이력은 2024년 12월부터 (2026-12-06 오너, 강사 프로필 2024.12 – 2026)', () => {
-  it.each(['src/content/about.ts', 'src/content/home.ts', 'src/pages/Brief.tsx'])('%s — 기간을 2024~2026년으로 적는다', (path) => {
+  it.each(['src/content/about.ts', 'src/content/home.ts'])('%s — 기간을 2024~2026년으로 적는다', (path) => {
     const src = readFileSync(path, 'utf8')
     expect(src).not.toContain('2025~2026')
     expect(src).toContain('2024~2026')

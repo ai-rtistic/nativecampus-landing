@@ -37,7 +37,6 @@ const COLUMNS = [
       { href: '/cases', label: '고객 사례' },
       { href: '/about', label: '강사 소개' },
       { href: '/pricing', label: '교육 비용' },
-      { href: '/brief', label: '회사소개 한 장' },
       { href: '/#quote', label: '견적 · 일정' },
       { href: '/#contact', label: '문의' },
     ],
