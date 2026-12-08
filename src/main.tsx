@@ -1,10 +1,13 @@
 import { hydrateRoot, createRoot } from 'react-dom/client'
 import { findRoute, NOT_FOUND } from './routes'
 import { readPageDatesFromHead } from './lib/pageDates'
+import { startVisitTracking } from './lib/visit'
 import './styles/site.css'
 
 // 서버가 그린 '최종 업데이트' 날짜와 같은 값으로 hydrate한다
 readPageDatesFromHead()
+// 방문 분석(배포본만) + 처음 들어온 경로 기록 — 문의 내용 끝에 [유입 경로] 한 줄로 붙는다
+startVisitTracking()
 
 const route = findRoute(location.pathname) ?? NOT_FOUND
 const root = document.getElementById('root')!

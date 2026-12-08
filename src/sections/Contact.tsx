@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { contact as copy } from '../content/home'
 import { afterSubmit, buildNote, INPUT_MAX, submitInquiry, type Inquiry } from '../lib/inquiry'
 import { formatDays } from '../lib/availability'
+import { visitSourceLine } from '../lib/visit'
 import type { Carry } from './QuoteCalendar'
 
 type Status = 'idle' | 'sending' | 'sent' | 'not-connected' | 'failed'
@@ -43,7 +44,8 @@ export function Contact({ carry }: { carry: Carry | null }) {
     setStatus('sending')
     const data: Inquiry = {
       ...f,
-      note: buildNote(f.note, carry?.quote ?? null, carry?.days ?? []),
+      // 끝에 [유입 경로] 한 줄 — 검색·블로그·AI·광고 중 어디서 온 문의인지
+      note: [buildNote(f.note, carry?.quote ?? null, carry?.days ?? []), visitSourceLine()].filter(Boolean).join('\n'),
       source: `${location.pathname} · ${cta.current}`,
     }
     // 받았으면 /thanks로 옮긴다 — 옮겨 가는 동안은 '받았습니다' 안내가 보인다

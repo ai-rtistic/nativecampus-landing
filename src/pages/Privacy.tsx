@@ -8,7 +8,7 @@ export function Privacy() {
       <article className="wrap legal">
         <header className="spec-hero">
           <h1 className="title">개인정보처리방침</h1>
-          <p className="muted">시행일: 2026년 12월 3일</p>
+          <p className="muted">시행일: 2026년 12월 8일</p>
         </header>
         <div className="prose">
           <p>
@@ -19,6 +19,8 @@ export function Privacy() {
             <li>교육 문의: 회사명, 담당자 이름, 업무 이메일, 문의 내용(대상 인원, 희망 시기, 견적 조건, 희망 날짜 포함)</li>
             <li>수집 방법: 사이트 문의 양식</li>
             <li>문의 양식을 보내면 문의를 보낸 페이지 주소와 누른 버튼 이름이 함께 담깁니다.</li>
+            <li>문의 양식을 보내면 이 사이트에 처음 들어온 경로(직전 사이트의 도메인, 처음 본 페이지, 광고·캠페인 표시, 방문 날짜)가 문의 내용에 함께 담깁니다. 검색어와 주소 뒤에 붙은 값은 남기지 않습니다.</li>
+            <li>방문 통계는 쿠키를 쓰지 않고 개인을 식별할 수 없는 방식(Vercel Web Analytics)으로 집계합니다.</li>
             <li>교육·컨설팅 계약 과정에서 추가 정보가 필요하면 따로 동의를 받습니다.</li>
           </ul>
           <h2>2. 처리 목적</h2>
