@@ -12,6 +12,9 @@ export { SITE }
 /** 페이지 내용이 사는 파일 — 프리렌더가 git 날짜를 읽는다 */
 export const sourcesOf = (path: string): string[] => findRoute(path)?.sources ?? []
 
+/** 글에 적힌 발행일 — 있으면 프리렌더가 git 첫 커밋 날짜 대신 쓴다 (블로그) */
+export const publishedOf = (path: string): string | undefined => findRoute(path)?.published
+
 /** 검색에 내보내는 주소 — sitemap과 프리렌더 목록 */
 export const paths = (): string[] => ROUTES.map((r) => r.path)
 
@@ -48,6 +51,7 @@ export function llmsTxt(): string {
     '',
     '## 고객 사례',
     ...group('/cases'),
+    ...(group('/blog').length ? ['', '## 블로그', ...group('/blog')] : []),
     '',
     '## 자주 묻는 질문',
     ...faq.items.flatMap((f) => [`### ${f.q}`, f.a, '']),

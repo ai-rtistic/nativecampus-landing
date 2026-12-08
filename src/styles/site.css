@@ -669,6 +669,32 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 .story-ch__h { font-size: clamp(26px, 3.2vw, 36px); font-weight: 650; line-height: 1.22; letter-spacing: -.028em; text-wrap: balance; margin: 0 0 var(--space-1); }
 .story-ch .list-dot li { font-size: 17px; line-height: 1.7; }
 
+/* 블로그 글 (2026-12-09) — 사례 글(.story)과 같은 폭·글자 크기 */
+.post { max-width: 720px; margin: 0 auto; padding-bottom: var(--space-12); display: grid; gap: var(--space-3); }
+.post > p, .post > ul, .post > ol { font-size: 18px; line-height: 1.85; letter-spacing: -.005em; }
+.post .list-dot li, .post__ol li { font-size: 17px; line-height: 1.75; }
+.post__ol { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; list-style: decimal; }
+.post .list-dot { list-style: disc; }
+.post__ol li::marker { color: var(--native-blue); font-weight: 650; }
+.post__h2 { font-size: clamp(26px, 3.2vw, 34px); font-weight: 650; line-height: 1.25; letter-spacing: -.028em; text-wrap: balance; margin: var(--space-8) 0 0; scroll-margin-top: 96px; }
+.post__h3 { font-size: 20px; font-weight: 650; line-height: 1.4; letter-spacing: -.015em; margin: var(--space-3) 0 0; }
+.post a { color: var(--native-blue); text-decoration: underline; text-underline-offset: 3px; }
+.post strong { font-weight: 650; }
+.post code { font-size: .9em; padding: 1px 6px; border-radius: 6px; background: var(--surface-soft); }
+.post__code { margin: 0; padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-soft); overflow-x: auto; font-size: 14px; line-height: 1.65; }
+.post__code code { padding: 0; background: none; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, var(--font-sans); }
+.post__fig { margin: var(--space-2) 0; }
+.post__fig img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--line); }
+.post__table { overflow-x: auto; }
+.post__table table { width: 100%; border-collapse: collapse; border-top: 1px solid var(--ink); font-size: 15px; line-height: 1.6; }
+.post__table th, .post__table td { text-align: left; vertical-align: top; padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+.post__table th { font-weight: 650; }
+.post__hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-4) 0; }
+.post-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space-3); }
+.post-card { height: 100%; box-sizing: border-box; display: grid; gap: 10px; align-content: start; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); text-decoration: none; transition: transform .2s ease; }
+.post-card:hover { transform: translateY(-2px); }
+.post-card__title { font-size: 21px; font-weight: 650; line-height: 1.35; letter-spacing: -.02em; text-wrap: balance; }
+
 .fig { margin: var(--space-4) 0; display: grid; gap: var(--space-2); }
 .fig--wide { margin-inline: calc((100% - min(1040px, 100vw - 32px)) / 2); }
 .fig__title { font-size: 15px; font-weight: 650; letter-spacing: -.01em; }

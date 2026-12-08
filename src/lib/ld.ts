@@ -81,6 +81,24 @@ export const articleLd = (a: { path: string; headline: string; description: stri
   ...(a.about ? { about: { '@type': 'Organization', name: a.about } } : {}),
 })
 
+/** 블로그 글 (2026-12-09) — Article보다 좁은 BlogPosting. 그림은 글의 첫 그림, 태그는 keywords */
+export const blogPostingLd = (a: { path: string; headline: string; description: string; image?: string; keywords: string[]; dates?: PageDates }): object => ({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: a.headline,
+  description: a.description,
+  mainEntityOfPage: urlOf(a.path),
+  url: urlOf(a.path),
+  inLanguage: 'ko-KR',
+  ...(a.image ? { image: /^https?:/.test(a.image) ? a.image : `${SITE}${a.image}` } : {}),
+  ...(a.keywords.length ? { keywords: a.keywords } : {}),
+  ...(a.dates?.published ? { datePublished: a.dates.published } : {}),
+  ...(a.dates?.modified ? { dateModified: a.dates.modified } : {}),
+  author: orgRef(),
+  publisher: { ...orgRef(), logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` } },
+  isPartOf: { '@id': WEBSITE_ID },
+})
+
 /**
  * 유료 교육이라는 것만 — 과정·서비스가 같이 쓴다. 구글 과정 정보는 offers.category가 필수라 남기고,
  * 가격(price·priceSpecification)은 넣지 않는다 (2026-12-05 오너: 견적은 사이트에 비공개)

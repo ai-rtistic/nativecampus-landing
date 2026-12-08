@@ -12,7 +12,7 @@ import { Privacy } from './pages/Privacy'
 import { Thanks } from './pages/Thanks'
 import { Pricing, pricingAnswer } from './pages/Pricing'
 import { pricingCopy } from './content/pricing'
-import { articleLd, breadcrumbLd, courseLd, faqLd, itemListLd, orgLd, profileLd, serviceLd, websiteLd, type PageDates } from './lib/ld'
+import { articleLd, blogPostingLd, breadcrumbLd, courseLd, faqLd, itemListLd, orgLd, profileLd, serviceLd, websiteLd, type PageDates } from './lib/ld'
 import { findModule } from './data/catalog'
 import type { Course } from './content/courses'
 import { COURSES } from './content/courses'
@@ -20,6 +20,9 @@ import { COURSE_LINKS } from './content/courses/links'
 import { about } from './content/about'
 import { contact, faq } from './content/home'
 import { CASES } from './content/cases'
+import { POSTS, type Post } from './content/blog'
+import { BlogList, blogListCopy } from './pages/BlogList'
+import { BlogPost } from './pages/BlogPost'
 
 export type Route = HeadInfo & {
   render: () => ReactElement
@@ -27,6 +30,8 @@ export type Route = HeadInfo & {
   sources: string[]
   /** 날짜가 들어가는 구조화 데이터 — 있으면 프리렌더가 jsonLd 대신 이것을 쓴다 */
   ldFor?: (d: PageDates) => object[]
+  /** 발행일을 git 대신 글에 적힌 날짜로 (블로그) — 프리렌더가 이 값을 쓴다 */
+  published?: string
 }
 
 const home: Route = {
@@ -161,6 +166,47 @@ const pricingRoute: Route = {
   render: () => <Pricing />,
 }
 
+/**
+ * 블로그 (2026-12-09) — 목록 /blog와 글 /blog/<주소>. 글이 하나도 없으면 주소를 만들지 않는다.
+ * 발행일은 글 머리말의 날짜(한국 시각 오전 9시), 수정일은 git. 공유 카드는 글에 ogImage가 있을 때만 그 그림
+ */
+export const blogRoutes = (posts: Post[]): Route[] => {
+  if (!posts.length) return []
+  const list: Route = {
+    path: '/blog',
+    title: blogListCopy.title,
+    description: blogListCopy.description,
+    jsonLd: [breadcrumbLd([{ name: '블로그', path: '/blog' }]), itemListLd(posts.map((p) => ({ name: p.title, path: `/blog/${p.slug}` })))],
+    sources: ['src/pages/BlogList.tsx', 'src/content/blog/posts'],
+    render: () => <BlogList posts={posts} />,
+  }
+  const one = (p: Post): Route => {
+    const path = `/blog/${p.slug}`
+    const firstImg = p.blocks.find((b) => b.t === 'img')
+    const ld = (dates?: PageDates) => [
+      blogPostingLd({ path, headline: p.title, description: p.description, image: p.ogImage ?? (firstImg?.t === 'img' ? firstImg.src : undefined), keywords: p.tags, dates }),
+      breadcrumbLd([
+        { name: '블로그', path: '/blog' },
+        { name: p.title, path },
+      ]),
+      ...(p.faq.length ? [faqLd(p.faq)] : []),
+    ]
+    return {
+      path,
+      title: `${p.seoTitle ?? p.title} | 네이티브캠퍼스`,
+      description: p.description,
+      jsonLd: ld(),
+      ldFor: ld,
+      ogType: 'article',
+      image: p.ogImage ? { src: p.ogImage, w: 1200, h: 630, alt: p.title } : undefined,
+      published: `${p.date}T09:00:00+09:00`,
+      sources: [`src/content/blog/posts/${p.slug}.md`, `public/blog/${p.slug}`],
+      render: () => <BlogPost p={p} others={posts} />,
+    }
+  }
+  return [list, ...posts.map(one)]
+}
+
 /** 모든 페이지에 운영 조직·사이트 노드를 둔다 — 저자·제공자·소속의 @id 참조가 페이지 안에서 풀리게 */
 const withSite = (r: Route): Route => ({
   ...r,
@@ -169,7 +215,7 @@ const withSite = (r: Route): Route => ({
 })
 
 /** 검색에 내보내는 페이지 — sitemap도 이 목록으로 만든다 */
-export const ROUTES: Route[] = [home, caseList, ...caseRoutes, courseList, ...courseRoutes, modules, pricingRoute, aboutRoute, privacy].map(withSite)
+export const ROUTES: Route[] = [home, caseList, ...caseRoutes, courseList, ...courseRoutes, modules, pricingRoute, aboutRoute, ...blogRoutes(POSTS), privacy].map(withSite)
 
 export const NOT_FOUND: Route = {
   path: '/404',

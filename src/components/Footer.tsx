@@ -1,4 +1,5 @@
 import { BRAND_DEF, COMPANY } from '../data/site'
+import { POSTS } from '../content/blog'
 
 const COLUMNS = [
   {
@@ -36,6 +37,8 @@ const COLUMNS = [
     links: [
       { href: '/cases', label: '고객 사례' },
       { href: '/about', label: '강사 소개' },
+      // 블로그는 글이 있을 때만 (2026-12-09)
+      ...(POSTS.length ? [{ href: '/blog', label: '블로그' }] : []),
       { href: '/pricing', label: '교육 비용' },
       { href: '/#quote', label: '견적 · 일정' },
       { href: '/#contact', label: '문의' },

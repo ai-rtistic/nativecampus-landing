@@ -1,0 +1,159 @@
+/**
+ * 블로그 마크다운 → 화면 블록 (2026-12-09). 라이브러리 없이 글에 쓰는 문법만 받는다 — 목록은 src/content/blog/README.md.
+ * HTML 문자열이 아니라 블록 데이터를 돌려주고 React가 그린다(dangerouslySetInnerHTML 없음).
+ */
+
+export type Inline = string | { b: Inline[] } | { em: Inline[] } | { code: string } | { a: string; text: Inline[] }
+
+export type Block =
+  | { t: 'h2'; text: Inline[]; id: string }
+  | { t: 'h3'; text: Inline[] }
+  | { t: 'p'; text: Inline[] }
+  | { t: 'ul' | 'ol'; items: Inline[][] }
+  | { t: 'quote'; text: Inline[] }
+  | { t: 'code'; lang: string; code: string }
+  | { t: 'img'; src: string; alt: string; caption?: string }
+  | { t: 'table'; head: Inline[][]; rows: Inline[][][] }
+  | { t: 'hr' }
+
+export type Meta = Record<string, string | string[]>
+
+/** 맨 앞 --- … --- 사이의 `키: 값`. 값이 [a, b]면 목록 */
+export function parseFrontmatter(raw: string): { meta: Meta; body: string } {
+  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/)
+  if (!m) return { meta: {}, body: raw }
+  const meta: Meta = {}
+  for (const line of m[1].split(/\r?\n/)) {
+    const i = line.indexOf(':')
+    if (i < 1) continue
+    const key = line.slice(0, i).trim()
+    const v = line.slice(i + 1).trim()
+    const unq = (s: string) => s.replace(/^(["'])(.*)\1$/, '$2')
+    meta[key] = v.startsWith('[') && v.endsWith(']') ? v.slice(1, -1).split(',').map((s) => unq(s.trim())).filter(Boolean) : unq(v)
+  }
+  return { meta, body: raw.slice(m[0].length) }
+}
+
+/** **굵게** · *기울임* · `코드` · [글](주소) */
+export function parseInline(s: string): Inline[] {
+  const out: Inline[] = []
+  const re = /`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|\*([^*\s][^*]*?)\*/g
+  let last = 0
+  for (let m = re.exec(s); m; m = re.exec(s)) {
+    if (m.index > last) out.push(s.slice(last, m.index))
+    if (m[1] !== undefined) out.push({ code: m[1] })
+    else if (m[2] !== undefined) out.push({ b: parseInline(m[2]) })
+    else if (m[3] !== undefined) out.push({ a: m[4], text: parseInline(m[3]) })
+    else out.push({ em: parseInline(m[5]) })
+    last = m.index + m[0].length
+  }
+  if (last < s.length) out.push(s.slice(last))
+  return out
+}
+
+/** 소제목 → 주소 조각(#id). 한글은 그대로, 공백은 -, 문장부호는 뺀다 */
+export const slugify = (s: string) =>
+  s
+    .replace(/[*`[\]()]/g, '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s-]/gu, '')
+    .replace(/\s+/g, '-')
+
+const cells = (line: string) =>
+  line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((c) => parseInline(c.trim()))
+
+const IMG = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/
+const LIST = /^(?:[-*]|\d+\.)\s+/
+
+export function parseMarkdown(src: string): Block[] {
+  const lines = src.replace(/\r\n/g, '\n').split('\n')
+  const blocks: Block[] = []
+  const seen = new Map<string, number>()
+  let i = 0
+  const startsBlock = (l: string) => /^(#{1,3}\s|>|```|\||!\[|---\s*$)/.test(l) || LIST.test(l)
+
+  while (i < lines.length) {
+    const line = lines[i]
+    const tl = line.trim()
+    if (!tl) {
+      i++
+      continue
+    }
+    if (tl.startsWith('```')) {
+      const lang = tl.slice(3).trim()
+      const code: string[] = []
+      i++
+      while (i < lines.length && !lines[i].trim().startsWith('```')) code.push(lines[i++])
+      i++
+      blocks.push({ t: 'code', lang, code: code.join('\n') })
+      continue
+    }
+    const h = tl.match(/^(#{1,3})\s+(.*)$/)
+    if (h) {
+      i++
+      if (h[1] === '#') {
+        // 본문 맨 앞의 # 제목은 버린다 — 제목은 머리말이 쓴다. 그 밖의 #은 소제목으로
+        if (blocks.length === 0) continue
+        h[1] = '##'
+      }
+      if (h[1] === '##') {
+        const base = slugify(h[2]) || 'section'
+        const n = (seen.get(base) ?? 0) + 1
+        seen.set(base, n)
+        blocks.push({ t: 'h2', text: parseInline(h[2]), id: n > 1 ? `${base}-${n}` : base })
+      } else blocks.push({ t: 'h3', text: parseInline(h[2]) })
+      continue
+    }
+    if (/^(-{3,}|\*{3,})$/.test(tl)) {
+      blocks.push({ t: 'hr' })
+      i++
+      continue
+    }
+    const img = tl.match(IMG)
+    if (img) {
+      blocks.push({ t: 'img', alt: img[1], src: img[2], ...(img[3] ? { caption: img[3] } : {}) })
+      i++
+      continue
+    }
+    if (tl.startsWith('|') && i + 1 < lines.length && /^\|?\s*:?-{2,}/.test(lines[i + 1].trim())) {
+      const head = cells(tl)
+      const rows: Inline[][][] = []
+      i += 2
+      while (i < lines.length && lines[i].trim().startsWith('|')) rows.push(cells(lines[i++]))
+      blocks.push({ t: 'table', head, rows })
+      continue
+    }
+    if (tl.startsWith('>')) {
+      const q: string[] = []
+      while (i < lines.length && lines[i].trim().startsWith('>')) q.push(lines[i++].trim().replace(/^>\s?/, ''))
+      blocks.push({ t: 'quote', text: parseInline(q.join(' ').trim()) })
+      continue
+    }
+    if (LIST.test(tl)) {
+      const ordered = /^\d+\./.test(tl)
+      const items: string[] = []
+      while (i < lines.length && lines[i].trim()) {
+        const l = lines[i].trim()
+        if (LIST.test(l)) items.push(l.replace(LIST, ''))
+        else if (startsBlock(l)) break
+        else items[items.length - 1] += ` ${l}`
+        i++
+      }
+      blocks.push({ t: ordered ? 'ol' : 'ul', items: items.map(parseInline) })
+      continue
+    }
+    const para: string[] = []
+    while (i < lines.length && lines[i].trim() && !startsBlock(lines[i].trim())) para.push(lines[i++].trim())
+    blocks.push({ t: 'p', text: parseInline(para.join(' ')) })
+  }
+  return blocks
+}
+
+/** 블록 → 맨 글자 (FAQ 답·설명 문장·검사용) */
+export const plain = (xs: Inline[]): string => xs.map((x) => (typeof x === 'string' ? x : 'code' in x ? x.code : 'b' in x ? plain(x.b) : 'em' in x ? plain(x.em) : plain(x.text))).join('')

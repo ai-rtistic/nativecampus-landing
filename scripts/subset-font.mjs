@@ -12,11 +12,14 @@ import subsetFont from 'subset-font'
 
 const SOURCE_FONT = 'assets/fonts/PretendardVariable.woff2' // 원본 — 배포하지 않는다(public 밖)
 
+/** 블로그 글(마크다운) — 화면 글자라 함께 본다 (2026-12-09) */
+const BLOG_POST = /content[\\/]blog[\\/]posts[\\/][^\\/]+\.md$/
+
 /** 화면에 나오는 글자가 들어 있는 파일 (테스트 파일 제외). CSS도 본다 */
 const walk = (dir, skip) =>
   readdirSync(dir, { recursive: true })
     .map((f) => join(dir, String(f)))
-    .filter((f) => /\.(ts|tsx|css)$/.test(f) && !/\.test\.tsx?$/.test(f) && !f.endsWith(skip))
+    .filter((f) => (/\.(ts|tsx|css)$/.test(f) || BLOG_POST.test(f)) && !/\.test\.tsx?$/.test(f) && !f.endsWith(skip))
 
 /** "Pretendard"는 Reserved Font Name이라 파생물의 사용자 노출 이름으로 못 쓴다 — 새 이름 */
 const target = {
@@ -57,7 +60,7 @@ const stripComments = (code) => code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(
 const chars = new Set()
 for (const f of FILES) {
   const raw = readFileSync(f, 'utf8')
-  for (const ch of f.endsWith('.json') ? raw : stripComments(raw)) if (ch.codePointAt(0) > 0x7f) chars.add(ch)
+  for (const ch of f.endsWith('.json') || f.endsWith('.md') ? raw : stripComments(raw)) if (ch.codePointAt(0) > 0x7f) chars.add(ch)
 }
 for (const [a, b] of RANGES) for (let c = a; c <= b; c++) chars.add(String.fromCodePoint(c))
 const text = [...chars].join('')

@@ -46,6 +46,9 @@ const DATES = new Map(
   server.paths().map((p) => {
     const files = server.sourcesOf(p)
     const modified = modifiedOf(files)
+    // 블로그 글은 머리말에 적은 발행일을 쓴다. 수정일이 그보다 앞서면(미리 쓴 글) 발행일에 맞춘다
+    const written = server.publishedOf(p)
+    if (written) return [p, { published: written, modified: Date.parse(modified) < Date.parse(written) ? written : modified }]
     return [p, { published: publishedOf(files, modified), modified }]
   }),
 )

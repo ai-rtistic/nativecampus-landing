@@ -1,6 +1,6 @@
 /**
  * 표기 검사 — 브랜드 가이드 1판 '말투와 카피' 규칙을 화면 문구 전체(src/**)에 건다.
- * 주석은 빼고 본다 (규칙 설명에 금지어가 나오므로).
+ * 주석은 빼고 본다 (규칙 설명에 금지어가 나오므로). 블로그 글(src/content/blog/posts/*.md)도 화면 글자라 같이 본다 (2026-12-09).
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest'
 
 const files = readdirSync('src', { recursive: true })
   .map((f) => join('src', String(f)))
-  .filter((f) => /\.(ts|tsx)$/.test(f) && !/\.test\.tsx?$/.test(f) && !f.endsWith('catalog.gen.ts'))
+  .filter((f) => (/\.(ts|tsx)$/.test(f) || /content[\\/]blog[\\/]posts[\\/][^\\/]+\.md$/.test(f)) && !/\.test\.tsx?$/.test(f) && !f.endsWith('catalog.gen.ts'))
 
 /** 주석을 지운 원문 — 줄 주석과 블록 주석(JSX 주석 포함) */
 const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1')
@@ -16,6 +16,9 @@ const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, '').repl
 /** 금지어가 들어간 고유명사 — 회사 이름은 바꾸지 않는다 */
 const PROPER = ['한화솔루션']
 const BANNED = ['원어민', '회화', '네이티브 스피커', '혁신적', '최고의', '대행', '솔루션', '에이전시']
+
+/** 블로그 마크다운 — 그림 문법의 '!'를 지우고 본다 */
+export const markdownText = (md: string) => md.replace(/!\[/g, '[')
 
 export function violations(src: string): string[] {
   const text = PROPER.reduce((t, p) => t.split(p).join(''), stripComments(src))
@@ -36,7 +39,13 @@ describe('표기 검사', () => {
     expect(violations("const c = '한화솔루션 사례'")).toEqual([])
   })
 
+  it('마크다운 그림 문법 ![…]은 느낌표가 아니다 — 글 속 느낌표는 잡는다', () => {
+    expect(violations(markdownText('짐작합니다.\n\n![사진](01.png)'))).toEqual([])
+    expect(violations(markdownText('정말 좋습니다!'))).toEqual(['느낌표'])
+  })
+
   it.each(files)('%s', (file) => {
-    expect(violations(readFileSync(file, 'utf8'))).toEqual([])
+    const raw = readFileSync(file, 'utf8')
+    expect(violations(file.endsWith('.md') ? markdownText(raw) : raw)).toEqual([])
   })
 })

@@ -1,0 +1,124 @@
+/**
+ * 블로그 목록 /blog · 글 /blog/<주소> (2026-12-09) — 글이 있을 때만 주소가 생기고, 검색용 머리·구조화 데이터를 갖춘다.
+ */
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { loadPosts } from '../content/blog'
+import { blogRoutes } from '../routes'
+import { BlogList } from './BlogList'
+import { BlogPost } from './BlogPost'
+
+const posts = loadPosts({
+  './posts/ai-agent-documentation.md': `---
+title: AI 에이전트에게 일을 맡기기 전에, 문서부터
+description: 에이전트가 일을 잘하게 만드는 건 프롬프트보다 문서입니다.
+date: 2026-12-09
+tags: [AI 에이전트, 문서화]
+---
+
+# AI 에이전트에게 일을 맡기기 전에, 문서부터
+
+첫 문단에 **굵게**와 [과정](/courses/ai-agent) 링크.
+
+## 왜 문서인가
+
+![에이전트 고리](01-loop.png "에이전트는 읽고, 하고, 고친다")
+
+| 항목 | 내용 |
+| --- | --- |
+| 목표 | 한 줄 |
+
+## 자주 묻는 질문
+
+### 문서는 얼마나 길어야 하나요?
+
+한 쪽이면 됩니다.
+`,
+  './posts/second-post.md': `---
+title: 두 번째 글
+description: 두 번째 글 설명.
+date: 2026-11-30
+seoTitle: 두 번째 글 — 검색 제목
+---
+
+본문.
+`,
+})
+const [p] = posts
+
+describe('주소', () => {
+  it('글이 없으면 블로그 주소를 만들지 않는다', () => {
+    expect(blogRoutes([])).toEqual([])
+  })
+  it('목록 하나와 글마다 하나', () => {
+    expect(blogRoutes(posts).map((r) => r.path)).toEqual(['/blog', '/blog/ai-agent-documentation', '/blog/second-post'])
+  })
+})
+
+describe('글 머리와 구조화 데이터', () => {
+  const r = blogRoutes(posts)[1]
+  const ld = r.ldFor!({ published: '2026-12-10T10:00:00+09:00', modified: '2026-12-11T10:00:00+09:00' })
+  const types = ld.map((o) => (o as { '@type': string })['@type'])
+
+  it('제목은 글 제목 | 네이티브캠퍼스, 설명은 머리말 설명, og:type은 article', () => {
+    expect(r.title).toBe('AI 에이전트에게 일을 맡기기 전에, 문서부터 | 네이티브캠퍼스')
+    expect(r.description).toBe(p.description)
+    expect(r.ogType).toBe('article')
+  })
+  it('seoTitle이 있으면 탭 제목은 그것으로', () => {
+    expect(blogRoutes(posts)[2].title).toBe('두 번째 글 — 검색 제목 | 네이티브캠퍼스')
+  })
+  it('발행일은 머리말 날짜(한국 시각), 수정일은 git', () => {
+    expect(r.published).toBe('2026-12-09T09:00:00+09:00')
+    const art = ld.find((o) => (o as { '@type': string })['@type'] === 'BlogPosting') as Record<string, unknown>
+    expect(art.datePublished).toBe('2026-12-10T10:00:00+09:00')
+    expect(art.dateModified).toBe('2026-12-11T10:00:00+09:00')
+    expect(art.headline).toBe(p.title)
+    expect(art.image).toBe('https://nativecampus.com/blog/ai-agent-documentation/01-loop.png')
+    expect(art.keywords).toEqual(['AI 에이전트', '문서화'])
+  })
+  it('경로와 FAQ 구조화 데이터 — FAQ 없는 글은 FAQ가 없다', () => {
+    expect(types).toEqual(expect.arrayContaining(['BlogPosting', 'BreadcrumbList', 'FAQPage']))
+    expect(blogRoutes(posts)[2].ldFor!({}).map((o) => (o as { '@type': string })['@type'])).not.toContain('FAQPage')
+  })
+  it('목록은 글 목록(ItemList)을 갖는다', () => {
+    const list = blogRoutes(posts)[0]
+    expect(list.jsonLd.map((o) => (o as { '@type': string })['@type'])).toContain('ItemList')
+  })
+})
+
+describe('글 화면', () => {
+  const html = renderToString(<BlogPost p={p} />)
+  it('제목은 h1 하나, 본문의 # 제목은 다시 나오지 않는다', () => {
+    expect(html.match(/<h1/g)?.length).toBe(1)
+  })
+  it('소제목에 바로가기 id, 그림은 figure와 설명, 표는 table', () => {
+    expect(html).toContain('id="왜-문서인가"')
+    expect(html).toMatch(/<figure[^>]*>.*<img[^>]*src="\/blog\/ai-agent-documentation\/01-loop.png"/s)
+    expect(html).toContain('에이전트는 읽고, 하고, 고친다')
+    expect(html).toContain('loading="lazy"')
+    expect(html).toContain('<table')
+  })
+  it('발행일을 보여 준다', () => {
+    expect(html).toContain('2026년 12월 9일')
+  })
+  it('끝에 기업 교육 문의로 가는 버튼 하나 — 어느 글에서 왔는지 data-cta로', () => {
+    expect(html).toContain('href="/#contact"')
+    expect(html).toContain('data-cta="blog-ai-agent-documentation"')
+  })
+  it('바깥 링크는 새 창, 사이트 안 링크는 그대로', () => {
+    const ext = renderToString(<BlogPost p={loadPosts({ './posts/x.md': '---\ntitle: t\ndescription: d\ndate: 2026-12-09\n---\n\n[바깥](https://example.com)' })[0]} />)
+    expect(ext).toMatch(/href="https:\/\/example.com"[^>]*target="_blank"[^>]*rel="noopener"/)
+    expect(html).toMatch(/href="\/courses\/ai-agent"(?![^>]*target)/)
+  })
+})
+
+describe('목록 화면', () => {
+  const html = renderToString(<BlogList posts={posts} />)
+  it('글마다 제목·설명·날짜와 글 주소 링크, 새 글이 위', () => {
+    expect(html).toContain('href="/blog/ai-agent-documentation"')
+    expect(html.indexOf('ai-agent-documentation')).toBeLessThan(html.indexOf('second-post'))
+    expect(html).toContain(p.description)
+    expect(html).toContain('2026년 12월 9일')
+  })
+})
