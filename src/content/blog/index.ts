@@ -39,7 +39,7 @@ function faqOf(blocks: Block[]): Post['faq'] {
     if (b.t === 'h3') faq.push({ q: plain(b.text), a: '' })
     else if (faq.length) {
       const last = faq[faq.length - 1]
-      const text = b.t === 'p' || b.t === 'quote' ? plain(b.text) : b.t === 'ul' || b.t === 'ol' ? b.items.map(plain).join(' ') : ''
+      const text = b.t === 'p' ? plain(b.text) : b.t === 'quote' ? b.lines.map(plain).join(' ') : b.t === 'ul' || b.t === 'ol' ? b.items.map(plain).join(' ') : ''
       if (text) last.a = last.a ? `${last.a} ${text}` : text
     }
   }

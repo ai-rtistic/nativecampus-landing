@@ -10,7 +10,7 @@ export type Block =
   | { t: 'h3'; text: Inline[] }
   | { t: 'p'; text: Inline[] }
   | { t: 'ul' | 'ol'; items: Inline[][] }
-  | { t: 'quote'; text: Inline[] }
+  | { t: 'quote'; lines: Inline[][] }
   | { t: 'code'; lang: string; code: string }
   | { t: 'img'; src: string; alt: string; caption?: string }
   | { t: 'table'; head: Inline[][]; rows: Inline[][][] }
@@ -68,7 +68,8 @@ const cells = (line: string) =>
     .split('|')
     .map((c) => parseInline(c.trim()))
 
-const IMG = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/
+/** 설명(캡션)은 첫 " 부터 줄 끝 ") 앞까지 — 설명 안의 큰따옴표도 받는다 */
+const IMG = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"(.*)")?\)$/
 const LIST = /^(?:[-*]|\d+\.)\s+/
 
 export function parseMarkdown(src: string): Block[] {
@@ -132,7 +133,8 @@ export function parseMarkdown(src: string): Block[] {
     if (tl.startsWith('>')) {
       const q: string[] = []
       while (i < lines.length && lines[i].trim().startsWith('>')) q.push(lines[i++].trim().replace(/^>\s?/, ''))
-      blocks.push({ t: 'quote', text: parseInline(q.join(' ').trim()) })
+      // 줄을 살린다 — 요약 상자와 할 일 목록은 줄마다 한 항목
+      blocks.push({ t: 'quote', lines: q.filter((l) => l.trim()).map((l) => parseInline(l.trim())) })
       continue
     }
     if (LIST.test(tl)) {
@@ -148,7 +150,9 @@ export function parseMarkdown(src: string): Block[] {
       blocks.push({ t: ordered ? 'ol' : 'ul', items: items.map(parseInline) })
       continue
     }
-    const para: string[] = []
+    // 첫 줄은 무조건 문단에 넣는다 — 블록처럼 시작하지만 맞는 블록이 없는 줄(깨진 그림 문법 등)에서 멈추지 않게
+    const para: string[] = [tl]
+    i++
     while (i < lines.length && lines[i].trim() && !startsBlock(lines[i].trim())) para.push(lines[i++].trim())
     blocks.push({ t: 'p', text: parseInline(para.join(' ')) })
   }

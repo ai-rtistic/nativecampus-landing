@@ -110,6 +110,8 @@ describe('글 화면', () => {
     const ext = renderToString(<BlogPost p={loadPosts({ './posts/x.md': '---\ntitle: t\ndescription: d\ndate: 2026-12-09\n---\n\n[바깥](https://example.com)' })[0]} />)
     expect(ext).toMatch(/href="https:\/\/example.com"[^>]*target="_blank"[^>]*rel="noopener"/)
     expect(html).toMatch(/href="\/courses\/ai-agent"(?![^>]*target)/)
+    const own = renderToString(<BlogPost p={loadPosts({ './posts/x.md': '---\ntitle: t\ndescription: d\ndate: 2026-12-09\n---\n\n[과정](https://nativecampus.com/courses/ai-agent)' })[0]} />)
+    expect(own).toMatch(/href="https:\/\/nativecampus.com\/courses\/ai-agent"(?![^>]*target)/)
   })
 })
 

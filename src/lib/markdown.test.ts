@@ -52,6 +52,17 @@ describe('블록', () => {
       { t: 'img', src: '01-loop.png', alt: '고리 그림', caption: '에이전트가 도는 고리' },
     ])
   })
+  it('그림 설명 안에 큰따옴표가 있어도 그림이다', () => {
+    expect(parseMarkdown('![화면](02.png "이렇게 "보고서 정리해 줘"라고 시킨 화면")')).toEqual([
+      { t: 'img', src: '02.png', alt: '화면', caption: '이렇게 "보고서 정리해 줘"라고 시킨 화면' },
+    ])
+  })
+  it('그림처럼 시작하지만 문법이 깨진 줄은 문단이 된다 — 멈추지 않는다', () => {
+    expect(parseMarkdown('![깨짐(x.png\n다음 줄')).toEqual([{ t: 'p', text: ['![깨짐(x.png 다음 줄'] }])
+  })
+  it('인용은 줄을 살린다 — 요약 상자·할 일 목록', () => {
+    expect(parseMarkdown('> **요약**\n> 첫 문장.\n> ☐ 할 일')).toEqual([{ t: 'quote', lines: [[{ b: ['요약'] }], ['첫 문장.'], ['☐ 할 일']] }])
+  })
   it('표 — 머리줄과 구분줄 다음이 칸', () => {
     expect(parseMarkdown('| 항목 | 값 |\n| --- | --- |\n| 가 | **나** |')).toEqual([
       { t: 'table', head: [['항목'], ['값']], rows: [[['가'], [{ b: ['나'] }]]] },
@@ -59,7 +70,7 @@ describe('블록', () => {
   })
   it('인용·코드 블록·가로줄', () => {
     expect(parseMarkdown('> 인용 한 줄\n> 둘째 줄\n\n```md\n# 제목\n- 목록\n```\n\n---')).toEqual([
-      { t: 'quote', text: ['인용 한 줄 둘째 줄'] },
+      { t: 'quote', lines: [['인용 한 줄'], ['둘째 줄']] },
       { t: 'code', lang: 'md', code: '# 제목\n- 목록' },
       { t: 'hr' },
     ])

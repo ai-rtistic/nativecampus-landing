@@ -2,7 +2,8 @@
 import type { ReactNode } from 'react'
 import type { Block, Inline } from '../lib/markdown'
 
-const external = (href: string) => /^https?:\/\//.test(href)
+/** 바깥 링크만 새 창 — 이 사이트 주소(https://nativecampus.com/…)는 같은 창 */
+const external = (href: string) => /^https?:\/\//.test(href) && !/^https?:\/\/(www\.)?nativecampus\.com(\/|$)/.test(href)
 
 export function Inlines({ xs }: { xs: Inline[] }): ReactNode {
   return xs.map((x, i) => {
@@ -63,10 +64,12 @@ function One({ b }: { b: Block }) {
     }
     case 'quote':
       return (
-        <blockquote className="quote-block">
-          <p>
-            <Inlines xs={b.text} />
-          </p>
+        <blockquote className="quote-block post__quote">
+          {b.lines.map((l, i) => (
+            <p key={i}>
+              <Inlines xs={l} />
+            </p>
+          ))}
         </blockquote>
       )
     case 'code':
