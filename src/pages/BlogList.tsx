@@ -1,7 +1,8 @@
+import { useEffect, useState } from 'react'
 import { Page } from '../components/Page'
 import { Crumbs } from '../components/Crumbs'
 import { CtaBand } from '../components/CtaBand'
-import { POSTS, type Post } from '../content/blog'
+import { POSTS, tagsOf, withTag, type Post } from '../content/blog'
 import { PostCards } from './BlogPost'
 
 export const blogListCopy = {
@@ -11,8 +12,20 @@ export const blogListCopy = {
   lede: 'AI를 회사 일에 쓰는 방법을 교육 현장에서 본 대로 정리합니다.',
 }
 
-/** 블로그 목록 (2026-12-09) — 새 글이 위 */
+/** 블로그 목록 (2026-12-09) — 새 글이 위. 주제 버튼으로 거르고, /blog?tag=주제 로 들어오면 그 주제부터 */
 export function BlogList({ posts = POSTS }: { posts?: Post[] }) {
+  const tags = tagsOf(posts)
+  const [tag, setTag] = useState('')
+  // 서버 그림은 '전체' — 주소의 주제는 화면이 뜬 뒤에 읽는다
+  useEffect(() => {
+    const t = new URLSearchParams(location.search).get('tag') ?? ''
+    if (tags.includes(t)) setTag(t)
+  }, [])
+  const pick = (t: string) => {
+    setTag(t)
+    const url = t ? `/blog?tag=${encodeURIComponent(t)}` : '/blog'
+    history.replaceState(null, '', url)
+  }
   return (
     <Page tone="paper" current="/blog">
       <div className="wrap">
@@ -25,7 +38,16 @@ export function BlogList({ posts = POSTS }: { posts?: Post[] }) {
       </div>
       <section className="section section--soft">
         <div className="wrap">
-          <PostCards posts={posts} />
+          {tags.length > 1 ? (
+            <div className="chips blog-tags" role="group" aria-label="주제">
+              {['', ...tags].map((t) => (
+                <button key={t || 'all'} type="button" className={`nc-chip${tag === t ? ' nc-chip--on' : ''}`} aria-pressed={tag === t} onClick={() => pick(t)}>
+                  {t || '전체'}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <PostCards posts={withTag(posts, tag)} />
         </div>
       </section>
       <CtaBand title="우리 회사에도 이렇게 가르쳐 주세요." sub="대상과 업무를 알려 주시면, 귀사에 맞춰 짜서 답합니다." cta="blog-list" label="기업 교육 문의하기" />

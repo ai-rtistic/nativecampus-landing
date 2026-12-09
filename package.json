@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && vite build --config vite.ssr.config.ts && node scripts/prerender.mjs",
+    "build": "node scripts/blog-image-sizes.mjs && tsc -b && vite build && vite build --config vite.ssr.config.ts && node scripts/prerender.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "catalog": "PYTHONDONTWRITEBYTECODE=1 python3 scripts/export-catalog.py",

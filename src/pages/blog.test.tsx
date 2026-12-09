@@ -3,7 +3,7 @@
  */
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { loadPosts } from '../content/blog'
+import { loadPosts, tagsOf, withTag } from '../content/blog'
 import { blogRoutes } from '../routes'
 import { BlogList } from './BlogList'
 import { BlogPost } from './BlogPost'
@@ -122,5 +122,51 @@ describe('목록 화면', () => {
     expect(html.indexOf('ai-agent-documentation')).toBeLessThan(html.indexOf('second-post'))
     expect(html).toContain(p.description)
     expect(html).toContain('2026년 12월 9일')
+  })
+})
+
+describe('글 화면 3단 (2026-12-09)', () => {
+  const html = renderToString(<BlogPost p={p} others={posts} />)
+  it('왼쪽: 블로그 홈, 최근 글(지금 글 표시), 주제는 /blog?tag= 링크', () => {
+    expect(html).toMatch(/<aside[^>]*class="post-rail"/)
+    expect(html).toContain('블로그 홈')
+    expect(html).toContain('최근 글')
+    expect(html).toMatch(/href="\/blog\/ai-agent-documentation"[^>]*aria-current="page"/)
+    expect(html).toContain('href="/blog/second-post"')
+    expect(html).toContain('주제')
+    expect(html).toContain(`href="/blog?tag=${encodeURIComponent('AI 에이전트')}"`)
+  })
+  it('오른쪽: 이 글의 목차 — h2마다 #앵커, 링크 복사 버튼', () => {
+    expect(html).toContain('이 글의 목차')
+    expect(html).toContain('href="#왜-문서인가"')
+    expect(html).toContain('href="#자주-묻는-질문"')
+    expect(html).toMatch(/<button[^>]*>링크 복사<\/button>/)
+  })
+  it('좁은 화면용 접는 목차 상자', () => {
+    expect(html).toMatch(/<details[^>]*class="post-toc-box"[^>]*><summary[^>]*>목차<\/summary>/)
+  })
+  it('글쓴이는 브랜드 이름만', () => {
+    expect(html).toMatch(/글 <!-- -->?네이티브캠퍼스|글 네이티브캠퍼스/)
+  })
+  it('대표 그림은 공유 카드 그림, 없으면 넣지 않는다', () => {
+    const og = renderToString(<BlogPost p={{ ...p, ogImage: '/blog/ai-agent-documentation/01-og.png' }} others={posts} />)
+    expect(og).toMatch(/class="post-cover"[^>]*>.*<img[^>]*src="\/blog\/ai-agent-documentation\/01-og.png"/s)
+    expect(html).not.toContain('post-cover')
+  })
+})
+
+describe('목록 주제 거르기', () => {
+  it('주제는 글 수가 많은 순, 같으면 머리말에 먼저 나온 순', () => {
+    expect(tagsOf(posts)).toEqual(['AI 에이전트', '문서화'])
+    expect(tagsOf([...posts, { ...posts[1], slug: 'x', tags: ['문서화'] }])).toEqual(['문서화', 'AI 에이전트'])
+  })
+  it('주제로 거르면 그 주제 글만, 빈 주제면 전부', () => {
+    expect(withTag(posts, '문서화').map((x) => x.slug)).toEqual(['ai-agent-documentation'])
+    expect(withTag(posts, '')).toHaveLength(2)
+  })
+  it('목록 화면에 주제 버튼 — 처음엔 전체', () => {
+    const html = renderToString(<BlogList posts={posts} />)
+    expect(html).toMatch(/<button[^>]*aria-pressed="true"[^>]*>전체<\/button>/)
+    expect(html).toMatch(/<button[^>]*aria-pressed="false"[^>]*>AI 에이전트<\/button>/)
   })
 })

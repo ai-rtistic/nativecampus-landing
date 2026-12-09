@@ -4,6 +4,10 @@
  * 글이 하나도 없으면 /blog 주소도 만들지 않는다(routes.tsx).
  */
 import { parseFrontmatter, parseMarkdown, plain, type Block } from '../../lib/markdown'
+import imageSizes from './image-sizes.gen.json'
+
+/** 그림 주소 → [가로, 세로] — npm run build가 public/blog에서 만든다(scripts/blog-image-sizes.mjs) */
+export type ImageSizes = Record<string, number[]>
 
 export type Post = {
   slug: string
@@ -46,7 +50,7 @@ function faqOf(blocks: Block[]): Post['faq'] {
   return faq.filter((f) => f.a)
 }
 
-export function loadPosts(files: Record<string, string>): Post[] {
+export function loadPosts(files: Record<string, string>, sizes: ImageSizes = {}): Post[] {
   return Object.entries(files)
     .map(([file, raw]) => {
       const slug = file.split('/').pop()!.replace(/\.md$/, '')
@@ -61,7 +65,12 @@ export function loadPosts(files: Record<string, string>): Post[] {
       if (!description) throw new Error(`${name}: 머리말에 description이 없습니다`)
       if (!date || !DATE.test(date)) throw new Error(`${name}: 머리말 date는 YYYY-MM-DD로 적습니다`)
       const tags = Array.isArray(meta.tags) ? meta.tags : meta.tags ? [meta.tags] : []
-      const blocks = parseMarkdown(body).map((b) => (b.t === 'img' ? { ...b, src: imgSrc(slug, b.src) } : b))
+      const blocks = parseMarkdown(body).map((b) => {
+        if (b.t !== 'img') return b
+        const src = imgSrc(slug, b.src)
+        const wh = sizes[src]
+        return { ...b, src, ...(wh ? { width: wh[0], height: wh[1] } : {}) }
+      })
       const og = str('ogImage')
       return {
         slug,
@@ -78,6 +87,16 @@ export function loadPosts(files: Record<string, string>): Post[] {
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 }
 
-export const POSTS: Post[] = loadPosts(import.meta.glob('./posts/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>)
+export const POSTS: Post[] = loadPosts(import.meta.glob('./posts/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>, imageSizes)
 
 export const findPost = (slug: string) => POSTS.find((p) => p.slug === slug)
+
+/** 주제(태그) — 글이 많은 주제부터, 같으면 새 글 머리말에 먼저 나온 순 */
+export function tagsOf(posts: Post[]): string[] {
+  const n = new Map<string, number>()
+  for (const p of posts) for (const t of p.tags) n.set(t, (n.get(t) ?? 0) + 1)
+  return [...n].sort((a, b) => b[1] - a[1]).map(([t]) => t)
+}
+
+/** 그 주제의 글만 — 빈 주제면 전부 */
+export const withTag = (posts: Post[], tag: string) => (tag ? posts.filter((p) => p.tags.includes(tag)) : posts)

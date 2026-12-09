@@ -81,7 +81,7 @@ function One({ b }: { b: Block }) {
     case 'img':
       return (
         <figure className="fig post__fig">
-          <img src={b.src} alt={b.alt} loading="lazy" decoding="async" />
+          <img src={b.src} alt={b.alt} width={b.width} height={b.height} loading="lazy" decoding="async" />
           {b.caption ? <figcaption className="fig__cap">{b.caption}</figcaption> : null}
         </figure>
       )

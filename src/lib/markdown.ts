@@ -12,7 +12,7 @@ export type Block =
   | { t: 'ul' | 'ol'; items: Inline[][] }
   | { t: 'quote'; lines: Inline[][] }
   | { t: 'code'; lang: string; code: string }
-  | { t: 'img'; src: string; alt: string; caption?: string }
+  | { t: 'img'; src: string; alt: string; caption?: string; width?: number; height?: number }
   | { t: 'table'; head: Inline[][]; rows: Inline[][][] }
   | { t: 'hr' }
 
