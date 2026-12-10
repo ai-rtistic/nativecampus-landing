@@ -29,9 +29,10 @@ describe('부분 글꼴', () => {
     expect(ranges.length).toBeGreaterThan(10)
   })
 
+  // 한자는 원본 글꼴(Pretendard)에 없다. 출처 표기(중국어 작성자·원제)에만 쓰고 시스템 글꼴로 보인다
   it.each(pages)('dist/%s — 빠진 글자가 없다', (file) => {
     const text = visibleText(readFileSync(join('dist', file), 'utf8'))
-    const missing = [...new Set([...text].filter((ch) => ch.codePointAt(0)! > 0x7f && !/\s/.test(ch) && !covered(ch.codePointAt(0)!)))]
+    const missing = [...new Set([...text].filter((ch) => ch.codePointAt(0)! > 0x7f && !/\s/.test(ch) && !/\p{Script=Han}/u.test(ch) && !covered(ch.codePointAt(0)!)))]
     expect(missing).toEqual([])
   })
 })
