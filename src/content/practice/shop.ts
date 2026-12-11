@@ -7,10 +7,11 @@
  * 상품은 products.csv 한 파일 — 실습 자료의 상품목록.csv를 그대로 덮어쓰면 된다. 쓰는 법은 README.md.
  */
 import raw from './products.csv?raw'
+import reviewsRaw from './reviews.csv?raw'
 
 export const SHOP = {
   /** 가상 쇼핑몰 이름 — 실습 데이터의 가상 회사 이름과 맞춘다 */
-  name: '연습마켓',
+  name: '보름살림',
   base: '/practice/shop',
   perPage: 12,
 } as const
@@ -32,7 +33,11 @@ export type Product = {
   reviews?: number
   soldOut: boolean
   description: string
+  /** 상품 사진 — public 기준 주소. Codex CLI로 만든 800×800 JPEG (public/practice/products/<slug>.jpg) */
+  image: string
 }
+
+export type Review = { code: string; author: string; rating: number; date: string; body: string }
 
 export type Category = { name: string; slug: string; count: number }
 
@@ -86,8 +91,12 @@ const COLUMNS = {
 
 /** 카테고리 주소 — 알려진 이름은 영문, 모르는 이름은 cat-<순서> */
 const CATEGORY_SLUGS: Record<string, string> = {
-  문구: 'stationery',
   주방: 'kitchen',
+  욕실: 'bathroom',
+  수납: 'storage',
+  '세탁·청소': 'laundry',
+  '향·소품': 'fragrance',
+  문구: 'stationery',
   디지털: 'digital',
   생활: 'living',
   간식: 'snack',
@@ -118,6 +127,7 @@ export function loadProducts(text: string): Product[] {
     const price = num(get('sale'))
     if (!get('sale') || !Number.isFinite(price)) throw new Error(`products.csv ${line}줄: 가격 "${get('sale')}"이 숫자가 아닙니다`)
     const code = get('code') || `P-${1001 + i}`
+    const slug = code.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
     if (seen.has(code)) throw new Error(`products.csv ${line}줄: 상품코드 ${code}가 겹칩니다`)
     seen.add(code)
     if (!slugOf.has(category)) slugOf.set(category, CATEGORY_SLUGS[category] ?? `cat-${slugOf.size + 1}`)
@@ -128,7 +138,7 @@ export function loadProducts(text: string): Product[] {
     const stock = get('stock')
     return {
       code,
-      slug: code.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+      slug,
       name,
       category,
       categorySlug: slugOf.get(category)!,
@@ -138,7 +148,40 @@ export function loadProducts(text: string): Product[] {
       ...(reviews !== undefined && Number.isFinite(reviews) ? { reviews } : {}),
       soldOut: stock === '품절' || stock === '0',
       description: get('description'),
+      image: `/practice/products/${slug}.jpg`,
     }
+  })
+}
+
+/** 리뷰 — reviews.csv(상품코드·작성자·별점·작성일·내용). 새 글부터. 없는 상품코드·별점 1~5 밖·날짜 형식이 틀리면 빌드가 멈춘다 */
+export function loadReviews(text: string, codes: string[]): Review[] {
+  const [head, ...rows] = parseCsv(text)
+  const at = (name: string) => {
+    const i = (head ?? []).map((h) => h.trim()).indexOf(name)
+    if (i < 0) throw new Error(`reviews.csv에 ${name} 칸이 없습니다`)
+    return i
+  }
+  const [c, a, r, d, b] = ['상품코드', '작성자', '별점', '작성일', '내용'].map(at)
+  return rows
+    .map((row, i) => {
+      const line = i + 2
+      const code = row[c]?.trim() ?? ''
+      if (!codes.includes(code)) throw new Error(`reviews.csv ${line}줄: 상품코드 ${code}가 상품 목록에 없습니다`)
+      const rating = Number(row[r])
+      if (!Number.isInteger(rating) || rating < 1 || rating > 5) throw new Error(`reviews.csv ${line}줄: 별점은 1~5 정수입니다 ("${row[r]}")`)
+      const date = row[d]?.trim() ?? ''
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`reviews.csv ${line}줄: 작성일은 YYYY-MM-DD로 적습니다`)
+      return { code, author: row[a]?.trim() ?? '', rating, date, body: row[b]?.trim() ?? '' }
+    })
+    .sort((x, y) => y.date.localeCompare(x.date))
+}
+
+/** 리뷰가 있는 상품에 리뷰 수와 평균 별점(소수 한 자리)을 붙인다 */
+export function attachReviews(products: Product[], reviews: Review[]): Product[] {
+  return products.map((p) => {
+    const mine = reviews.filter((r) => r.code === p.code)
+    if (!mine.length) return p
+    return { ...p, reviews: mine.length, rating: Math.round((mine.reduce((n, r) => n + r.rating, 0) / mine.length) * 10) / 10 }
   })
 }
 
@@ -172,5 +215,8 @@ export function searchProducts(products: Product[], q: string): Product[] {
 
 export const won = (n: number) => `${n.toLocaleString('ko-KR')}원`
 
-export const PRODUCTS: Product[] = loadProducts(raw)
+const LOADED = loadProducts(raw)
+export const REVIEWS: Review[] = loadReviews(reviewsRaw, LOADED.map((p) => p.code))
+export const PRODUCTS: Product[] = attachReviews(LOADED, REVIEWS)
+export const reviewsOf = (code: string) => REVIEWS.filter((r) => r.code === code)
 export const CATEGORIES: Category[] = categoriesOf(PRODUCTS)

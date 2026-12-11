@@ -3,8 +3,30 @@
  * 수집하기 쉽게 상품 카드마다 같은 class와 data-code를 둔다. 목록·카테고리·쪽·상세는 서버가 HTML로 그려 두고,
  * 검색만 정적 사이트라 브라우저가 주소의 ?q=를 읽어 그린다.
  */
-import { useEffect, useState, type ReactNode } from 'react'
-import { CATEGORIES, PRODUCTS, SHOP, paginate, searchProducts, shopPath, won, type Product } from '../../content/practice/shop'
+import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
+import { CATEGORIES, PRODUCTS, SHOP, paginate, reviewsOf, searchProducts, shopPath, won, type Product } from '../../content/practice/shop'
+
+/** 별 다섯 개 — 빈 별 위에 채운 별을 점수만큼 잘라 겹친다 */
+const STAR = '10,1.5 12.6,7 18.5,7.6 14,11.6 15.3,17.5 10,14.5 4.7,17.5 6,11.6 1.5,7.6 7.4,7'
+const FiveStars = () => (
+  <svg viewBox="0 0 100 20" aria-hidden="true">
+    {[0, 1, 2, 3, 4].map((i) => (
+      <polygon key={i} points={STAR} transform={`translate(${i * 20} 0)`} />
+    ))}
+  </svg>
+)
+function Stars({ value }: { value: number }) {
+  return (
+    <span className="stars" role="img" aria-label={`별점 5점 만점에 ${value}점`} style={{ '--pct': `${(value / 5) * 100}%` } as CSSProperties}>
+      <span className="stars__bg">
+        <FiveStars />
+      </span>
+      <span className="stars__fg">
+        <FiveStars />
+      </span>
+    </span>
+  )
+}
 
 function ShopFrame({ current, q = '', children }: { current?: string; q?: string; children: ReactNode }) {
   return (
@@ -46,7 +68,8 @@ function ShopFrame({ current, q = '', children }: { current?: string; q?: string
       </main>
       <footer className="wrap shop-foot">
         <p>
-          {SHOP.name}은 <a href="/">네이티브캠퍼스</a>가 수집 실습용으로 만든 가상 쇼핑몰입니다. 화면 구성은 바꾸지 않습니다.
+          {`${SHOP.name}은 `}
+          <a href="/">네이티브캠퍼스</a>가 수집 실습용으로 만든 가상 쇼핑몰입니다. 화면 구성은 바꾸지 않습니다.
         </p>
       </footer>
     </div>
@@ -62,7 +85,7 @@ function Price({ p }: { p: Product }) {
       {p.listPrice ? (
         <>
           <del className="shop-price__list">{won(p.listPrice)}</del>
-          <span className="shop-price__off">{p.discount}%</span>
+          <span className="shop-price__off">{`${p.discount}%`}</span>
         </>
       ) : null}
     </p>
@@ -73,17 +96,21 @@ function Card({ p }: { p: Product }) {
   return (
     <li className="shop-card" data-code={p.code}>
       <a className="shop-card__link" href={shopPath.product(p.slug)}>
-        <span className="shop-card__thumb" data-cat={p.categorySlug} aria-hidden="true">
-          {p.category}
+        <span className="shop-card__thumb">
+          <img src={p.image} alt={p.name} width={800} height={800} loading="lazy" decoding="async" />
+          {p.soldOut ? <span className="shop-badge">품절</span> : null}
         </span>
+        <span className="shop-card__cat">{p.category}</span>
         <span className="shop-card__name">{p.name}</span>
       </a>
       <Price p={p} />
-      <p className="shop-card__meta">
-        {p.rating !== undefined ? <span className="shop-card__rating">평점 {p.rating.toFixed(1)}</span> : null}
-        {p.reviews !== undefined ? <span className="shop-card__reviews">리뷰 {p.reviews.toLocaleString('ko-KR')}</span> : null}
-        {p.soldOut ? <span className="shop-badge">품절</span> : null}
-      </p>
+      {p.rating !== undefined ? (
+        <p className="shop-card__meta">
+          <Stars value={p.rating} />
+          <span className="shop-card__rating">{p.rating.toFixed(1)}</span>
+          {p.reviews !== undefined ? <span className="shop-card__reviews">{`리뷰 ${p.reviews.toLocaleString('ko-KR')}`}</span> : null}
+        </p>
+      ) : null}
     </li>
   )
 }
@@ -134,10 +161,23 @@ export function ShopList({ category, page }: { category?: string; page: number }
   const { items, pages } = paginate(all, page, SHOP.perPage)
   return (
     <ShopFrame current={cat?.slug ?? ''}>
+      {!cat && page === 1 ? (
+        <section className="shop-banner" aria-label="기획전">
+          <img src="/practice/banner.jpg" alt="밝은 주방과 거실 선반에 놓인 도마·유리 용기·디퓨저·수건" width={1800} height={600} decoding="async" />
+          <div className="shop-banner__text">
+            <p className="shop-banner__eyebrow">겨울 살림 준비</p>
+            <p className="shop-banner__title">매일 쓰는 살림,
+              <br />
+              하나씩 바꿔 보세요
+            </p>
+            <p className="shop-banner__sub">{`주방부터 욕실·수납·청소까지 ${PRODUCTS.length}가지`}</p>
+          </div>
+        </section>
+      ) : null}
       <div className="shop-title">
         <h1 className="heading">{cat ? cat.name : '전체 상품'}</h1>
         <p className="muted">
-          상품 {all.length}개{pages > 1 ? ` · ${page}/${pages}쪽` : ''}
+          {`상품 ${all.length}개${pages > 1 ? ` · ${page}/${pages}쪽` : ''}`}
         </p>
       </div>
       <Grid items={items} />
@@ -146,16 +186,16 @@ export function ShopList({ category, page }: { category?: string; page: number }
   )
 }
 
-/** 상품 상세 */
+/** 상품 상세 — 사진, 별점·리뷰 수, 가격, 상품 정보 표, 주문 버튼(연습용이라 눌리지 않음), 리뷰 목록 */
 export function ShopProduct({ p }: { p: Product }) {
+  const reviews = reviewsOf(p.code)
   const rows: [string, string][] = [
     ['상품코드', p.code],
     ['카테고리', p.category],
     ['판매가', won(p.price)],
     ...(p.listPrice ? ([['정가', won(p.listPrice)], ['할인율', `${p.discount}%`]] as [string, string][]) : []),
-    ...(p.rating !== undefined ? ([['평점', p.rating.toFixed(1)]] as [string, string][]) : []),
-    ...(p.reviews !== undefined ? ([['리뷰 수', p.reviews.toLocaleString('ko-KR')]] as [string, string][]) : []),
     ['재고', p.soldOut ? '품절' : '판매 중'],
+    ['배송', '주문 다음 날 출발'],
   ]
   return (
     <ShopFrame current={p.categorySlug}>
@@ -165,13 +205,22 @@ export function ShopProduct({ p }: { p: Product }) {
         <a href={shopPath.list(p.categorySlug)}>{p.category}</a>
       </nav>
       <article className="shop-detail" data-code={p.code}>
-        <div className="shop-detail__thumb" data-cat={p.categorySlug} aria-hidden="true">
-          {p.category}
+        <div className="shop-detail__media">
+          <img src={p.image} alt={p.name} width={800} height={800} decoding="async" />
         </div>
         <div className="shop-detail__body">
+          <p className="shop-detail__cat">
+            <a href={shopPath.list(p.categorySlug)}>{p.category}</a>
+          </p>
           <h1 className="heading shop-detail__name">{p.name}</h1>
+          {p.rating !== undefined ? (
+            <p className="shop-detail__score">
+              <Stars value={p.rating} />
+              <span className="shop-detail__rating">{p.rating.toFixed(1)}</span>
+              <a href="#reviews">{`리뷰 ${reviews.length}개`}</a>
+            </p>
+          ) : null}
           <Price p={p} />
-          {p.soldOut ? <p className="shop-badge">품절</p> : null}
           {p.description ? <p className="shop-detail__desc">{p.description}</p> : null}
           <table className="shop-spec">
             <caption className="sr-only">상품 정보</caption>
@@ -184,13 +233,46 @@ export function ShopProduct({ p }: { p: Product }) {
               ))}
             </tbody>
           </table>
-          <p>
-            <a className="nc-btn" href={shopPath.list(p.categorySlug)}>
-              {p.category} 목록으로
-            </a>
-          </p>
+          <div className="shop-buy">
+            <button className="nc-btn" type="button" disabled>
+              장바구니
+            </button>
+            <button className="nc-btn nc-btn--primary" type="button" disabled>
+              {p.soldOut ? '품절' : '바로 구매'}
+            </button>
+          </div>
+          <p className="shop-buy__note muted">연습용 페이지라 주문할 수 없습니다.</p>
         </div>
       </article>
+      {reviews.length ? (
+        <section id="reviews" className="shop-reviews" aria-labelledby="reviews-title">
+          <div className="shop-reviews__head">
+            <h2 id="reviews-title" className="heading">
+              {`리뷰 ${reviews.length}`}
+            </h2>
+            {p.rating !== undefined ? (
+              <p className="shop-reviews__avg">
+                <strong>{p.rating.toFixed(1)}</strong>
+                <Stars value={p.rating} />
+              </p>
+            ) : null}
+          </div>
+          <ul className="shop-reviews__list">
+            {reviews.map((r, i) => (
+              <li key={i} className="shop-review" data-rating={r.rating}>
+                <div className="shop-review__head">
+                  <Stars value={r.rating} />
+                  <span className="shop-review__author">{r.author}</span>
+                  <time className="shop-review__date" dateTime={r.date}>
+                    {r.date}
+                  </time>
+                </div>
+                <p className="shop-review__body">{r.body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </ShopFrame>
   )
 }

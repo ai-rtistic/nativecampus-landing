@@ -3,11 +3,12 @@
  * 상품은 products.csv(실습 자료의 상품목록.csv와 같은 것) 한 파일. 모든 화면을 서버에서 HTML로 그려 두어 수집이 쉽고,
  * 검색에는 내보내지 않는다(noindex, sitemap 밖). robots.txt로 막지는 않는다 — 수집 실습이 되어야 하므로.
  */
+import { existsSync } from 'node:fs'
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { findRoute, ROUTES, UNLISTED } from '../../routes'
 import { robotsTxt } from '../../entry-server'
-import { CATEGORIES, PRODUCTS, SHOP, categoriesOf, loadProducts, paginate, parseCsv, searchProducts, shopPath } from './shop'
+import { CATEGORIES, PRODUCTS, REVIEWS, SHOP, attachReviews, categoriesOf, loadProducts, loadReviews, paginate, parseCsv, searchProducts, shopPath } from './shop'
 
 const CSV = '상품코드,상품명,카테고리,판매가,정가,평점,리뷰수,재고,설명\nA-1,"노트, 줄 없는",문구,"3,900",4500,4.5,12,30,얇은 노트\nA-2,머그,주방,9900,,,,품절,'
 
@@ -74,7 +75,33 @@ describe('분류·쪽·검색', () => {
   })
 })
 
+describe('리뷰', () => {
+  const R = '상품코드,작성자,별점,작성일,내용\nA-1,min**,5,2026-11-01,좋아요\nA-1,j***e,4,2026-11-20,"쓸 만해요, 다만 커요"'
+  it('리뷰 파일을 읽어 새 글부터', () => {
+    expect(loadReviews(R, ['A-1']).map((r) => r.author)).toEqual(['j***e', 'min**'])
+    expect(loadReviews(R, ['A-1'])[0]).toMatchObject({ code: 'A-1', rating: 4, date: '2026-11-20', body: '쓸 만해요, 다만 커요' })
+  })
+  it('없는 상품코드나 1~5 밖의 별점이면 빌드가 멈춘다', () => {
+    expect(() => loadReviews(R, ['B-1'])).toThrow(/A-1/)
+    expect(() => loadReviews('상품코드,작성자,별점,작성일,내용\nA-1,a,6,2026-11-01,x', ['A-1'])).toThrow(/별점/)
+  })
+  it('상품에 리뷰 수와 평균 별점(소수 한 자리)이 붙는다', () => {
+    const [a, b] = attachReviews(loadProducts(CSV), loadReviews(R, ['A-1']))
+    expect(a).toMatchObject({ rating: 4.5, reviews: 2 })
+    expect(b.reviews).toBeUndefined()
+  })
+})
+
 describe('지금 상품 목록', () => {
+  it('쇼핑몰 이름은 실습 데이터의 가상 회사 이름', () => {
+    expect(SHOP.name).toBe('보름살림')
+  })
+  it('상품마다 사진이 public에 있다', () => {
+    for (const p of PRODUCTS) expect(existsSync(`public${p.image}`), p.image).toBe(true)
+  })
+  it('상품마다 리뷰가 하나 이상', () => {
+    for (const p of PRODUCTS) expect(REVIEWS.some((r) => r.code === p.code), p.code).toBe(true)
+  })
   it('쪽 넘김 실습이 되게 전체 목록이 2~3쪽', () => {
     const { pages } = paginate(PRODUCTS, 1, SHOP.perPage)
     expect(pages).toBeGreaterThanOrEqual(2)
@@ -124,6 +151,23 @@ describe('페이지', () => {
     expect(h).toContain(p.price.toLocaleString('ko-KR'))
     expect(h).toContain(`href="${shopPath.list(p.categorySlug)}"`)
     expect(h.match(/<h1[\s>]/g)?.length).toBe(1)
+    expect(h).toContain(`src="${p.image}"`)
+  })
+  it('상세 페이지에 리뷰 — 작성자·날짜·내용과 리뷰 수', () => {
+    const p = PRODUCTS[0]
+    const mine = REVIEWS.filter((r) => r.code === p.code)
+    const h = html(shopPath.product(p.slug))
+    expect(h.match(/class="shop-review"/g)?.length).toBe(mine.length)
+    for (const r of mine) {
+      expect(h).toContain(r.author.replace(/&/g, '&amp;'))
+      expect(h).toContain(r.date)
+    }
+    expect(h).toContain(`리뷰 ${mine.length}`)
+  })
+  it('목록 카드에 사진과 리뷰 수', () => {
+    const h = html('/practice/shop')
+    expect(h).toMatch(/<img[^>]*src="\/practice\/products\/[a-z0-9-]+\.jpg"[^>]*alt="[^"]+"/)
+    expect(h).toContain('shop-card__reviews')
   })
   it('사이트 메뉴에 들어가지 않는다', () => {
     expect(html('/')).not.toContain('/practice')
