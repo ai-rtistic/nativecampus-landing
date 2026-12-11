@@ -85,6 +85,11 @@ describe('리뷰', () => {
     expect(() => loadReviews(R, ['B-1'])).toThrow(/A-1/)
     expect(() => loadReviews('상품코드,작성자,별점,작성일,내용\nA-1,a,6,2026-11-01,x', ['A-1'])).toThrow(/별점/)
   })
+  it('평균 별점은 소수 둘째 자리에서 반올림 — 4.35는 4.4 (소수 계산 오차로 4.3이 되지 않게)', () => {
+    const rows = Array.from({ length: 20 }, (_, i) => `A-1,u${i}**,${i < 7 ? 5 : 4},2026-11-01,x${i}`).join('\n')
+    const [a] = attachReviews(loadProducts(CSV), loadReviews(`상품코드,작성자,별점,작성일,내용\n${rows}`, ['A-1']))
+    expect(a.rating).toBe(4.4)
+  })
   it('상품에 리뷰 수와 평균 별점(소수 한 자리)이 붙는다', () => {
     const [a, b] = attachReviews(loadProducts(CSV), loadReviews(R, ['A-1']))
     expect(a).toMatchObject({ rating: 4.5, reviews: 2 })
