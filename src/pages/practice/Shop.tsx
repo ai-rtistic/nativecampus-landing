@@ -42,6 +42,9 @@ function ShopFrame({ current, q = '', children }: { current?: string; q?: string
           <a className="shop-logo" href={shopPath.list()}>
             {SHOP.name}
           </a>
+          <a className="shop-partner-link" href={`${SHOP.base}/partner`}>
+            파트너센터
+          </a>
           <form className="shop-search" action={shopPath.search} method="get" role="search">
             <label className="sr-only" htmlFor="shop-q">
               상품 검색
@@ -187,8 +190,14 @@ export function ShopList({ category, page }: { category?: string; page: number }
 }
 
 /** 상품 상세 — 사진, 별점·리뷰 수, 가격, 상품 정보 표, 주문 버튼(연습용이라 눌리지 않음), 리뷰 목록 */
-export function ShopProduct({ p }: { p: Product }) {
+export function ShopProduct({ p, reviewPage = 1 }: { p: Product; reviewPage?: number }) {
   const reviews = reviewsOf(p.code)
+  const shown = paginate(reviews, reviewPage, SHOP.reviewsPerPage)
+  // 리뷰 쪽 링크(#reviews)로 들어오면 리뷰 자리로 바로 내려간다 — 부드러운 스크롤 설정 때문에 처음 열 때 브라우저가 건너뛰는 경우가 있다
+  useEffect(() => {
+    if (location.hash === '#reviews') document.getElementById('reviews')?.scrollIntoView({ behavior: 'instant' as ScrollBehavior })
+  }, [])
+  const dist = [5, 4, 3, 2, 1].map((star) => ({ star, n: reviews.filter((r) => r.rating === star).length }))
   const rows: [string, string][] = [
     ['상품코드', p.code],
     ['카테고리', p.category],
@@ -257,8 +266,19 @@ export function ShopProduct({ p }: { p: Product }) {
               </p>
             ) : null}
           </div>
+          <ul className="shop-dist" aria-label="별점별 리뷰 수">
+            {dist.map((d) => (
+              <li key={d.star} className="shop-dist__row" data-star={d.star}>
+                <span className="shop-dist__label">{`${d.star}점`}</span>
+                <span className="shop-dist__bar" aria-hidden="true">
+                  <span style={{ width: `${reviews.length ? (d.n / reviews.length) * 100 : 0}%` }} />
+                </span>
+                <span className="shop-dist__count">{d.n}</span>
+              </li>
+            ))}
+          </ul>
           <ul className="shop-reviews__list">
-            {reviews.map((r, i) => (
+            {shown.items.map((r, i) => (
               <li key={i} className="shop-review" data-rating={r.rating}>
                 <div className="shop-review__head">
                   <Stars value={r.rating} />
@@ -271,6 +291,31 @@ export function ShopProduct({ p }: { p: Product }) {
               </li>
             ))}
           </ul>
+          {shown.pages > 1 ? (
+            <nav className="shop-pager" aria-label="리뷰 쪽 넘김">
+              {reviewPage > 1 ? (
+                <a className="shop-pager__step" href={shopPath.reviews(p.slug, reviewPage - 1)} rel="prev">
+                  이전
+                </a>
+              ) : null}
+              {Array.from({ length: shown.pages }, (_, i) => i + 1).map((n) =>
+                n === reviewPage ? (
+                  <span key={n} className="shop-pager__n" aria-current="page">
+                    {n}
+                  </span>
+                ) : (
+                  <a key={n} className="shop-pager__n" href={shopPath.reviews(p.slug, n)}>
+                    {n}
+                  </a>
+                ),
+              )}
+              {reviewPage < shown.pages ? (
+                <a className="shop-pager__step" href={shopPath.reviews(p.slug, reviewPage + 1)} rel="next">
+                  다음
+                </a>
+              ) : null}
+            </nav>
+          ) : null}
         </section>
       ) : null}
     </ShopFrame>

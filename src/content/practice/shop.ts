@@ -14,6 +14,8 @@ export const SHOP = {
   name: '보름살림',
   base: '/practice/shop',
   perPage: 12,
+  /** 상세 페이지 리뷰 한 쪽에 몇 개 — 2쪽부터는 /products/<slug>/reviews/<N> */
+  reviewsPerPage: 10,
 } as const
 
 export type Product = {
@@ -203,6 +205,8 @@ export function paginate<T>(items: T[], page: number, per: number): { items: T[]
 export const shopPath = {
   list: (category?: string, page = 1) => `${SHOP.base}${category ? `/category/${category}` : ''}${page > 1 ? `/page/${page}` : ''}`,
   product: (slug: string) => `${SHOP.base}/products/${slug}`,
+  /** 리뷰 쪽 — 1쪽은 상세 페이지 그 자체. 리뷰 자리(#reviews)로 바로 내려간다 */
+  reviews: (slug: string, page: number) => `${SHOP.base}/products/${slug}${page > 1 ? `/reviews/${page}` : ''}#reviews`,
   search: `${SHOP.base}/search`,
 }
 

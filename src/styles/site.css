@@ -1060,6 +1060,11 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 .shop-reviews__avg { display: flex; align-items: center; gap: 8px; }
 .shop-reviews__avg strong { font-size: 22px; font-weight: 650; }
 .shop-reviews__list { list-style: none; margin: 0; padding: 0; }
+.shop-dist { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-width: 360px; }
+.shop-dist__row { display: grid; grid-template-columns: 2.5em 1fr 2.5em; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted); }
+.shop-dist__bar { height: 6px; border-radius: var(--radius-pill); background: var(--surface-soft); overflow: hidden; }
+.shop-dist__bar span { display: block; height: 100%; background: #f2a900; }
+.shop-dist__count { text-align: right; }
 .shop-review { display: grid; gap: 6px; padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
 .shop-review__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 13px; color: var(--ink-muted); }
 .shop-review__author { color: var(--ink); font-weight: 600; }
@@ -1071,3 +1076,35 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 .shop-spec th { width: 7em; font-weight: 500; color: var(--ink-muted); }
 .shop-empty { color: var(--ink-muted); }
 .shop-foot { border-top: 1px solid var(--line); padding-block: var(--space-3); font-size: 14px; color: var(--ink-muted); }
+
+/* 보름살림 파트너센터 발주 등록 /practice/shop/partner (2026-12-11 유튜브 3편 입력 자동화) */
+.shop-partner-link { font-size: 13px; color: var(--ink-muted); text-decoration: none; order: 3; }
+.shop-partner-link:hover { color: var(--ink); text-decoration: underline; }
+.po-badge { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: var(--radius-pill); background: var(--ink); color: var(--surface); }
+.po-back { margin-left: auto; font-size: 14px; color: var(--ink-muted); }
+.po-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--layout-gutter); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); max-width: 860px; }
+@media (max-width: 640px) { .po-form { grid-template-columns: 1fr; padding: var(--space-3); } }
+.po-field { display: grid; gap: 6px; align-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
+.po-field--wide, .po-actions { grid-column: 1 / -1; }
+.po-field > label, .po-field legend { font-size: 14px; font-weight: 600; padding: 0; }
+.po-field select, .po-field input[type='number'], .po-field input[type='date'], .po-field textarea { font: inherit; font-size: 15px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); box-sizing: border-box; width: 100%; }
+.po-field textarea { resize: vertical; }
+.po-field select:disabled { background: var(--surface-soft); color: var(--ink-muted); }
+.po-field [aria-invalid='true'], .po-radios[aria-invalid='true'] { border-color: var(--signal-no); }
+.po-radios { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.po-radios legend { margin-bottom: 6px; }
+.po-radios .po-error { flex-basis: 100%; }
+.po-radio { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+.po-check { display: flex; align-items: center; gap: 8px; align-self: end; min-height: 44px; }
+.po-check label { font-weight: 500; }
+.po-error { color: var(--signal-no); font-size: 13px; font-weight: 500; }
+.po-actions { display: flex; justify-content: flex-end; }
+.po-actions .nc-btn { min-width: 140px; justify-content: center; }
+.po-toast { max-width: 860px; box-sizing: border-box; padding: 12px 16px; border-radius: var(--radius-md); background: var(--blue-soft); font-weight: 600; }
+.po-history { display: grid; gap: var(--space-2); padding-top: var(--space-3); }
+.po-history__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.po-table table { font-size: 14px; }
+.po-modal { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; background: rgba(11, 11, 12, .4); padding: var(--space-2); }
+.po-modal__box { background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-4); width: min(360px, 100%); box-sizing: border-box; display: grid; gap: var(--space-3); }
+.po-modal__box p { font-size: 18px; font-weight: 600; }
+.po-modal__actions { display: flex; justify-content: flex-end; gap: var(--space-1); }

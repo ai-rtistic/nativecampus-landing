@@ -24,7 +24,9 @@ import { POSTS, type Post } from './content/blog'
 import { BlogList, blogListCopy } from './pages/BlogList'
 import { BlogPost } from './pages/BlogPost'
 import { ShopList, ShopProduct, ShopSearch } from './pages/practice/Shop'
-import { CATEGORIES, PRODUCTS, SHOP, paginate, shopPath } from './content/practice/shop'
+import { Partner } from './pages/practice/Partner'
+import { PARTNER_PATH } from './content/practice/partner'
+import { CATEGORIES, PRODUCTS, SHOP, paginate, reviewsOf, shopPath } from './content/practice/shop'
 
 export type Route = HeadInfo & {
   render: () => ReactElement
@@ -264,8 +266,19 @@ const listRoutes = (category?: string, name = '전체 상품') => {
 export const SHOP_ROUTES: Route[] = [
   ...listRoutes(),
   ...CATEGORIES.flatMap((c) => listRoutes(c.slug, c.name)),
-  ...PRODUCTS.map((p) => shopRoute(shopPath.product(p.slug), p.name, () => <ShopProduct p={p} />)),
+  ...PRODUCTS.flatMap((p) => {
+    const { pages } = paginate(reviewsOf(p.code), 1, SHOP.reviewsPerPage)
+    return [
+      shopRoute(shopPath.product(p.slug), p.name, () => <ShopProduct p={p} />),
+      ...Array.from({ length: pages - 1 }, (_, i) => shopRoute(`${shopPath.product(p.slug)}/reviews/${i + 2}`, `${p.name} 리뷰 ${i + 2}쪽`, () => <ShopProduct p={p} reviewPage={i + 2} />)),
+    ]
+  }),
   shopRoute(shopPath.search, '상품 검색', () => <ShopSearch />),
+  {
+    ...shopRoute(PARTNER_PATH, '', () => <Partner />),
+    title: `발주 등록 | ${SHOP.name} 파트너센터 (입력 자동화 연습용 가상 화면)`,
+    description: `${SHOP.name} 파트너센터는 네이티브캠퍼스 유튜브 입력 자동화 실습용 가상 화면입니다. 입력한 내용은 브라우저에만 저장됩니다.`,
+  },
 ]
 
 /** 검색에 내보내지 않지만 프리렌더하는 페이지 — 404는 따로 dist/404.html로 쓴다 */

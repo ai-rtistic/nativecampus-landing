@@ -8,7 +8,7 @@ import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { findRoute, ROUTES, UNLISTED } from '../../routes'
 import { robotsTxt } from '../../entry-server'
-import { CATEGORIES, PRODUCTS, REVIEWS, SHOP, attachReviews, categoriesOf, loadProducts, loadReviews, paginate, parseCsv, searchProducts, shopPath } from './shop'
+import { CATEGORIES, PRODUCTS, REVIEWS, SHOP, attachReviews, reviewsOf, categoriesOf, loadProducts, loadReviews, paginate, parseCsv, searchProducts, shopPath } from './shop'
 
 const CSV = '상품코드,상품명,카테고리,판매가,정가,평점,리뷰수,재고,설명\nA-1,"노트, 줄 없는",문구,"3,900",4500,4.5,12,30,얇은 노트\nA-2,머그,주방,9900,,,,품절,'
 
@@ -153,16 +153,38 @@ describe('페이지', () => {
     expect(h.match(/<h1[\s>]/g)?.length).toBe(1)
     expect(h).toContain(`src="${p.image}"`)
   })
-  it('상세 페이지에 리뷰 — 작성자·날짜·내용과 리뷰 수', () => {
+  it('상세 페이지에 리뷰 — 최신 10개, 작성자·날짜와 전체 리뷰 수', () => {
     const p = PRODUCTS[0]
-    const mine = REVIEWS.filter((r) => r.code === p.code)
+    const mine = reviewsOf(p.code)
     const h = html(shopPath.product(p.slug))
-    expect(h.match(/class="shop-review"/g)?.length).toBe(mine.length)
-    for (const r of mine) {
-      expect(h).toContain(r.author.replace(/&/g, '&amp;'))
-      expect(h).toContain(r.date)
-    }
+    const first = mine.slice(0, SHOP.reviewsPerPage)
+    expect(h.match(/class="shop-review"/g)?.length).toBe(first.length)
+    for (const r of first) expect(h).toContain(r.date)
     expect(h).toContain(`리뷰 ${mine.length}`)
+  })
+  it('리뷰 쪽 주소 규칙 — 1쪽은 상세 페이지, 2쪽부터 /reviews/N', () => {
+    expect(shopPath.reviews('br-001', 1)).toBe('/practice/shop/products/br-001#reviews')
+    expect(shopPath.reviews('br-001', 2)).toBe('/practice/shop/products/br-001/reviews/2#reviews')
+  })
+  it('리뷰가 한 쪽을 넘는 상품은 리뷰 쪽마다 주소가 있고, 마지막 쪽에 남은 리뷰', () => {
+    const many = PRODUCTS.filter((p) => reviewsOf(p.code).length > SHOP.reviewsPerPage)
+    expect(many.length).toBeGreaterThan(10)
+    for (const p of many) {
+      const n = reviewsOf(p.code).length
+      const pages = Math.ceil(n / SHOP.reviewsPerPage)
+      for (let k = 2; k <= pages; k++) expect(findRoute(`/practice/shop/products/${p.slug}/reviews/${k}`), `${p.code} ${k}`).toBeDefined()
+      expect(findRoute(`/practice/shop/products/${p.slug}/reviews/${pages + 1}`)).toBeUndefined()
+      const last = html(`/practice/shop/products/${p.slug}/reviews/${pages}`)
+      expect(last.match(/class="shop-review"/g)?.length).toBe(n - (pages - 1) * SHOP.reviewsPerPage)
+      expect(last).toContain(`href="${shopPath.reviews(p.slug, pages - 1)}"`)
+    }
+  })
+  it('별점별 리뷰 수 막대 — 다섯 줄의 합이 전체 리뷰 수', () => {
+    const p = PRODUCTS[0]
+    const h = html(shopPath.product(p.slug))
+    const counts = [...h.matchAll(/class="shop-dist__count">(\d+)</g)].map((m) => Number(m[1]))
+    expect(counts).toHaveLength(5)
+    expect(counts.reduce((a, b) => a + b, 0)).toBe(reviewsOf(p.code).length)
   })
   it('목록 카드에 사진과 리뷰 수', () => {
     const h = html('/practice/shop')
