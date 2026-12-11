@@ -52,9 +52,27 @@ export function readSizes(dir) {
   return out
 }
 
+/** dir(public/downloads) 아래 파일마다 { '/downloads/<파일>': 바이트 수 } — 블로그 글의 내려받기 버튼이 크기를 보여 준다 (2026-12-11) */
+export function readFileSizes(dir) {
+  const out = {}
+  if (!existsSync(dir)) return out
+  for (const f of readdirSync(dir).sort()) {
+    if (f.startsWith('.')) continue
+    const st = statSync(join(dir, f))
+    if (st.isFile()) out[`/downloads/${f}`] = st.size
+  }
+  return out
+}
+
+const writeTable = (file, table) => {
+  const lines = Object.entries(table).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`)
+  writeFileSync(file, lines.length ? `{\n${lines.join(',\n')}\n}\n` : '{}\n')
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const sizes = readSizes('public/blog')
-  const lines = Object.entries(sizes).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`)
-  writeFileSync('src/content/blog/image-sizes.gen.json', lines.length ? `{\n${lines.join(',\n')}\n}\n` : '{}\n')
-  console.log(`blog image sizes: ${Object.keys(sizes).length}`)
+  writeTable('src/content/blog/image-sizes.gen.json', sizes)
+  const files = readFileSizes('public/downloads')
+  writeTable('src/content/blog/file-sizes.gen.json', files)
+  console.log(`blog image sizes: ${Object.keys(sizes).length}, download files: ${Object.keys(files).length}`)
 }

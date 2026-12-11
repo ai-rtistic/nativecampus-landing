@@ -736,6 +736,11 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 .post__quote p { font-size: 17px; font-weight: 400; line-height: 1.7; }
 .post__quote p:first-child:has(> strong:only-child) { font-size: 15px; color: var(--native-blue); }
 .post__hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-4) 0; }
+/* 내려받기 — 파일 이름·크기와 버튼 한 줄 (2026-12-11 유튜브 실습 자료) */
+.post__file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface-soft); }
+.post__file-meta { display: grid; gap: 2px; min-width: 0; }
+.post__file-name { font-weight: 600; overflow-wrap: anywhere; }
+.post__file-size { font-size: 14px; }
 .post-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space-3); }
 .post-card { height: 100%; box-sizing: border-box; display: grid; gap: 10px; align-content: start; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); text-decoration: none; transition: transform .2s ease; }
 .post-card:hover { transform: translateY(-2px); }
@@ -986,3 +991,53 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 .price-table td b { font-weight: 650; }
 .price-wrap { overflow-x: auto; }
 @media (max-width: 720px) { .price-table .hide-sm { display: none; } }
+
+/* 크롤링 연습용 가상 쇼핑몰 /practice/shop (2026-12-11 유튜브 3편) — 사이트 톤 그대로, 쇼핑몰 머리·카드 */
+.shop { min-height: 100svh; display: flex; flex-direction: column; }
+.shop-notice { background: var(--blue-soft); color: var(--ink); font-size: 14px; line-height: 1.5; text-align: center; padding: 10px max(5vw, var(--layout-margin)); }
+.shop-head { border-bottom: 1px solid var(--line); background: var(--surface); }
+.shop-head__in { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding-block: var(--space-2); }
+.shop-logo { font-size: 22px; font-weight: 650; letter-spacing: -.02em; text-decoration: none; }
+.shop-search { display: flex; gap: var(--space-1); flex: 1 1 320px; max-width: 560px; margin-left: auto; }
+.shop-search__input { flex: 1; min-width: 0; font: inherit; font-size: 15px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--surface-soft); color: var(--ink); }
+.shop-search__input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; background: var(--surface); }
+.shop-tabs { display: flex; gap: 4px; overflow-x: auto; padding-bottom: var(--space-1); }
+.shop-tab { flex: none; text-decoration: none; font-size: 15px; padding: 8px 14px; border-radius: var(--radius-pill); color: var(--ink-muted); }
+.shop-tab:hover { color: var(--ink); }
+.shop-tab[aria-current] { background: var(--ink); color: var(--surface); }
+.shop-main { flex: 1; padding-block: var(--space-4) var(--space-8); display: grid; gap: var(--space-3); align-content: start; }
+.shop-title { display: grid; gap: 4px; }
+.shop-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: var(--space-3) var(--layout-gutter); }
+@media (max-width: 520px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) var(--space-2); } .shop-card__name { font-size: 15px; } }
+.shop-card { display: grid; gap: 6px; align-content: start; }
+.shop-card__link { display: grid; gap: 10px; text-decoration: none; }
+.shop-card__link:hover .shop-card__name { text-decoration: underline; }
+.shop-card__thumb, .shop-detail__thumb { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--radius-md); background: var(--surface-soft); color: var(--ink-muted); font-size: 15px; font-weight: 600; }
+.shop-card__thumb[data-cat='stationery'], .shop-detail__thumb[data-cat='stationery'] { background: #eef1ff; }
+.shop-card__thumb[data-cat='kitchen'], .shop-detail__thumb[data-cat='kitchen'] { background: #f3f0ea; }
+.shop-card__thumb[data-cat='digital'], .shop-detail__thumb[data-cat='digital'] { background: #e9edf2; }
+.shop-card__thumb[data-cat='living'], .shop-detail__thumb[data-cat='living'] { background: #edf3ee; }
+.shop-card__thumb[data-cat='snack'], .shop-detail__thumb[data-cat='snack'] { background: #f6efe6; }
+.shop-card__name { font-size: 16px; font-weight: 500; line-height: 1.4; }
+.shop-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.shop-price__now { font-size: 17px; font-weight: 650; }
+.shop-price__list { font-size: 14px; color: var(--ink-muted); }
+.shop-price__off { font-size: 14px; font-weight: 600; color: var(--native-blue); }
+.shop-card__meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; color: var(--ink-muted); }
+.shop-badge { display: inline-block; width: fit-content; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--ink); color: var(--surface); }
+.shop-pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; padding-top: var(--space-3); }
+.shop-pager a, .shop-pager span { min-width: 40px; min-height: 40px; display: inline-grid; place-items: center; padding: 0 12px; border-radius: var(--radius-pill); text-decoration: none; font-size: 15px; }
+.shop-pager a { border: 1px solid var(--line); }
+.shop-pager a:hover { border-color: var(--ink-muted); }
+.shop-pager [aria-current] { background: var(--ink); color: var(--surface); }
+.shop-detail { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-4); align-items: start; }
+@media (max-width: 760px) { .shop-detail { grid-template-columns: 1fr; } }
+.shop-detail__thumb { font-size: 18px; }
+.shop-detail__body { display: grid; gap: var(--space-2); }
+.shop-detail__body .shop-price__now { font-size: 24px; }
+.shop-detail__desc { font-size: 17px; line-height: 1.7; }
+.shop-spec { border-collapse: collapse; width: 100%; font-size: 15px; }
+.shop-spec th, .shop-spec td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.shop-spec th { width: 7em; font-weight: 500; color: var(--ink-muted); }
+.shop-empty { color: var(--ink-muted); }
+.shop-foot { border-top: 1px solid var(--line); padding-block: var(--space-3); font-size: 14px; color: var(--ink-muted); }

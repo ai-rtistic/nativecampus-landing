@@ -1,0 +1,131 @@
+/**
+ * 크롤링 연습용 가상 쇼핑몰 (2026-12-11, 유튜브 3편 실습 3) — /practice/shop.
+ * 상품은 products.csv(실습 자료의 상품목록.csv와 같은 것) 한 파일. 모든 화면을 서버에서 HTML로 그려 두어 수집이 쉽고,
+ * 검색에는 내보내지 않는다(noindex, sitemap 밖). robots.txt로 막지는 않는다 — 수집 실습이 되어야 하므로.
+ */
+import { renderToString } from 'react-dom/server'
+import { describe, expect, it } from 'vitest'
+import { findRoute, ROUTES, UNLISTED } from '../../routes'
+import { robotsTxt } from '../../entry-server'
+import { CATEGORIES, PRODUCTS, SHOP, categoriesOf, loadProducts, paginate, parseCsv, searchProducts, shopPath } from './shop'
+
+const CSV = '상품코드,상품명,카테고리,판매가,정가,평점,리뷰수,재고,설명\nA-1,"노트, 줄 없는",문구,"3,900",4500,4.5,12,30,얇은 노트\nA-2,머그,주방,9900,,,,품절,'
+
+describe('CSV 읽기', () => {
+  it('따옴표 안의 쉼표와 줄 끝 빈칸을 그대로 읽는다', () => {
+    expect(parseCsv('a,"b, c",d\r\n1,,"x ""y"""\n')).toEqual([
+      ['a', 'b, c', 'd'],
+      ['1', '', 'x "y"'],
+    ])
+  })
+  it('엑셀이 붙이는 BOM을 뗀다', () => {
+    expect(parseCsv('﻿상품명\n가')[0]).toEqual(['상품명'])
+  })
+  it('머리줄 이름으로 칸을 찾는다 — 가격의 쉼표, 빈 정가, 품절', () => {
+    const [a, b] = loadProducts(CSV)
+    expect(a).toMatchObject({ code: 'A-1', slug: 'a-1', name: '노트, 줄 없는', category: '문구', price: 3900, listPrice: 4500, discount: 13, rating: 4.5, reviews: 12, soldOut: false, description: '얇은 노트' })
+    expect(b).toMatchObject({ code: 'A-2', name: '머그', price: 9900, soldOut: true })
+    expect(b.listPrice).toBeUndefined()
+    expect(b.discount).toBeUndefined()
+  })
+  it('가격 칸 이름이 가격·단가여도 읽는다', () => {
+    expect(loadProducts('상품명,카테고리,단가\n가,문구,1000')[0].price).toBe(1000)
+  })
+  it('상품코드가 없으면 순서대로 만든다', () => {
+    expect(loadProducts('상품명,카테고리,가격\n가,문구,1000\n나,문구,2000').map((p) => p.code)).toEqual(['P-1001', 'P-1002'])
+  })
+  it('꼭 있어야 할 칸이 없거나 가격이 숫자가 아니면 빌드가 멈춘다', () => {
+    expect(() => loadProducts('상품명,가격\n가,1000')).toThrow(/카테고리/)
+    expect(() => loadProducts('상품명,카테고리,가격\n가,문구,천원')).toThrow(/가격/)
+  })
+  it('상품코드가 겹치면 빌드가 멈춘다 — 상세 페이지 주소가 겹친다', () => {
+    expect(() => loadProducts('상품코드,상품명,카테고리,가격\nX,가,문구,1\nX,나,문구,2')).toThrow(/X/)
+  })
+})
+
+describe('분류·쪽·검색', () => {
+  it('카테고리는 처음 나온 순서, 알려진 이름은 영문 주소, 모르는 이름은 cat-N', () => {
+    const ps = loadProducts('상품명,카테고리,가격\n가,주방,1\n나,문구,1\n다,주방,1\n라,여행,1')
+    expect(categoriesOf(ps)).toEqual([
+      { name: '주방', slug: 'kitchen', count: 2 },
+      { name: '문구', slug: 'stationery', count: 1 },
+      { name: '여행', slug: 'cat-3', count: 1 },
+    ])
+  })
+  it('한 쪽에 정해진 수만큼, 쪽 수는 올림', () => {
+    const xs = Array.from({ length: 25 }, (_, i) => i)
+    expect(paginate(xs, 1, 12)).toEqual({ items: xs.slice(0, 12), page: 1, pages: 3 })
+    expect(paginate(xs, 3, 12).items).toEqual([24])
+    expect(paginate([], 1, 12).pages).toBe(1)
+  })
+  it('주소 규칙', () => {
+    expect(shopPath.list()).toBe('/practice/shop')
+    expect(shopPath.list(undefined, 2)).toBe('/practice/shop/page/2')
+    expect(shopPath.list('kitchen')).toBe('/practice/shop/category/kitchen')
+    expect(shopPath.list('kitchen', 2)).toBe('/practice/shop/category/kitchen/page/2')
+    expect(shopPath.product('a-1')).toBe('/practice/shop/products/a-1')
+  })
+  it('검색은 상품명·카테고리·설명·코드에서, 대소문자와 앞뒤 빈칸 무시. 빈 검색어는 결과 없음', () => {
+    const ps = loadProducts(CSV)
+    expect(searchProducts(ps, ' 노트 ').map((p) => p.code)).toEqual(['A-1'])
+    expect(searchProducts(ps, '주방').map((p) => p.code)).toEqual(['A-2'])
+    expect(searchProducts(ps, 'a-2').map((p) => p.code)).toEqual(['A-2'])
+    expect(searchProducts(ps, '  ')).toEqual([])
+  })
+})
+
+describe('지금 상품 목록', () => {
+  it('쪽 넘김 실습이 되게 전체 목록이 2~3쪽', () => {
+    const { pages } = paginate(PRODUCTS, 1, SHOP.perPage)
+    expect(pages).toBeGreaterThanOrEqual(2)
+    expect(pages).toBeLessThanOrEqual(3)
+  })
+  it('카테고리 탭이 셋 이상', () => {
+    expect(CATEGORIES.length).toBeGreaterThanOrEqual(3)
+  })
+})
+
+describe('페이지', () => {
+  const html = (path: string) => renderToString(findRoute(path)!.render())
+
+  it('목록·쪽·카테고리·상품·검색 주소가 모두 있다', () => {
+    const { pages } = paginate(PRODUCTS, 1, SHOP.perPage)
+    expect(findRoute('/practice/shop')).toBeDefined()
+    for (let n = 2; n <= pages; n++) expect(findRoute(`/practice/shop/page/${n}`), `page ${n}`).toBeDefined()
+    expect(findRoute(`/practice/shop/page/${pages + 1}`)).toBeUndefined()
+    for (const c of CATEGORIES) expect(findRoute(shopPath.list(c.slug)), c.name).toBeDefined()
+    for (const p of PRODUCTS) expect(findRoute(shopPath.product(p.slug)), p.code).toBeDefined()
+    expect(findRoute('/practice/shop/search')).toBeDefined()
+  })
+  it('모두 noindex이고 검색용 목록(sitemap·rss·llms.txt의 재료) 밖', () => {
+    const shop = UNLISTED.filter((r) => r.path.startsWith('/practice/'))
+    expect(shop.length).toBeGreaterThan(PRODUCTS.length)
+    for (const r of shop) expect(r.noindex, r.path).toBe(true)
+    expect(ROUTES.some((r) => r.path.startsWith('/practice'))).toBe(false)
+  })
+  it('robots.txt로 막지 않는다 — 수집 실습 대상', () => {
+    expect(robotsTxt()).not.toContain('/practice')
+  })
+  it('맨 위에 연습용 안내, 검색창, 카테고리 탭, 상품 카드, 다음 쪽', () => {
+    const h = html('/practice/shop')
+    expect(h).toContain('크롤링 연습용 가상 쇼핑몰입니다')
+    expect(h).toMatch(/<form[^>]*action="\/practice\/shop\/search"[^>]*method="get"/)
+    expect(h).toMatch(/<input[^>]*name="q"/)
+    for (const c of CATEGORIES) expect(h).toContain(`href="${shopPath.list(c.slug)}"`)
+    expect(h.match(/class="shop-card"/g)?.length).toBe(SHOP.perPage)
+    expect(h).toContain('href="/practice/shop/page/2"')
+    expect(h).toContain(PRODUCTS[0].name.replace(/&/g, '&amp;'))
+  })
+  it('상세 페이지 — 이름·코드·가격·카테고리', () => {
+    const p = PRODUCTS[0]
+    const h = html(shopPath.product(p.slug))
+    expect(h).toContain('크롤링 연습용 가상 쇼핑몰입니다')
+    expect(h).toContain(p.code)
+    expect(h).toContain(p.price.toLocaleString('ko-KR'))
+    expect(h).toContain(`href="${shopPath.list(p.categorySlug)}"`)
+    expect(h.match(/<h1[\s>]/g)?.length).toBe(1)
+  })
+  it('사이트 메뉴에 들어가지 않는다', () => {
+    expect(html('/')).not.toContain('/practice')
+  })
+})

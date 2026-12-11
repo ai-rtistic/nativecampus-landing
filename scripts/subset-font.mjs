@@ -15,11 +15,14 @@ const SOURCE_FONT = 'assets/fonts/PretendardVariable.woff2' // 원본 — 배포
 /** 블로그 글(마크다운) — 화면 글자라 함께 본다 (2026-12-09) */
 const BLOG_POST = /content[\\/]blog[\\/]posts[\\/][^\\/]+\.md$/
 
+/** 연습 쇼핑몰 상품 목록(CSV) — 상품 이름·설명이 화면에 나온다 (2026-12-11) */
+const PRACTICE_DATA = /content[\\/]practice[\\/][^\\/]+\.csv$/
+
 /** 화면에 나오는 글자가 들어 있는 파일 (테스트 파일 제외). CSS도 본다 */
 const walk = (dir, skip) =>
   readdirSync(dir, { recursive: true })
     .map((f) => join(dir, String(f)))
-    .filter((f) => (/\.(ts|tsx|css)$/.test(f) || BLOG_POST.test(f)) && !/\.test\.tsx?$/.test(f) && !f.endsWith(skip))
+    .filter((f) => (/\.(ts|tsx|css)$/.test(f) || BLOG_POST.test(f) || PRACTICE_DATA.test(f)) && !/\.test\.tsx?$/.test(f) && !f.endsWith(skip))
 
 /** "Pretendard"는 Reserved Font Name이라 파생물의 사용자 노출 이름으로 못 쓴다 — 새 이름 */
 const target = {

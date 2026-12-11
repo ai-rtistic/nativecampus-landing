@@ -15,6 +15,8 @@ export type Block =
   | { t: 'img'; src: string; alt: string; caption?: string; width?: number; height?: number }
   | { t: 'table'; head: Inline[][]; rows: Inline[][][] }
   | { t: 'hr' }
+  /** 내려받기 — label은 버튼 글, name은 받을 때 파일 이름, bytes는 크기(글을 읽을 때 붙는다) */
+  | { t: 'file'; label: string; src: string; name: string; bytes?: number }
 
 export type Meta = Record<string, string | string[]>
 
@@ -71,13 +73,19 @@ const cells = (line: string) =>
 /** 설명(캡션)은 첫 " 부터 줄 끝 ") 앞까지 — 설명 안의 큰따옴표도 받는다 */
 const IMG = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"(.*)")?\)$/
 const LIST = /^(?:[-*]|\d+\.)\s+/
+/** 내려받기 — @[버튼 글](파일 "받을 때 이름"). 한 줄에 하나 */
+const FILE = /^@\[([^\]]+)\]\(([^)\s]+)(?:\s+"(.*)")?\)$/
+
+/** 파일 크기 → 짧은 표기. 2400000 → '2.4MB' */
+export const formatBytes = (n: number) =>
+  n < 1000 ? `${n}B` : n < 1_000_000 ? `${Math.round(n / 1000)}KB` : n < 10_000_000 ? `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '')}MB` : `${Math.round(n / 1_000_000)}MB`
 
 export function parseMarkdown(src: string): Block[] {
   const lines = src.replace(/\r\n/g, '\n').split('\n')
   const blocks: Block[] = []
   const seen = new Map<string, number>()
   let i = 0
-  const startsBlock = (l: string) => /^(#{1,3}\s|>|```|\||!\[|---\s*$)/.test(l) || LIST.test(l)
+  const startsBlock = (l: string) => /^(#{1,3}\s|>|```|\||!\[|---\s*$)/.test(l) || LIST.test(l) || FILE.test(l)
 
   while (i < lines.length) {
     const line = lines[i]
@@ -119,6 +127,12 @@ export function parseMarkdown(src: string): Block[] {
     const img = tl.match(IMG)
     if (img) {
       blocks.push({ t: 'img', alt: img[1], src: img[2], ...(img[3] ? { caption: img[3] } : {}) })
+      i++
+      continue
+    }
+    const file = tl.match(FILE)
+    if (file) {
+      blocks.push({ t: 'file', label: file[1], src: file[2], name: file[3] || file[2].split('/').pop()! })
       i++
       continue
     }

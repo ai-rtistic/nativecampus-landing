@@ -5,6 +5,10 @@
  */
 import { parseFrontmatter, parseMarkdown, plain, type Block } from '../../lib/markdown'
 import imageSizes from './image-sizes.gen.json'
+import fileSizes from './file-sizes.gen.json'
+
+/** 내려받을 파일 주소 → 바이트 수 — npm run build가 public/downloads에서 만든다 */
+export type FileSizes = Record<string, number>
 
 /** 그림 주소 → [가로, 세로] — npm run build가 public/blog에서 만든다(scripts/blog-image-sizes.mjs) */
 export type ImageSizes = Record<string, number[]>
@@ -34,6 +38,9 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/
 /** 그림 주소 — 파일 이름만 적으면 public/blog/<주소>/ 아래 */
 const imgSrc = (slug: string, src: string) => (/^(https?:)?\/\//.test(src) || src.startsWith('/') ? src : `/blog/${slug}/${src.replace(/^\.\//, '')}`)
 
+/** 내려받을 파일 주소 — 파일 이름만 적으면 public/downloads/ 아래 */
+const fileSrc = (src: string) => (/^(https?:)?\/\//.test(src) || src.startsWith('/') ? src : `/downloads/${src.replace(/^\.\//, '')}`)
+
 function faqOf(blocks: Block[]): Post['faq'] {
   const start = blocks.findIndex((b) => b.t === 'h2' && plain(b.text) === FAQ_HEADING)
   if (start < 0) return []
@@ -50,7 +57,7 @@ function faqOf(blocks: Block[]): Post['faq'] {
   return faq.filter((f) => f.a)
 }
 
-export function loadPosts(files: Record<string, string>, sizes: ImageSizes = {}): Post[] {
+export function loadPosts(files: Record<string, string>, sizes: ImageSizes = {}, fileSizes: FileSizes = {}): Post[] {
   return Object.entries(files)
     .map(([file, raw]) => {
       const slug = file.split('/').pop()!.replace(/\.md$/, '')
@@ -66,6 +73,13 @@ export function loadPosts(files: Record<string, string>, sizes: ImageSizes = {})
       if (!date || !DATE.test(date)) throw new Error(`${name}: 머리말 date는 YYYY-MM-DD로 적습니다`)
       const tags = Array.isArray(meta.tags) ? meta.tags : meta.tags ? [meta.tags] : []
       const blocks = parseMarkdown(body).map((b) => {
+        if (b.t === 'file') {
+          const src = fileSrc(b.src)
+          if (/^(https?:)?\/\//.test(src)) return { ...b, src }
+          const bytes = fileSizes[src]
+          if (bytes === undefined) throw new Error(`${name}: 내려받을 파일 ${src}이 없습니다 — public/downloads/에 넣고 npm run build를 다시 돌립니다`)
+          return { ...b, src, bytes }
+        }
         if (b.t !== 'img') return b
         const src = imgSrc(slug, b.src)
         const wh = sizes[src]
@@ -87,7 +101,7 @@ export function loadPosts(files: Record<string, string>, sizes: ImageSizes = {})
     .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
 }
 
-export const POSTS: Post[] = loadPosts(import.meta.glob('./posts/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>, imageSizes)
+export const POSTS: Post[] = loadPosts(import.meta.glob('./posts/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>, imageSizes, fileSizes)
 
 export const findPost = (slug: string) => POSTS.find((p) => p.slug === slug)
 

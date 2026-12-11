@@ -23,6 +23,8 @@ import { CASES } from './content/cases'
 import { POSTS, type Post } from './content/blog'
 import { BlogList, blogListCopy } from './pages/BlogList'
 import { BlogPost } from './pages/BlogPost'
+import { ShopList, ShopProduct, ShopSearch } from './pages/practice/Shop'
+import { CATEGORIES, PRODUCTS, SHOP, paginate, shopPath } from './content/practice/shop'
 
 export type Route = HeadInfo & {
   render: () => ReactElement
@@ -241,8 +243,33 @@ export const THANKS: Route = {
   render: () => <Thanks />,
 }
 
+/**
+ * 크롤링 연습용 가상 쇼핑몰 (2026-12-11, 유튜브 3편 실습 3) — 목록·카테고리·쪽·상세·검색을 모두 프리렌더한다.
+ * noindex에 ROUTES 밖이라 sitemap·rss·llms.txt·IndexNow에서 빠진다. robots.txt로는 막지 않는다(수집 실습 대상)
+ */
+const shopRoute = (path: string, title: string, render: () => ReactElement): Route => ({
+  path,
+  title: `${title} | ${SHOP.name} (크롤링 연습용 가상 쇼핑몰)`,
+  description: `${SHOP.name}은 네이티브캠퍼스 유튜브 수집 실습용 가상 쇼핑몰입니다. 상품과 가격은 모두 가상입니다.`,
+  jsonLd: [],
+  sources: [],
+  noindex: true,
+  render,
+})
+const listRoutes = (category?: string, name = '전체 상품') => {
+  const n = category ? PRODUCTS.filter((p) => p.categorySlug === category).length : PRODUCTS.length
+  const { pages } = paginate(Array.from({ length: n }), 1, SHOP.perPage)
+  return Array.from({ length: pages }, (_, i) => shopRoute(shopPath.list(category, i + 1), i ? `${name} ${i + 1}쪽` : name, () => <ShopList category={category} page={i + 1} />))
+}
+export const SHOP_ROUTES: Route[] = [
+  ...listRoutes(),
+  ...CATEGORIES.flatMap((c) => listRoutes(c.slug, c.name)),
+  ...PRODUCTS.map((p) => shopRoute(shopPath.product(p.slug), p.name, () => <ShopProduct p={p} />)),
+  shopRoute(shopPath.search, '상품 검색', () => <ShopSearch />),
+]
+
 /** 검색에 내보내지 않지만 프리렌더하는 페이지 — 404는 따로 dist/404.html로 쓴다 */
-export const UNLISTED: Route[] = [THANKS]
+export const UNLISTED: Route[] = [THANKS, ...SHOP_ROUTES]
 
 /** 주소 → 페이지. 끝 슬래시와 .html(정적 호스팅이 붙이는 경우)은 떼고 찾는다 */
 export const findRoute = (path: string): Route | undefined => {
