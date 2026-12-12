@@ -17,13 +17,14 @@ declare global {
   }
 }
 
-function loadAnalytics() {
+function loadAnalytics(auto = true) {
   if (!import.meta.env.PROD || document.querySelector('script[data-va]')) return
   window.va = window.va || ((...args: unknown[]) => { (window.vaq = window.vaq || []).push(args) })
   const s = document.createElement('script')
   s.defer = true
   s.src = '/_vercel/insights/script.js'
   s.dataset.va = ''
+  if (!auto) s.dataset.disableAutoTrack = '1' // 페이지가 열려도 저절로 세지 않고, 부를 때만 센다
   document.head.appendChild(s)
 }
 
@@ -59,6 +60,35 @@ export function startVisitTracking() {
   if (typeof window === 'undefined') return
   loadAnalytics()
   recordFirstVisit()
+}
+
+/** 실습 페이지 주소 → 세는 이름. 상품·리뷰·쪽마다 주소가 달라 쇼핑몰과 파트너센터 둘로만 묶는다 */
+export function practiceArea(pathname: string): string {
+  return /^\/practice\/shop\/partner(\/|$)/.test(pathname) ? '/practice/shop/partner' : '/practice/shop'
+}
+
+/**
+ * 연습 쇼핑몰·파트너센터 방문 (2026-12-13) — 유튜브 3편 실습을 몇 명이 여는지 본다.
+ * 수집 실습은 한 사람이 수십 쪽을 열므로 탭 하나에서 쇼핑몰 한 번, 파트너센터 한 번만 센다(Vercel 월 집계 한도).
+ * 셀레늄·플레이라이트로 만든 수집 프로그램은 Vercel 스크립트가 알아서 거른다(navigator.webdriver).
+ */
+export function startPracticeTracking() {
+  if (typeof window === 'undefined') return
+  const area = practiceArea(location.pathname)
+  const key = `nativecampus:practice:${area}`
+  try {
+    if (sessionStorage.getItem(key)) return
+    sessionStorage.setItem(key, '1')
+  } catch {
+    return // 저장소가 막힌 브라우저는 쪽마다 세게 되므로 아예 세지 않는다
+  }
+  loadAnalytics(false)
+  window.va?.('pageview', { path: area })
+}
+
+/** 블로그 내려받기 버튼 — 파일 주소를 본 페이지처럼 센다(Vercel 무료 요금제는 맞춤 이벤트를 못 쓴다) */
+export function trackDownload(src: string) {
+  if (typeof window !== 'undefined') window.va?.('pageview', { path: src })
 }
 
 /** 도메인 → 사람이 읽는 이름 (모르는 곳은 도메인 그대로) */

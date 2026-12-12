@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { sourceName, visitSourceLine } from './visit'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { practiceArea, sourceName, startPracticeTracking, trackDownload, visitSourceLine } from './visit'
 
 describe('sourceName — 문의 출처 이름', () => {
   it('검색 엔진과 주요 유입처를 읽기 쉬운 이름으로', () => {
@@ -37,5 +37,43 @@ describe('visitSourceLine — 문의 내용 끝 한 줄', () => {
     localStorage.setItem('nativecampus:first-visit', JSON.stringify({ from: 'blog.naver.com', page: '/courses', utm: 'naver_blog / blog / plan2027', date: '2026-12-15' }))
     expect(visitSourceLine()).toBe('[유입 경로] 네이버 블로그 · naver_blog / blog / plan2027 → 처음 본 페이지 /courses (2026-12-15)')
     localStorage.clear()
+  })
+})
+
+describe('실습 방문 — 연습 쇼핑몰·파트너센터·자료 내려받기', () => {
+  const va = vi.fn()
+  beforeEach(() => {
+    va.mockClear()
+    const store = new Map<string, string>()
+    vi.stubGlobal('sessionStorage', {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => void store.set(k, v),
+    })
+    vi.stubGlobal('window', { va })
+  })
+  afterEach(() => vi.unstubAllGlobals())
+  const open = (pathname: string) => {
+    vi.stubGlobal('location', { pathname })
+    startPracticeTracking()
+  }
+
+  it('상품·리뷰·분류 쪽은 모두 쇼핑몰로 묶는다', () => {
+    expect(practiceArea('/practice/shop/products/br-001/reviews/2')).toBe('/practice/shop')
+    expect(practiceArea('/practice/shop/category/kitchen')).toBe('/practice/shop')
+    expect(practiceArea('/practice/shop/partner')).toBe('/practice/shop/partner')
+  })
+  it('수십 쪽을 열어도 쇼핑몰 한 번, 파트너센터 한 번만 센다', () => {
+    open('/practice/shop')
+    open('/practice/shop/products/br-001')
+    open('/practice/shop/partner')
+    open('/practice/shop/partner')
+    expect(va.mock.calls).toEqual([
+      ['pageview', { path: '/practice/shop' }],
+      ['pageview', { path: '/practice/shop/partner' }],
+    ])
+  })
+  it('내려받기는 파일 주소로 센다', () => {
+    trackDownload('/downloads/x.zip')
+    expect(va).toHaveBeenCalledWith('pageview', { path: '/downloads/x.zip' })
   })
 })

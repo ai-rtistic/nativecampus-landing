@@ -17,7 +17,7 @@
 - 목록·분류·쪽·상세는 프리렌더한 HTML이다. 검색만 정적 사이트라 브라우저가 `?q=`를 읽어 그린다.
 - 수집할 때 쓰기 좋은 표지: 카드 `li.shop-card[data-code]`, 이름 `.shop-card__name`, 판매가 `.shop-price__now[data-price]`, 정가 `.shop-price__list`, 할인율 `.shop-price__off`, 품절 `.shop-badge`, 평균 별점 `.shop-card__rating`, 리뷰 수 `.shop-card__reviews`, 상세 표 `table.shop-spec`, 별점별 리뷰 수 `li.shop-dist__row[data-star] .shop-dist__count`, 리뷰 쪽 넘김 `nav.shop-pager a[rel=next]`, 리뷰 `li.shop-review[data-rating]`(작성자 `.shop-review__author`, 날짜 `time.shop-review__date`, 내용 `.shop-review__body`).
 - 검색에는 내보내지 않는다(noindex, sitemap·rss·llms.txt 밖). robots.txt로 막지는 않는다. 사이트 메뉴에도 없다.
-- 방문 분석(Vercel Analytics)에서 뺀다 — 수집 프로그램이 되풀이해 연다.
+- 방문 분석(Vercel Analytics)은 탭마다 `/practice/shop` 한 번, `/practice/shop/partner` 한 번만 센다(2026-12-13, `src/lib/visit.ts`). 상품·리뷰 쪽은 따로 세지 않는다. 셀레늄·플레이라이트 프로그램은 Vercel 스크립트가 거른다.
 
 ## 파트너센터 발주 등록 (/practice/shop/partner)
 

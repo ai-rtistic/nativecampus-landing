@@ -1,6 +1,7 @@
 /** 블로그 본문 — lib/markdown의 블록을 그린다. 바깥 링크만 새 창으로 */
 import { useRef, useState, type ReactNode } from 'react'
 import { formatBytes, type Block, type Inline } from '../lib/markdown'
+import { trackDownload } from '../lib/visit'
 
 /** 바깥 링크만 새 창 — 이 사이트 주소(https://nativecampus.com/…)는 같은 창 */
 const external = (href: string) => /^https?:\/\//.test(href) && !/^https?:\/\/(www\.)?nativecampus\.com(\/|$)/.test(href)
@@ -152,7 +153,7 @@ function One({ b }: { b: Block }) {
             <span className="post__file-name">{b.name}</span>
             {b.bytes !== undefined ? <span className="post__file-size muted">{formatBytes(b.bytes)}</span> : null}
           </p>
-          <a className="nc-btn nc-btn--primary" href={b.src} download={b.name}>
+          <a className="nc-btn nc-btn--primary" href={b.src} download={b.name} onClick={() => trackDownload(b.src)}>
             {b.label}
           </a>
         </div>
