@@ -1,5 +1,5 @@
 /** 블로그 본문 — lib/markdown의 블록을 그린다. 바깥 링크만 새 창으로 */
-import type { ReactNode } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { formatBytes, type Block, type Inline } from '../lib/markdown'
 
 /** 바깥 링크만 새 창 — 이 사이트 주소(https://nativecampus.com/…)는 같은 창 */
@@ -27,6 +27,41 @@ export function Inlines({ xs }: { xs: Inline[] }): ReactNode {
       </a>
     )
   })
+}
+
+/** 코드 상자 — 프롬프트를 그대로 복사해 붙여 넣게 '복사' 버튼을 단다. 클립보드가 막힌 브라우저에서는 글을 선택해 둔다 */
+function CodeBlock({ code }: { code: string }) {
+  const [done, setDone] = useState(false)
+  const ref = useRef<HTMLElement>(null)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(code)
+      setDone(true)
+      window.setTimeout(() => setDone(false), 2000)
+    } catch {
+      const el = ref.current
+      if (!el) return
+      const r = document.createRange()
+      r.selectNodeContents(el)
+      const sel = window.getSelection()
+      sel?.removeAllRanges()
+      sel?.addRange(r)
+      if (document.execCommand('copy')) {
+        setDone(true)
+        window.setTimeout(() => setDone(false), 2000)
+      }
+    }
+  }
+  return (
+    <div className="post__code-wrap">
+      <pre className="post__code">
+        <code ref={ref}>{code}</code>
+      </pre>
+      <button type="button" className="post__copy" onClick={copy} aria-live="polite">
+        {done ? '복사했습니다' : '복사'}
+      </button>
+    </div>
+  )
 }
 
 function One({ b }: { b: Block }) {
@@ -73,11 +108,7 @@ function One({ b }: { b: Block }) {
         </blockquote>
       )
     case 'code':
-      return (
-        <pre className="post__code">
-          <code>{b.code}</code>
-        </pre>
-      )
+      return <CodeBlock code={b.code} />
     case 'img':
       return (
         <figure className="fig post__fig">

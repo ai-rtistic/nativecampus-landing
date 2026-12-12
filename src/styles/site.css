@@ -721,11 +721,15 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 .post__ol li::marker { color: var(--native-blue); font-weight: 650; }
 .post__h2 { font-size: clamp(26px, 3.2vw, 34px); font-weight: 650; line-height: 1.25; letter-spacing: -.028em; text-wrap: balance; margin: var(--space-8) 0 0; scroll-margin-top: 96px; }
 .post__h3 { font-size: 20px; font-weight: 650; line-height: 1.4; letter-spacing: -.015em; margin: var(--space-3) 0 0; }
-.post a { color: var(--native-blue); text-decoration: underline; text-underline-offset: 3px; }
+.post a:not(.nc-btn) { color: var(--native-blue); text-decoration: underline; text-underline-offset: 3px; }
 .post strong { font-weight: 650; }
 .post code { font-size: .9em; padding: 1px 6px; border-radius: 6px; background: var(--surface-soft); }
-.post__code { margin: 0; padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-soft); overflow-x: auto; font-size: 14px; line-height: 1.65; }
-.post__code code { padding: 0; background: none; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, var(--font-sans); }
+.post__code-wrap { position: relative; }
+.post__code { margin: 0; padding: var(--space-3); padding-right: 92px; border-radius: var(--radius-md); background: var(--surface-soft); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.65; }
+.post__copy { position: absolute; top: 10px; right: 10px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface, #fff); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.post__copy:hover { border-color: var(--native-blue); color: var(--native-blue); }
+/* 코드 상자에 담는 것은 거의 한글 프롬프트라 본문 글꼴로 읽기 좋게 (2026-12-12) */
+.post__code code { padding: 0; background: none; font-family: var(--font-sans); font-size: 15px; }
 .post__fig { margin: var(--space-2) 0; }
 .post__fig img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--line); }
 .post__table { overflow-x: auto; }
