@@ -10,7 +10,7 @@ import { CASES } from '../src/content/cases'
 
 const U = '../무제 폴더/src'
 const hasSource = existsSync(`${U}/courses/audiences.ts`)
-const SLUGS = ['all-employees', 'new-hire', 'job-specific', 'leaders', 'project', 'ai-agent', 'claude', 'chatgpt', 'vibe-coding', 'codex', 'manufacturing', 'finance', 'busan-gyeongnam', 'daejeon-chungcheong']
+const SLUGS = ['all-employees', 'new-hire', 'job-specific', 'leaders', 'project', 'ai-agent', 'claude', 'chatgpt', 'vibe-coding', 'codex', 'llm-wiki', 'manufacturing', 'finance', 'busan-gyeongnam', 'daejeon-chungcheong']
 const norm = (s: string) => s.replace(/,/g, '')
 const numbersIn = (s: string) => [...s.matchAll(/\d[\d,.]*\d|\d/g)].map((m) => norm(m[0]).replace(/\.$/, ''))
 const SOURCE = hasSource
@@ -22,7 +22,7 @@ const SOURCE = hasSource
   : ''
 
 describe('과정 페이지', () => {
-  it('14개, 정해진 주소 (2026-12-04 코덱스 · 업종 2 · 지역 2 추가)', () => {
+  it('15개, 정해진 주소 (2026-12-12 LLM 위키 · RAG 추가)', () => {
     expect(COURSES.map((c) => c.slug).sort()).toEqual([...SLUGS].sort())
   })
 

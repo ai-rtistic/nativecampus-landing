@@ -10,6 +10,7 @@ export const COURSE_LINKS: Record<string, string> = {
   '/courses/chatgpt': '챗GPT 교육',
   '/courses/vibe-coding': '바이브코딩 교육',
   '/courses/codex': '코덱스 교육',
+  '/courses/llm-wiki': 'LLM 위키 · RAG 교육',
   '/courses/manufacturing': '제조업 AI 교육',
   '/courses/finance': '금융권 AI 교육',
   '/courses/busan-gyeongnam': '부산 · 경남 기업 AI 교육',
