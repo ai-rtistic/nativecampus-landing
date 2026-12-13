@@ -34,8 +34,8 @@ describe('견적 · 일정 한 구역', () => {
     expect(home).not.toContain('qh__cohorts')
     expect(quote.overCap).toContain('40명')
   })
-  it('첫 화면 버튼과 메뉴의 견적은 이 구역으로 온다', () => {
+  it('첫 화면 버튼은 이 구역으로 온다 — 위 메뉴에는 견적 대신 블로그 (2026-12-13)', () => {
     expect(hero.secondary.href).toBe('#quote')
-    expect(LINKS.find((n) => n.label === '견적')?.href).toBe('/#quote')
+    expect(LINKS.map((n) => n.label)).toEqual(['과정', '사례', '강사', '블로그'])
   })
 })
