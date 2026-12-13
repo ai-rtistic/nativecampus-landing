@@ -125,16 +125,17 @@ describe('목록 화면', () => {
   })
 })
 
-describe('글 화면 3단 (2026-12-09)', () => {
+describe('글 화면 — 본문 하나와 목차', () => {
   const html = renderToString(<BlogPost p={p} others={posts} />)
-  it('왼쪽: 블로그 홈, 최근 글(지금 글 표시), 주제는 /blog?tag= 링크', () => {
-    expect(html).toMatch(/<aside[^>]*class="post-rail"/)
-    expect(html).toContain('블로그 홈')
-    expect(html).toContain('최근 글')
-    expect(html).toMatch(/href="\/blog\/ai-agent-documentation"[^>]*aria-current="page"/)
-    expect(html).toContain('href="/blog/second-post"')
-    expect(html).toContain('주제')
+  it('왼쪽 열은 없다 — 이 글의 주제만 글 끝에 /blog?tag= 링크로', () => {
+    expect(html).not.toContain('post-rail')
+    expect(html).not.toContain('최근 글')
+    expect(html).toMatch(/<ul[^>]*class="chips post-tags"/)
     expect(html).toContain(`href="/blog?tag=${encodeURIComponent('AI 에이전트')}"`)
+    expect(html.indexOf('post-tags')).toBeGreaterThan(html.indexOf('id="왜-문서인가"'))
+  })
+  it('다른 글은 문의 버튼 아래에', () => {
+    expect(html.indexOf('href="/blog/second-post"')).toBeGreaterThan(html.indexOf('data-cta="blog-ai-agent-documentation"'))
   })
   it('오른쪽: 이 글의 목차 — h2마다 #앵커, 링크 복사 버튼', () => {
     expect(html).toContain('이 글의 목차')
@@ -164,9 +165,13 @@ describe('목록 주제 거르기', () => {
     expect(withTag(posts, '문서화').map((x) => x.slug)).toEqual(['ai-agent-documentation'])
     expect(withTag(posts, '')).toHaveLength(2)
   })
-  it('목록 화면에 주제 버튼 — 처음엔 전체', () => {
-    const html = renderToString(<BlogList posts={posts} />)
+  it('주제 버튼은 글이 두 편 이상 모인 주제만 — 처음엔 전체', () => {
+    const html = renderToString(<BlogList posts={[...posts, { ...posts[1], slug: 'x', tags: ['문서화'] }]} />)
     expect(html).toMatch(/<button[^>]*aria-pressed="true"[^>]*>전체<\/button>/)
-    expect(html).toMatch(/<button[^>]*aria-pressed="false"[^>]*>AI 에이전트<\/button>/)
+    expect(html).toMatch(/<button[^>]*aria-pressed="false"[^>]*>문서화<\/button>/)
+    expect(html).not.toMatch(/<button[^>]*>AI 에이전트<\/button>/)
+  })
+  it('모인 주제가 없으면 버튼 줄을 통째로 뺀다', () => {
+    expect(renderToString(<BlogList posts={posts} />)).not.toContain('blog-tags')
   })
 })

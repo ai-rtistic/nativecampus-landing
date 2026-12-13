@@ -6,17 +6,14 @@ import { PostToc, PostTocBox } from '../components/PostToc'
 import { Updated } from '../components/PageMeta'
 import { koreanDate } from '../lib/pageDates'
 import { tocOf } from '../lib/toc'
-import { POSTS, tagsOf, type Post } from '../content/blog'
-
-const RECENT = 6
+import { POSTS, type Post } from '../content/blog'
 
 /**
- * 블로그 글 한 편 (2026-12-09) — 넓은 화면은 3단: 왼쪽 블로그 홈·최근 글·주제, 가운데 본문, 오른쪽 이 글의 목차.
- * 좁으면 왼쪽을 숨기고, 휴대폰은 1단 + 접는 목차 상자. 끝에 기업 교육 문의 버튼 하나, 다른 글이 있으면 아래에.
+ * 블로그 글 한 편 — 가운데 본문 하나(2026-12-13: 왼쪽 최근 글·주제 열을 뺐다. 읽는 동안 다른 글을 들이밀지 않는다).
+ * 넓은 화면은 오른쪽 여백에 이 글의 목차, 좁으면 접는 목차 상자. 이 글의 주제는 글 끝에, 다른 글은 문의 버튼 아래에.
  */
 export function BlogPost({ p, others = POSTS }: { p: Post; others?: Post[] }) {
-  const all = others.some((o) => o.slug === p.slug) ? others : [p, ...others]
-  const more = all.filter((o) => o.slug !== p.slug).slice(0, 3)
+  const more = others.filter((o) => o.slug !== p.slug).slice(0, 3)
   const toc = tocOf(p.blocks)
   return (
     <Page tone="paper" current="/blog">
@@ -29,7 +26,6 @@ export function BlogPost({ p, others = POSTS }: { p: Post; others?: Post[] }) {
         />
       </div>
       <div className="wrap post-layout">
-        <PostRail posts={all} current={p.slug} />
         <article className="post-main">
           <header className="post-head">
             <p className="eyebrow">
@@ -50,6 +46,17 @@ export function BlogPost({ p, others = POSTS }: { p: Post; others?: Post[] }) {
           <div className="post">
             <Markdown blocks={p.blocks} />
           </div>
+          {p.tags.length ? (
+            <ul className="chips post-tags" aria-label="이 글의 주제">
+              {p.tags.map((t) => (
+                <li key={t}>
+                  <a className="nc-chip" href={`/blog?tag=${encodeURIComponent(t)}`}>
+                    {t}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </article>
         <PostToc items={toc} />
       </div>
@@ -67,42 +74,6 @@ export function BlogPost({ p, others = POSTS }: { p: Post; others?: Post[] }) {
         </section>
       ) : null}
     </Page>
-  )
-}
-
-/** 왼쪽 열 — 블로그 홈, 최근 글(지금 글 표시), 주제(누르면 /blog에서 그 주제로 거름) */
-function PostRail({ posts, current }: { posts: Post[]; current: string }) {
-  const tags = tagsOf(posts)
-  return (
-    <aside className="post-rail" aria-label="블로그">
-      <div className="post-rail__in">
-        <a className="post-rail__home" href="/blog">
-          블로그 홈
-        </a>
-        <p className="post-side__title">최근 글</p>
-        <ul className="post-rail__list">
-          {posts.slice(0, RECENT).map((o) => (
-            <li key={o.slug}>
-              <a href={`/blog/${o.slug}`} aria-current={o.slug === current ? 'page' : undefined}>
-                {o.title}
-              </a>
-            </li>
-          ))}
-        </ul>
-        {tags.length ? (
-          <>
-            <p className="post-side__title">주제</p>
-            <ul className="post-rail__list">
-              {tags.map((t) => (
-                <li key={t}>
-                  <a href={`/blog?tag=${encodeURIComponent(t)}`}>{t}</a>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : null}
-      </div>
-    </aside>
   )
 }
 
