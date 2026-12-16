@@ -114,3 +114,10 @@
  .voiceMode #days{display:none}
 }
 @media(prefers-reduced-motion:reduce){.voiceMode *,.voiceMode *:after,.voiceMode *:before{animation:none!important}}
+
+#interpreter{display:block;width:100%;margin-bottom:10px;padding:12px;border:1px solid #dde3f1;border-radius:16px;background:#fff;font-size:15px}
+#interpreter[hidden]{display:none}
+#handoff{padding:14px;background:#f4f7fc;border-radius:16px;margin-top:12px}
+#handoff label{display:block;font-size:14px;line-height:1.45;margin:8px 0}
+#handoff textarea{display:block;width:100%;padding:9px;font-size:14px;line-height:1.4;font-family:inherit;background:white;border:1px solid #dce1ee;border-radius:12px;resize:vertical}
+#handoff button{margin:8px 0;width:100%}
