@@ -171,7 +171,7 @@ AI가 어떻게 배웠는지 알면 쓸 때 조심할 곳이 보입니다. 세 �
 
 **셋째, 대화로 알려 준 건 학습이 아닙니다.** 진짜 학습은 오늘 본 것처럼 수억 번 연습하는 것입니다. 비용이 크게 들어서 AI 회사가 합니다. 대화창에서 "앞으로는 이렇게 해 줘"라고 알려 줘도 AI의 머리가 바뀌지는 않습니다. 그때그때 적어 둔 걸 다시 읽을 뿐입니다. 계속 써야 할 내용은 문서로 남겨 두고 필요할 때마다 다시 보여 주세요.
 
-AI는 칭찬받는 쪽으로 자랍니다. 그래서 무엇이 좋은 결과인지 기준을 분명하게 주는 사람이 AI를 잘 씁니다. 저희 챗GPT 교육에서 팀의 검토 기준을 맞춤 GPT에 담아 보는 것도 같은 이유입니다.
+AI는 칭찬받는 쪽으로 자랍니다. 그래서 무엇이 좋은 결과인지 기준을 분명하게 주는 사람이 AI를 잘 씁니다. 저희 챗GPT 교육에서 팀의 검토 기준을 ChatGPT 프로젝트에 담아 보는 것도 같은 이유입니다.
 
 **AI에게 일을 맡기기 전에**
 
@@ -219,5 +219,5 @@ Kart Sim에는 코스를 골라 몇 시간 학습시키는 기능이 있습니�
 
 팀에서 챗GPT를 어떻게 쓰고 계신지, 가장 자주 맡기는 일 한 가지만 알려 주세요.
 
-- [챗GPT 업무 활용 교육 보기](https://nativecampus.com/courses/chatgpt?utm_source=blog&utm_medium=post&utm_campaign=kartrider-ai-reinforcement-learning): 팀의 검토 기준을 맞춤 GPT에 담는 실습
+- [챗GPT 업무 활용 교육 보기](https://nativecampus.com/courses/chatgpt?utm_source=blog&utm_medium=post&utm_campaign=kartrider-ai-reinforcement-learning): 팀의 검토 기준을 ChatGPT 프로젝트에 담는 실습
 - [기업 교육 문의](https://nativecampus.com/?utm_source=blog&utm_medium=post&utm_campaign=kartrider-ai-reinforcement-learning#contact)
