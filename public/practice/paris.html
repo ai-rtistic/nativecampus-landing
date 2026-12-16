@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/practice/paris-app/">
+<meta name="description" content="파리에서 가고 싶은 곳을 고르고, 걸리는 시간을 비교해 보세요. 네이티브캠퍼스 바이브코딩 2부 실습용 여행 플래너입니다.">
+<title>파리 여행 · 네이티브캠퍼스 여행 플래너</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/bundle.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="voice.css">
+</head>
+<body>
+<header class="flex">
+ <div class="brand flex"><img src="assets/native-campus.svg" alt="native campus"><span>여행 플래너</span></div>
+ <nav id="days" aria-label="일차 선택" class="flex"></nav>
+ <div class="tools flex">
+  <button class="circle" data-action="undo" title="실행 취소" aria-label="실행 취소" data-icon="arrow-back-up"></button>
+  <button class="circle" data-action="redo" title="다시 실행" aria-label="다시 실행" data-icon="arrow-forward-up"></button>
+  <button class="circle" data-action="more" title="더 보기" aria-label="더 보기" data-icon="dots"></button>
+  <button class="nc-btn" data-action="share" aria-label="하루 일정 공유"><span data-icon="external-link"></span><span>일정 공유</span></button>
+ </div>
+</header>
+<main>
+ <aside>
+  <div id="overview">
+   <div id="cover">
+    <button data-action="rename" class="flex" title="여행 이름 수정"><h1></h1><span data-icon="pencil"></span></button>
+    <button data-action="dates" class="flex" aria-label="출발일과 도착일 변경"><span id="range"></span><span data-icon="chevron-down"></span></button>
+   </div>
+   <button id="daytime" class="flex" data-action="timing" aria-label="시작 시간과 마감 시간 설정"></button>
+   <div id="stops"></div>
+   <div id="actions" class="flex"><button class="nc-btn" data-action="choose"><span data-icon="plus"></span>장소</button><button class="nc-btn" data-action="food"><span data-icon="tools-kitchen-2"></span>맛집</button><button class="nc-btn nc-btn--primary" data-action="voice"><span data-icon="microphone"></span>말로 요청</button></div>
+  </div>
+  <div id="sheet" hidden></div>
+ </aside>
+ <div id="map" aria-label="파리 여행 지도">
+  <canvas></canvas><div id="pins"></div><div id="traveler" hidden></div>
+  <div id="insight" class="glass"></div>
+  <div class="controls">
+   <button data-action="fit" class="glass circle" title="경로에 맞추기" aria-label="경로에 맞추기" data-icon="focus-2"></button>
+   <div class="zoom glass"><button data-action="in" aria-label="확대" data-icon="plus"></button><button data-action="out" aria-label="축소" data-icon="minus"></button></div>
+  </div>
+  <div id="player">
+   <div class="flex"><button data-action="play" class="circle" aria-label="하루 재생" data-icon="player-play"></button>
+   <div class="now"><div id="caption"></div><strong id="moment"></strong></div>
+   <div class="scrub"><div id="blocks"></div><div id="pointer"></div><input id="seek" aria-label="일정 시간 미리보기" type="range" step="1"><div class="scale"></div></div></div>
+  </div>
+  <div class="attribution"><button data-action="credits">실습용 예시 · 출처</button> · <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> · <a href="https://openmaptiles.org" target="_blank" rel="noopener noreferrer">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></div>
+ </div>
+</main>
+<dialog aria-labelledby="modalTitle"></dialog><div id="toast" role="status"></div>
+<script src="assets/icons.js"></script><script src="assets/routes.js"></script><script src="assets/credits.js"></script><script src="assets/network.js"></script>
+<script src="assets/streets.js"></script><script src="graph.js"></script><script src="app.js"></script><script src="editor.js"></script><script src="assets/dining.js"></script><script src="food.js"></script><script src="voice.js"></script><script src="map.js"></script>
+<script src="share.js"></script>
+</body></html>
