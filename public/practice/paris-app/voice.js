@@ -320,7 +320,7 @@ function previewVoice(raw,d,context,original=null){
   if(implied)notes.push('기존 '+name+' 도착 시각을 기준으로 잡았어요.')
  }else if(over)title=clock(endLimit)+'보다 '+fmt(over)+' 늦어요'
  else if(unchanged)title='지금 동선이 잘 맞아요'
- else if(saving>0)title='걷는 시간을 '+fmt(saving)+' 줄여요'
+ else if(saving>0)title=(usesRide(day())||usesRide(d.ids)?'이동 시간을 ':'걷는 시간을 ')+fmt(saving)+' 줄여요'
  else if(remove)title=fmt(before.end-d.end)+' 여유가 생겨요'
  else title=clock(d.end)+'에 마칠 수 있어요'
  const beforeTarget=target&&meal&&ids.indexOf(meal)<ids.indexOf(target)
@@ -340,12 +340,12 @@ function previewVoice(raw,d,context,original=null){
   if(!d.shortened||!beforeTarget)notes.push(name+' 도착은 '+clock(arrival)+(late?'로 '+fmt(late)+' 늦어요.':'예요.'))
   if(over)notes.push('하루 마감은 '+fmt(over)+' 넘겨요.')
  }
- if(!notes.length)notes.push('첫 장소를 유지하고 걸어서 이동하는 시간을 비교했어요.')
+ if(!notes.length)notes.push('첫 장소를 유지하고 이동 시간을 비교했어요.')
  const state={kind:'voice'}
  const canMove=!original&&beforeTarget&&deadline-arrival<15
  const alt=canMove?routeDraft({...r,order:'after'}):null
  const alternative=alt&&!alt.error&&!alt.late
- const fine=[foodStop&&food(meal).noon?'정오 개점 가정':'',target?'도착 시각 기준 · 실제 예약 확인 필요':'','모의 도보 시간'].filter(Boolean).join(' · ')
+ const fine=[foodStop&&food(meal).noon?'정오 개점 가정':'',target?'도착 시각 기준 · 실제 예약 확인 필요':'','실습용 이동 시간'].filter(Boolean).join(' · ')
  sheet(state,'동선 제안',
   '<button id="spoken" class="flex"><span>'+escapeText(raw)+'</span>'+icon('pencil')+'</button>'+
   '<div class="response"><div class="aiSymbol flex">'+icon('sparkles')+'<b>'+(missing?'시간 조정 필요':original?'방문 순서를 바꾼 대안':'추천 동선')+'</b></div><h3>'+title+'</h3><p>'+notes.join(' ')+'</p></div>'+

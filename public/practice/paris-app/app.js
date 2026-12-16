@@ -15,7 +15,8 @@ const clock=n=>(n>=2880?Math.floor(n/1440)+'일 뒤 ':n>=1440?'다음 날 ':'')+
 const keyOf=id=>trip.index+'-'+id
 const start=()=>trip.hours[trip.index]?.[0]??600,limit=()=>trip.hours[trip.index]?.[1]??1080
 const speed=(a,b)=>trip.pace[keyOf(a+'-'+b)]||76
-const mins=(a,b)=>Math.max(1,Math.round(segment(a,b).meters/speed(a,b)))
+const mins=(a,b)=>rideOn(a,b)?.total??walkingMinutes(a,b)
+const walkingMinutes=(a,b)=>Math.max(1,Math.round(segment(a,b).meters/speed(a,b)))
 const margin=end=>end>limit()?fmt(end-limit())+' 초과':end===limit()?'여유 없음':fmt(limit()-end)+' 여유'
 const dist=m=>m>=1000?(m/1000).toFixed(1)+' km':m+' m'
 const escapeText=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -110,14 +111,14 @@ function render(){
  $('#daytime').innerHTML=icon('clock')+'<span>'+clock(start())+' – '+clock(limit())+'</span>'+icon('chevron-down')+'<b>'+margin(s.end)+'</b>'
  $('#stops').innerHTML=ids.map((id,i)=>{
   const p=places[id],prev=ids[i-1]
-  const leg=i?btn('leg',icon('walk')+'도보 '+mins(prev,id)+'분 · '+dist(segment(prev,id).meters)+icon('chevron-right'),i-1,'leg flex'):''
+  const leg=i?linkBetween(prev,id,i-1):''
   return leg+'<div class="stop flex" data-id="'+id+'"><span class="num">'+(i+1)+'</span>'+
   btn('detail',pic(id)+'<div><strong>'+p.name+'</strong><div class="sub">'+clock(s.at[i])+' – '+clock(s.at[i]+stay(id))+' · '+fmt(stay(id))+'</div></div>',id,'info flex')+
   '<button class="drag" aria-label="'+p.name+' 순서 변경" title="드래그하거나 방향키로 이동" '+attr('move',id)+'>'+icon('grip-vertical')+'</button></div>'
  }).join('')||'<p class="empty">지도에서 원하는 곳을 누르거나<br>첫 장소를 추천받아 보세요.</p>'
  $('#insight').innerHTML='<button class="flex idea" '+attr(save?'compare':'timing')+'>'+icon(save?'sparkles':'clock')+
-  '<span><strong>'+(save?(s.end>limit()?'<em>'+fmt(s.end-limit())+' 초과</em> · '+fmt(save)+' 단축 가능':'걷는 시간을 <em>'+fmt(save)+'</em> 줄일 수 있어요'):ids.length?clock(s.end)+' 종료 · '+margin(s.end):'지도를 눌러 일정을 시작하세요')+
-  '</strong><small>'+(ids.length?'도보 '+fmt(s.walk)+' · '+dist(s.meters)+' · '+ids.length+'곳':'하루 시간 설정')+'</small></span>'+
+  '<span><strong>'+(save?(s.end>limit()?'<em>'+fmt(s.end-limit())+' 초과</em> · '+fmt(save)+' 단축 가능':(usesRide(ids)?'이동 시간을 <em>':'걷는 시간을 <em>')+fmt(save)+'</em> 줄일 수 있어요'):ids.length?clock(s.end)+' 종료 · '+margin(s.end):'지도를 눌러 일정을 시작하세요')+
+  '</strong><small>'+(ids.length?(usesRide(ids)?'이동 '+fmt(s.walk)+' · 대중교통 포함':'도보 '+fmt(s.walk)+' · '+dist(s.meters))+' · '+ids.length+'곳':'하루 시간 설정')+'</small></span>'+
   (save?'<b>동선 비교</b>':icon('chevron-right'))+'</button>'
  present(ids)
 }
@@ -149,7 +150,8 @@ function dateDialog(){
   change(()=>{
    trip.date=a.value;trip.index=0
    trip.days=Array.from({length:n},(_,i)=>blank?[]:trip.days[i]||[])
-   for(const group of ['hours','pace','plans'])for(const key in trip[group])if(blank||parseInt(key)>=n)delete trip[group][key]
+   trip.rides??={}
+   for(const group of ['hours','pace','plans','rides'])for(const key in trip[group])if(blank||parseInt(key)>=n)delete trip[group][key]
    if(blank){trip.durations={};trip.custom={}}
    else for(const key in trip.durations)if(parseInt(key)>=n)delete trip.durations[key]
   },'여행 날짜를 변경했어요.');close()
@@ -158,7 +160,7 @@ function dateDialog(){
  $('[data-action=blank]').onclick=()=>apply(true)
 }
 function credits(){
- modal('계산 기준 및 출처','<p>네이티브캠퍼스 바이브코딩 실습용 체험판이에요. 예제 규칙은 문장에서 장소와 시간을 찾아 방문 순서를 비교해요. Claude Code나 Codex를 선택하면 사용자가 질문과 답을 직접 복사해요. 이 페이지에서 AI 계정에 로그인하거나 자동으로 요청을 보내지 않아요. 음성 인식은 브라우저가 제공하며 음성이 브라우저 제공사의 서버로 전송될 수 있어요. 앱에서 음성이나 요청 문장을 따로 저장하지 않아요. 예약 시각은 제안할 때만 참고해요. 장소 추천과 안내 문구는 예시 데이터로 만들어요. 일정은 이 브라우저에만 저장돼요.</p><p>파리 명소 16곳과 식당, 지도에서 직접 정한 경유지를 연결해요. 추천 6곳은 Wanderlog에서 확인한 Google 평점과 방문자 후기 요약을 담았어요. 매장별 출처는 리뷰 옆에 있어요. 식당 검색 자료와 위치는 OpenStreetMap을 바탕으로 하며 휴무와 예약 가능 여부는 확인하지 않아요. 지도에 표시된 길을 기반으로 계산한 모의 동선이에요. 선택한 속도에 따라 구간별 거리를 분당 58, 76, 94m로 나눠 반올림해요. 실시간 길 안내나 교통 정보는 제공하지 않아요. 실제 보행 가능 여부, 입구, 교통 상황은 다를 수 있어요.</p><p>동선 최적화는 첫 장소에서 시작해 모든 장소를 한 번씩 방문하는 순서 중 도보 시간이 가장 짧은 순서를 찾아요. 13곳부터는 순서를 부분적으로 바꿔 단축안을 찾아요. 구간별 속도는 같은 두 장소를 같은 방향으로 갈 때만 적용해요. 마감은 마지막 활동이 끝날 때까지로 잡아요. 약속 장소까지의 이동은 그 장소를 일정에 넣어야 포함돼요. 개별 활동 시간과 방문 순서는 편집 가능한 예시예요.</p><p>지도 및 경로 데이터 · <a href="https://openfreemap.org">OpenFreeMap</a> / <a href="https://openmaptiles.org">OpenMapTiles</a> / <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors (ODbL)</a></p><p>사진 · Wikimedia Commons, 크기 조정 및 화면에 맞춰 자름. 사진별 이용 조건은 아래 링크를 따릅니다.</p>'+Object.entries(photos).map(([key,[author,l,src]])=>{
+ modal('계산 기준 및 출처','<p>네이티브캠퍼스 바이브코딩 실습용 체험판이에요. 예제 규칙은 문장에서 장소와 시간을 찾아 방문 순서를 비교해요. Claude Code나 Codex를 선택하면 사용자가 질문과 답을 직접 복사해요. 이 페이지에서 AI 계정에 로그인하거나 자동으로 요청을 보내지 않아요. 음성 인식은 브라우저가 제공하며 음성이 브라우저 제공사의 서버로 전송될 수 있어요. 앱에서 음성이나 요청 문장을 따로 저장하지 않아요. 예약 시각은 제안할 때만 참고해요. 장소 추천과 안내 문구는 예시 데이터로 만들어요. 일정은 이 브라우저에만 저장돼요.</p><p>파리 명소 16곳과 식당, 지도에서 직접 정한 경유지를 연결해요. 추천 6곳은 Wanderlog에서 확인한 Google 평점과 방문자 후기 요약을 담았어요. 매장별 출처는 리뷰 옆에 있어요. 식당 검색 자료와 위치는 OpenStreetMap을 바탕으로 하며 휴무와 예약 가능 여부는 확인하지 않아요. 지도에 표시된 길을 기반으로 계산한 모의 동선이에요. 선택한 속도에 따라 구간별 거리를 분당 58, 76, 94m로 나눠 반올림해요. 실시간 길 안내나 교통 정보는 제공하지 않아요. 실제 보행 가능 여부, 입구, 교통 상황은 다를 수 있어요.</p><p>동선 최적화는 첫 장소에서 시작해 모든 장소를 한 번씩 방문하는 순서 중 입력한 대중교통 시간을 포함해 이동 시간이 가장 짧은 순서를 찾아요. 13곳부터는 순서를 부분적으로 바꿔 단축안을 찾아요. 구간별 속도는 같은 두 장소를 같은 방향으로 갈 때만 적용해요. 마감은 마지막 활동이 끝날 때까지로 잡아요. 약속 장소까지의 이동은 그 장소를 일정에 넣어야 포함돼요. 개별 활동 시간과 방문 순서는 편집 가능한 예시예요.</p><p>지도 및 경로 데이터 · <a href="https://openfreemap.org">OpenFreeMap</a> / <a href="https://openmaptiles.org">OpenMapTiles</a> / <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors (ODbL)</a></p><p>사진 · Wikimedia Commons, 크기 조정 및 화면에 맞춰 자름. 사진별 이용 조건은 아래 링크를 따릅니다.</p>'+Object.entries(photos).map(([key,[author,l,src]])=>{
   const [name,url]=l.at(-1)
   return '<p class="sub"><a href="'+src+'">'+places[key].name+'</a> · '+author+' · '+(url?'<a href="'+url+'">'+name+'</a>':name)+'</p>'
  }).join('')+'<p><a href="assets/Tabler-LICENSE.txt">Tabler Icons</a> · <a href="assets/OFL-Pretendard.txt">Pretendard</a></p>')
@@ -191,9 +193,11 @@ document.addEventListener('click',e=>{
  case 'compare':compare();break
  case 'back':render();break
  case 'timing':timing();break
+ case 'transit':transitDialog(+k);break
+ case 'walkLimit':setLimit();break
  case 'leg':openLeg(+k);break
  case 'play':togglePlay();break
- case 'more':modal('여행 설정',btn('download','일정 내보내기')+btn('timing','시작 시간과 마감 시간')+btn('dates','여행 날짜')+btn('rename','여행 이름')+btn('credits','계산 기준 및 출처')+btn('reset','예시로 초기화'));break
+ case 'more':modal('여행 설정',btn('download','일정 내보내기')+btn('timing','시작 시간과 마감 시간')+btn('walkLimit','도보 기준 · '+walkingLimit()+'분')+btn('dates','여행 날짜')+btn('rename','여행 이름')+btn('credits','계산 기준 및 출처')+btn('reset','예시로 초기화'));break
  case 'remove':{
   close()
   change(()=>ids.splice(ids.indexOf(k),1))

@@ -9,7 +9,7 @@ const xy=k=>[places[k].x,places[k].y]
 function present(ids){
  pause()
  viewIds=ids;model=mode?.preview||totals(ids);trace=null;cursor=null;journey=[]
- legs=ids.slice(1).map((b,i)=>({a:ids[i],b,index:i,...segment(ids[i],b)}))
+ legs=ids.slice(1).map((b,i)=>({a:ids[i],b,index:i,...(rideOn(ids[i],b)?{path:[xy(ids[i]),xy(b)],transit:true}:segment(ids[i],b))}))
  const single=mode?.kind==='leg',detouring=mode?.kind==='detour'||mode?.kind==='food'
  const visible=single?[mode.i,mode.i+1]:detouring?[mode.pos-1,mode.pos,mode.pos+1].filter(i=>ids[i]):ids.map((_,i)=>i)
  focusPoints=visible.map(i=>xy(ids[i]))
@@ -22,9 +22,9 @@ function present(ids){
    const l=legs[i-1]
    if(!single&&!detouring||visible.includes(i-1)&&visible.includes(i)){
     focusPoints.push(...l.path)
-    if(!single&&!detouring&&!mode)$('#pins').insertAdjacentHTML('beforeend',btn('leg',icon('walk')+mins(l.a,l.b)+'분'+icon('chevron-right'),i-1,'badge flex'))
+    if(!single&&!detouring&&!mode)$('#pins').insertAdjacentHTML('beforeend',btn('leg',(l.transit?'교통 ':icon('walk'))+mins(l.a,l.b)+'분'+icon('chevron-right'),i-1,'badge flex'))
    }
-   if(!single||i-1===mode.i)journey.push({kind:'walk',leg:l,t:model.at[i-1]+(model.durations?.[l.a]??stay(l.a)),n:single?mode.duration:mins(l.a,l.b),text:places[l.b].name+' 가는 길'})
+   if(!single||i-1===mode.i)journey.push({kind:'walk',leg:l,t:model.at[i-1]+(model.durations?.[l.a]??stay(l.a)),n:single?mode.duration:mins(l.a,l.b),text:(l.transit?'대중교통 · ':'')+places[l.b].name+' 가는 길'})
   }
   if(!single)journey.push({kind:'visit',id:ids[i],t:model.at[i],n:model.durations?.[ids[i]]??stay(ids[i]),text:places[ids[i]].name})
  }
@@ -101,9 +101,9 @@ function draw(){
   if(!active)continue
   const p=shape(leg.path)
   stroke(p,'#ffffffee',small?7:10)
-  stroke(p,trace?'#8caafa':blue,small?3.8:5.7)
+  stroke(p,leg.transit?'#087c78':trace?'#8caafa':blue,small?3.8:5.7,leg.transit?[7,6]:[])
   hits.push({p,index:leg.index})
-  if(!small)for(let r of [.24,.74]){
+  if(!small&&!leg.transit)for(let r of [.24,.74]){
    const a=atPoint(leg.path,r-.012),b=atPoint(leg.path,r+.012)
    ctx.save();ctx.translate(X(a[0]),Y(a[1]));ctx.rotate(Math.atan2(b[1]-a[1],b[0]-a[0]))
    ctx.beginPath();ctx.moveTo(-3,-3.6);ctx.lineTo(1.7,0);ctx.lineTo(-3,3.6);ctx.lineWidth=2;ctx.strokeStyle='white';ctx.stroke();ctx.restore()

@@ -374,3 +374,14 @@ canvas{cursor:crosshair;touch-action:none}canvas:active{cursor:grabbing}
 #sharedRows>div{display:flex;gap:20px;padding:14px 0;border-bottom:var(--border);overflow-wrap:anywhere}
 #sharedRows b{color:var(--blue,#2b5bff);font-variant-numeric:tabular-nums;white-space:nowrap}
 #sharedRows+button,#copyDay{width:100%;margin-top:22px}
+
+.legRow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.legRow .leg{white-space:nowrap}
+.compareTrain{font-size:12px;line-height:1.35;font-weight:600;background:#eaf1ff;color:#204ecf;border-radius:20px;padding:5px 10px}
+.compareTrain:hover{background:#dae6ff}
+.leg.byTrain{color:#087c78;font-weight:600}
+.rideTitle{font-weight:600;overflow-wrap:anywhere}
+.rideFine,#rideForm label{font-size:14px;color:var(--muted)}
+#rideForm input{padding-inline:8px}
+#rideForm .summary{margin-top:4px}
+@media(max-width:380px){.legRow{gap:3px}.legRow .leg{font-size:12px;padding-left:15px}.compareTrain{font-size:11px;padding-inline:6px}}

@@ -35,14 +35,14 @@ function timing(){
 function compare(){
  const original=totals(day()),ids=optimize(day()),s=totals(ids)
  sheet({kind:'compare'},'동선 비교',
- '<h3>걸어서 '+fmt(original.walk-s.walk)+'을 아껴요</h3><p>첫 장소는 그대로 두고 나머지 순서를 바꿨어요.</p>'+
+ '<h3>이동 시간 '+fmt(original.walk-s.walk)+'을 아껴요</h3><p>첫 장소는 그대로 두고 나머지 순서를 바꿨어요.</p>'+
  '<div id="switch" class="flex">'+btn('original','현재 · '+original.walk+'분','','')+btn('proposal','추천 · '+s.walk+'분','','active')+'</div><div id="alternative"></div>',primary('opt','추천 순서 적용'))
  function show(selected){
   const list=selected?ids:day(),t=totals(list)
   $('#alternative').innerHTML=list.map((k,i)=>'<div class="alt flex"><span class="num">'+(i+1)+'</span>'+pic(k)+'<strong>'+places[k].name+'</strong><time>'+clock(t.at[i])+'</time></div>').join('')+
    '<div class="summary">'+clock(t.end)+' 종료 · '+margin(t.end)+'</div>'
   all('#switch button').forEach((b,i)=>b.classList.toggle('active',i===Number(selected)))
-  resetHint((selected?'추천':'현재')+' 동선 · '+dist(t.meters))
+  resetHint((selected?'추천':'현재')+' 동선 · '+fmt(t.walk)+' 이동')
   present(list)
  }
  $('#switch').onclick=e=>{if(e.target.closest('button'))show(e.target.dataset.action==='proposal')}
@@ -142,6 +142,7 @@ function steps(a,b,t,duration){
  })
 }
 function openLeg(i,paceOverride){
+ if(rideOn(day()[i],day()[i+1]))return transitDialog(i)
  const ids=day(),a=ids[i],b=ids[i+1],s=totals(ids),leave=s.at[i]+stay(a),old=mins(a,b)
  let pace=paceOverride||speed(a,b),duration=old
  const state={kind:'leg',i,a,b}
@@ -249,8 +250,11 @@ function download(){
    let t=s.at[j]
    if(j){
     const a=ids[j-1],m=mins(a,k)
+    if(rideOn(a,k))lines.push('  대중교통 '+fmt(m)+' · 양쪽 도보 '+rideOn(a,k).walk+'분 포함 · '+transitUrl(a,k))
+    else{
     lines.push('  도보 '+fmt(m)+' · '+dist(segment(a,k).meters))
     for(const o of steps(a,k,t-m,m))lines.push('    '+clock(o.from)+' '+o.road+' '+o.text+' · '+fmt(o.to-o.from))
+    }
    }
    const p=places[k]
    lines.push(clock(t)+' – '+clock(t+stay(k))+' '+(trip.custom[k]?.name||p.name))

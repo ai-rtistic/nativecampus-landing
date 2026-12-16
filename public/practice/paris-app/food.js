@@ -128,7 +128,7 @@ function eating(i,paceOverride){
    const row=$('.eatRow.chosen .fit')
    if(row&&!closed)row.textContent=valid?margin(baseTime.end+diff):'시간 확인'
    const warning=closed?'휴무일로 표시된 날이에요. ':opening&&wait<opening?'가정한 정오 개점 전이에요. ':opening?'정오에 연다고 가정했어요. ':''
-   $('#mealNote').textContent=valid?warning+'걷기 '+signed(extra)+' · 전체 '+signed(diff)+' · '+clock(baseTime.end+diff)+' 종료': '대기는 0~720분, 식사는 1~360분으로 입력해 주세요.'
+   $('#mealNote').textContent=valid?warning+'이동 '+signed(extra)+' · 전체 '+signed(diff)+' · '+clock(baseTime.end+diff)+' 종료': '대기는 0~720분, 식사는 1~360분으로 입력해 주세요.'
    resetHint(icon('tools-kitchen-2')+(valid?clock(limit())+'까지 '+margin(baseTime.end+diff):'식사 시간을 확인하세요'))
   }
   $('#waitTime').oninput=$('#eatTime').oninput=cost
