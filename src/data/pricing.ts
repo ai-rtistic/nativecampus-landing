@@ -15,7 +15,7 @@ export const TRAINEES_PER_TUTOR = 15
 export const BASE_CLASS_SIZE = 35
 export const TRAINEES_PER_EXTRA_TUTOR = 15
 
-/** 한 차수 최대 인원 (2026-12-06 오너: 80명은 너무 많다, 최대 40명. 그보다 많으면 따로 문의). 최소 인원은 없다(시간 기준 과금). */
+/** 한 차수 기준 인원 (2026-12-06 오너: 80명은 너무 많다, 최대 40명). 2026-12-17 오너: 40명이 기준이고 조금 넘는 것은 유동적으로 받는다 → 화면에는 '40명까지'가 아니라 '40명 기준'으로 쓴다. 최소 인원은 없다(시간 기준 과금). */
 export const CAPACITY = {
   lecture: 40,
   coaching: 40,

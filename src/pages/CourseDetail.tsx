@@ -159,7 +159,7 @@ function Tutors() {
       <div className="cd-sec__head">
         <h2 id="tutor-title" className="cd-sec__h">인원이 늘면 튜터가 늘어납니다</h2>
         <p className="cd-sec__sub">
-          강사 한 명이 앞에서 가르치는 동안, 기술 튜터가 자리를 돌며 막힌 실습을 풉니다. 한 차수는 {CAPACITY.lecture}명까지입니다.
+          강사 한 명이 앞에서 가르치는 동안, 기술 튜터가 자리를 돌며 막힌 실습을 풉니다. 한 차수는 {CAPACITY.lecture}명이 기준입니다.
         </p>
       </div>
       <ul className="tutors">
@@ -179,7 +179,7 @@ function Tutors() {
         })}
       </ul>
       <p className="cd-sec__note">
-        15명까지 1명, 35명까지 2명, {CAPACITY.lecture}명까지 {max}명이 붙습니다. {CAPACITY.lecture}명이 넘으면 차수 구성을 따로 정하니 인원을 적어 문의해 주세요.
+        15명까지 1명, 35명까지 2명, {CAPACITY.lecture}명까지 {max}명이 붙습니다. {CAPACITY.lecture}명을 조금 넘으면 한 차수로 맞출 수 있고 많이 넘으면 차수를 나눕니다. 인원을 적어 문의해 주세요.
       </p>
     </section>
   )

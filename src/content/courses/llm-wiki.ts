@@ -75,7 +75,7 @@ export default {
   facts: [
     { label: '기간', value: '4~16시간' },
     { label: '대상', value: '사내 문의 · 규정 담당' },
-    { label: '인원', value: '한 차수 40명까지' },
+    { label: '인원', value: '한 차수 40명 기준' },
     { label: '방식', value: '강의 + 실습' },
   ],
   hours: 8,

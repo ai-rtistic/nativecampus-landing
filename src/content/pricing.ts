@@ -12,7 +12,7 @@ export const pricingCopy = {
   description: '기업 AI 교육 비용은 교육 시간, 인원에 따라 붙는 기술 튜터 수, 출강 여부로 정해집니다. 인원·시간별 구성 예시와 따로 붙는 항목, 품의 서류를 정리했습니다. 금액은 문의 후 견적서로 드립니다.',
   h1: '기업 AI 교육 비용은 이렇게 정해집니다',
   eyebrow: '교육 비용',
-  answer: `네이티브캠퍼스의 기업 AI 교육 비용은 교육 시간, 인원에 따라 붙는 기술 튜터 수, 출강인지 비대면인지로 정해집니다. 출강은 하루 최소 ${MIN_BILLABLE_HOURS_PER_DAY}시간으로 계산하고 한 차수는 ${CAPACITY.lecture}명까지입니다. 금액은 조건을 알려 주시면 견적서로 드립니다.`,
+  answer: `네이티브캠퍼스의 기업 AI 교육 비용은 교육 시간, 인원에 따라 붙는 기술 튜터 수, 출강인지 비대면인지로 정해집니다. 출강은 하루 최소 ${MIN_BILLABLE_HOURS_PER_DAY}시간으로 계산하고 한 차수는 ${CAPACITY.lecture}명을 기준으로 합니다. 금액은 조건을 알려 주시면 견적서로 드립니다.`,
   rulesTitle: '비용을 정하는 것',
   rules: [
     { k: '교육 시간', v: '강사가 가르치는 시간이 기준입니다. 교육 시간이 길수록 비용이 늘어납니다.' },
@@ -21,7 +21,7 @@ export const pricingCopy = {
       v: `차수 인원이 ${TRAINEES_PER_TUTOR}명까지 1명, ${BASE_CLASS_SIZE}명까지 2명, ${CAPACITY.lecture}명까지 ${tutorsFor(CAPACITY.lecture)}명이 붙습니다. 강사가 앞에서 가르치는 동안 자리를 돌며 막힌 실습을 풉니다.`,
     },
     { k: '최소 시간', v: `출강은 하루 ${MIN_BILLABLE_HOURS_PER_DAY}시간보다 짧아도 ${MIN_BILLABLE_HOURS_PER_DAY}시간으로 셉니다. 비대면은 최소 시간이 없습니다.` },
-    { k: '차수', v: `한 차수는 ${CAPACITY.lecture}명까지입니다. 그보다 많으면 차수 구성을 따로 정하니 인원을 적어 문의해 주세요.` },
+    { k: '차수', v: `한 차수는 ${CAPACITY.lecture}명이 기준입니다. 조금 넘으면 한 차수로 맞출 수 있고 많이 넘으면 차수를 나눕니다. 인원을 적어 문의해 주세요.` },
     { k: '비대면', v: '강사만 들어가므로 기술 튜터가 붙지 않습니다.' },
   ],
   examplesTitle: '인원·시간별 구성 예시',
