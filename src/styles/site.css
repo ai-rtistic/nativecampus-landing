@@ -687,6 +687,7 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 .post-head__sub { margin: 0; max-width: 36em; text-wrap: balance; }
 .post-head__by { margin: var(--space-1) 0 0; color: var(--ink); }
 .post-head .updated { margin: 0; }
+.post-head + .post__file { margin-bottom: var(--space-4); }
 .post-cover { margin: 0 0 var(--space-6); }
 .post-cover img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--line); }
 .post-toc-box { margin: 0 0 var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 0 var(--space-2); }

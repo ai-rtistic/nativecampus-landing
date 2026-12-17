@@ -15,6 +15,7 @@ import { POSTS, type Post } from '../content/blog'
 export function BlogPost({ p, others = POSTS }: { p: Post; others?: Post[] }) {
   const more = others.filter((o) => o.slug !== p.slug).slice(0, 3)
   const toc = tocOf(p.blocks)
+  const downloadFirst = Boolean(p.ogImage && p.blocks[0]?.t === 'file')
   return (
     <Page tone="paper" current="/blog">
       <div className="wrap">
@@ -37,6 +38,7 @@ export function BlogPost({ p, others = POSTS }: { p: Post; others?: Post[] }) {
             <p className="caption muted post-head__by">글 네이티브캠퍼스</p>
             <Updated />
           </header>
+          {downloadFirst && <Markdown blocks={p.blocks.slice(0, 1)} />}
           {p.ogImage ? (
             <figure className="post-cover">
               <img src={p.ogImage} alt="" width={1200} height={630} decoding="async" />
@@ -44,7 +46,7 @@ export function BlogPost({ p, others = POSTS }: { p: Post; others?: Post[] }) {
           ) : null}
           <PostTocBox items={toc} />
           <div className="post">
-            <Markdown blocks={p.blocks} />
+            <Markdown blocks={downloadFirst ? p.blocks.slice(1) : p.blocks} />
           </div>
           {p.tags.length ? (
             <ul className="chips post-tags" aria-label="이 글의 주제">
