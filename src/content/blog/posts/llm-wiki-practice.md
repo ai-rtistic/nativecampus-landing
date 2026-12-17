@@ -170,4 +170,4 @@ wiki 폴더에 생긴 지식그래프.html을 크롬 창으로 끌어다 놓습�
 
 여러분 팀에서 매주 같은 파일을 열어 확인하는 질문은 무엇인가요?
 
-[AI 에이전트 교육 과정](/courses/ai-agent?utm_source=blog&utm_medium=post&utm_campaign=llm-wiki-practice) · [기업 교육 문의](/#contact?utm_source=blog&utm_medium=post&utm_campaign=llm-wiki-practice)
+[AI 에이전트 교육 과정](/courses/ai-agent?utm_source=blog&utm_medium=post&utm_campaign=llm-wiki-practice) · [기업 교육 문의](/?utm_source=blog&utm_medium=post&utm_campaign=llm-wiki-practice#contact)

@@ -2,11 +2,21 @@ import { Page } from '../components/Page'
 import { Crumbs } from '../components/Crumbs'
 import { CtaBand } from '../components/CtaBand'
 import { Markdown } from '../components/Markdown'
+import { TeamBox, TeamLine } from '../components/TeamCourse'
 import { PostToc, PostTocBox } from '../components/PostToc'
 import { Updated } from '../components/PageMeta'
 import { koreanDate } from '../lib/pageDates'
 import { tocOf } from '../lib/toc'
-import { POSTS, type Post } from '../content/blog'
+import { plain, type Block } from '../lib/markdown'
+import { FAQ_HEADING, POSTS, type Post } from '../content/blog'
+
+/** 본문을 교육 안내가 들어갈 두 자리에서 나눈다: 첫 내려받기 뒤, '자주 묻는 질문' 앞(없으면 맨 끝) */
+function splitBody(blocks: Block[]) {
+  const file = blocks.findIndex((b) => b.t === 'file') + 1
+  const faq = blocks.findIndex((b) => b.t === 'h2' && plain(b.text) === FAQ_HEADING)
+  const end = faq < 0 ? blocks.length : faq
+  return { top: blocks.slice(0, file), main: blocks.slice(file, end), rest: blocks.slice(end) }
+}
 
 /**
  * 블로그 글 한 편 — 가운데 본문 하나(2026-12-13: 왼쪽 최근 글·주제 열을 뺐다. 읽는 동안 다른 글을 들이밀지 않는다).
@@ -16,6 +26,7 @@ export function BlogPost({ p, others = POSTS }: { p: Post; others?: Post[] }) {
   const more = others.filter((o) => o.slug !== p.slug).slice(0, 3)
   const toc = tocOf(p.blocks)
   const downloadFirst = Boolean(p.ogImage && p.blocks[0]?.t === 'file')
+  const { top, main, rest } = splitBody(p.blocks)
   return (
     <Page tone="paper" current="/blog">
       <div className="wrap">
@@ -38,7 +49,12 @@ export function BlogPost({ p, others = POSTS }: { p: Post; others?: Post[] }) {
             <p className="caption muted post-head__by">글 네이티브캠퍼스</p>
             <Updated />
           </header>
-          {downloadFirst && <Markdown blocks={p.blocks.slice(0, 1)} />}
+          {downloadFirst && (
+            <>
+              <Markdown blocks={top} />
+              <TeamLine slug={p.slug} />
+            </>
+          )}
           {p.ogImage ? (
             <figure className="post-cover">
               <img src={p.ogImage} alt="" width={1200} height={630} decoding="async" />
@@ -46,7 +62,15 @@ export function BlogPost({ p, others = POSTS }: { p: Post; others?: Post[] }) {
           ) : null}
           <PostTocBox items={toc} />
           <div className="post">
-            <Markdown blocks={downloadFirst ? p.blocks.slice(1) : p.blocks} />
+            {!downloadFirst && top.length > 0 && (
+              <>
+                <Markdown blocks={top} />
+                <TeamLine slug={p.slug} />
+              </>
+            )}
+            <Markdown blocks={main} />
+            <TeamBox slug={p.slug} />
+            <Markdown blocks={rest} />
           </div>
           {p.tags.length ? (
             <ul className="chips post-tags" aria-label="이 글의 주제">

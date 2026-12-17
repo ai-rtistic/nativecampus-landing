@@ -1,0 +1,67 @@
+/**
+ * 글 → 기업 교육 안내 (2026-12-17). 바이브코딩 글을 본 113명 가운데 교육 과정 페이지를 본 사람은 1명이었다.
+ * 과정 링크가 글 맨 끝 출처 뒤에만 있어서다. 두 곳에 짧게 놓는다: 첫 내려받기 바로 아래 한 줄, '자주 묻는 질문' 앞 상자.
+ * 글 파일이 아니라 여기에 두는 까닭: 글은 바깥 원고에서 다시 만들어 덮어쓰므로 머리말에 적으면 사라진다.
+ * 새 글은 여기에 한 줄을 더한다. 없으면 DEFAULT가 나온다.
+ */
+export type Team = {
+  /** 과정 페이지 */
+  href: string
+  /** 과정 이름 — 링크 글자는 '<이름> 보기' */
+  course: string
+  title: string
+  text: string
+}
+
+const AGENT = { href: '/courses/ai-agent', course: 'AI 에이전트 교육' }
+const CHATGPT = { href: '/courses/chatgpt', course: '챗GPT 교육' }
+
+export const DEFAULT_TEAM: Team = {
+  href: '/courses',
+  course: '기업 교육 과정',
+  title: '팀과 함께 배우고 싶다면',
+  text: '네이티브캠퍼스는 기업을 대상으로 AI 실무 교육을 합니다. 배울 사람과 업무에 맞는 과정을 골라 보세요.',
+}
+
+export const TEAMS: Record<string, Team> = {
+  'vibe-coding-practice': {
+    href: '/courses/vibe-coding',
+    course: '바이브코딩 교육',
+    title: '이 실습을 팀과 함께 해 보고 싶다면',
+    text: '네이티브캠퍼스의 기업 교육에서는 엑셀 취합 도구나 대시보드처럼 팀이 매달 쓰는 도구를 직접 만듭니다. 코딩을 해 본 적 없는 분도 참여합니다.',
+  },
+  'llm-wiki-practice': {
+    href: '/courses/llm-wiki',
+    course: 'LLM 위키 교육',
+    title: '팀과 함께 LLM 위키를 만들어 보고 싶다면',
+    text: '네이티브캠퍼스의 기업 교육에서는 같은 문서로 위키와 사내 문서 챗봇을 모두 만들어 봅니다. 답과 근거를 비교해 팀에 맞는 쪽을 고릅니다.',
+  },
+  'ai-agent-documentation': {
+    ...AGENT,
+    title: '팀의 반복 업무를 에이전트에게 맡겨 보고 싶다면',
+    text: '네이티브캠퍼스의 기업 교육에서는 업무지시서를 직접 쓰고 반복 업무 하나를 에이전트에게 맡겨 봅니다.',
+  },
+  'ai-agent-work-check': {
+    ...AGENT,
+    title: '팀이 함께 확인하는 방법을 익히고 싶다면',
+    text: '네이티브캠퍼스의 기업 교육에서는 반복 업무 하나를 에이전트에게 맡기고, 나온 결과를 검증하는 법까지 실습합니다.',
+  },
+  'chatgpt-skydive': {
+    ...CHATGPT,
+    title: '팀이 함께 챗GPT를 업무에 쓰고 싶다면',
+    text: '네이티브캠퍼스의 기업 교육에서는 질문하는 법부터 ChatGPT 프로젝트로 업무 전용 AI를 만드는 것까지 실습합니다.',
+  },
+  'kartrider-ai-reinforcement-learning': {
+    ...CHATGPT,
+    title: '팀이 함께 AI를 업무에 쓰고 싶다면',
+    text: '네이티브캠퍼스의 기업 교육에서는 팀의 검토 기준을 ChatGPT 프로젝트에 담아 업무 전용 AI를 만들어 봅니다.',
+  },
+  'ai-training-vendor-questions': {
+    href: '/courses',
+    course: '기업 교육 과정',
+    title: '저희에게도 같은 질문을 보내 주세요',
+    text: '배울 사람과 업무, 쓸 수 있는 AI 도구를 알려 주시면 네이티브캠퍼스의 답을 보내 드립니다.',
+  },
+}
+
+export const teamOf = (slug: string): Team => TEAMS[slug] ?? DEFAULT_TEAM

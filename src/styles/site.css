@@ -744,6 +744,14 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 .post__file-meta { display: grid; gap: 2px; min-width: 0; }
 .post__file-name { font-weight: 600; overflow-wrap: anywhere; }
 .post__file-size { font-size: 14px; }
+/* 글 안 기업 교육 안내 — 내려받기 아래 한 줄, 자주 묻는 질문 앞 상자 (2026-12-17) */
+.post-team-line { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-muted); }
+.post-team-line a { color: var(--native-blue); text-decoration: underline; text-underline-offset: 3px; }
+.post-head ~ .post-team-line { margin-bottom: var(--space-4); }
+.post-team { display: grid; gap: var(--space-1); margin: var(--space-4) 0 var(--space-2); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-soft); }
+.post-team__title { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; }
+.post-team__text { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ink-muted); }
+.post-team__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin: var(--space-1) 0 0; }
 .post-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space-3); }
 .post-card { height: 100%; box-sizing: border-box; display: grid; gap: 10px; align-content: start; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); text-decoration: none; transition: transform .2s ease; }
 .post-card:hover { transform: translateY(-2px); }

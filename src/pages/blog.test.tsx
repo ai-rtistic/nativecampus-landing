@@ -3,8 +3,9 @@
  */
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { loadPosts, tagsOf, withTag } from '../content/blog'
-import { blogRoutes } from '../routes'
+import { loadPosts, POSTS, tagsOf, withTag } from '../content/blog'
+import { DEFAULT_TEAM, TEAMS } from '../content/blog/team'
+import { blogRoutes, ROUTES } from '../routes'
 import { BlogList } from './BlogList'
 import { BlogPost } from './BlogPost'
 
@@ -173,5 +174,35 @@ describe('목록 주제 거르기', () => {
   })
   it('모인 주제가 없으면 버튼 줄을 통째로 뺀다', () => {
     expect(renderToString(<BlogList posts={posts} />)).not.toContain('blog-tags')
+  })
+})
+
+describe('글 안 기업 교육 안내 (2026-12-17)', () => {
+  it('자주 묻는 질문 앞에 상자 하나, 내려받기가 없는 글엔 한 줄 안내가 없다', () => {
+    const html = renderToString(<BlogPost p={p} others={posts} />)
+    expect(html.match(/class="post-team"/g)?.length).toBe(1)
+    expect(html.indexOf('class="post-team"')).toBeGreaterThan(html.indexOf('id="왜-문서인가"'))
+    expect(html.indexOf('class="post-team"')).toBeLessThan(html.indexOf('id="자주-묻는-질문"'))
+    expect(html).not.toContain('post-team-line')
+  })
+  it('자주 묻는 질문이 없으면 본문 끝에', () => {
+    const html = renderToString(<BlogPost p={posts[1]} others={posts} />)
+    expect(html.indexOf('class="post-team"')).toBeGreaterThan(html.indexOf('본문.'))
+  })
+  it('내려받기 바로 아래에 한 줄, 본문은 빠지거나 두 번 나오지 않는다', () => {
+    const md = (og: string, body: string) => `---\ntitle: t\ndescription: d\ndate: 2026-12-09\n${og}---\n\n${body}`
+    const load = (raw: string) => loadPosts({ './posts/x.md': raw }, {}, { '/downloads/x.zip': 1000 })[0]
+    for (const post of [load(md('ogImage: og.jpg\n', '@[받기](x.zip)\n\n여는 글.')), load(md('', '여는 글.\n\n@[받기](x.zip)\n\n이어지는 글.'))]) {
+      const html = renderToString(<BlogPost p={post} others={[]} />)
+      expect(html.match(/class="post-team-line"/g)?.length).toBe(1)
+      expect(html.indexOf('post-team-line')).toBeGreaterThan(html.indexOf('class="post__file"'))
+      expect(html.match(/class="post__file"/g)?.length).toBe(1)
+      expect(html.match(/여는 글\./g)?.length).toBe(1)
+    }
+  })
+  it('올린 글마다 안내를 따로 적었고, 링크는 있는 과정 주소다', () => {
+    const paths = ROUTES.map((r) => r.path)
+    for (const post of POSTS) expect(Object.keys(TEAMS), post.slug).toContain(post.slug)
+    for (const t of [...Object.values(TEAMS), DEFAULT_TEAM]) expect(paths).toContain(t.href)
   })
 })
