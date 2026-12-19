@@ -250,7 +250,7 @@ export default {
       a: '2026년 과제는 4월에 세부 기획서를 쓰고 10월 말까지 이어 갔습니다. 7월 점검에서는 완성 후 1~2개월 테스트 기간을 두자는 이야기가 나왔습니다.',
     },
   ],
-  courses: ['/courses/ai-agent', '/courses/project'],
+  courses: ['/courses/manufacturing', '/courses/ai-agent', '/courses/project'],
   related: ['lig-nex1', 'nexon-korea', 'hanwha-solutions'],
   card: { line: '직원이 자기 업무용 AI 에이전트를 직접 만듭니다.', stat: { n: '2년', label: '프로젝트 멘토링' } },
 } satisfies Case

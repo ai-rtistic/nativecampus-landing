@@ -245,7 +245,7 @@ export default {
       a: '아닙니다. 실습은 모두 가상 데이터로 했습니다. 개인 기획안에는 데이터 사용 승인 조건을 따로 적고 코칭을 받았습니다.',
     },
   ],
-  courses: ['/courses/project', '/courses/vibe-coding', '/courses/chatgpt'],
+  courses: ['/courses/manufacturing', '/courses/project', '/courses/vibe-coding', '/courses/chatgpt'],
   related: ['hanwha-solutions', 'cosmax', 'naverpay'],
   card: { line: '같은 실무자들과 세 번째 과정을 이어 갔습니다.', stat: { n: '16시간', label: '코딩 에이전트 과정' } },
 } satisfies Case

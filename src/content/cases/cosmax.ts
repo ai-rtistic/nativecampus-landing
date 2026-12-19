@@ -197,7 +197,7 @@ export default {
       a: '9월 10일 워크숍부터 11월 12일 최종 결과물 제출까지 약 두 달입니다. 기술 강의는 10월 15일과 22일 이틀이었고, 개별 코칭은 그 사이에 이어졌습니다.',
     },
   ],
-  courses: ['/courses/project', '/courses/claude', '/courses/ai-agent'],
+  courses: ['/courses/manufacturing', '/courses/project', '/courses/claude', '/courses/ai-agent'],
   related: ['hansae', 'sk-es', 'hanwha-solutions'],
   card: { line: '연구원과 지원 부서가 각자 분석 도구를 만들었습니다.', stat: { n: '16명', label: '개인 과제' } },
 } satisfies Case

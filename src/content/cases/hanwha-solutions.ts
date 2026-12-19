@@ -248,7 +248,7 @@ export default {
       a: '인원현황 대시보드는 실제 월간 보고에 쓰인다고 참가자 보고서에 적혀 있습니다. 다른 참가자들도 대상 제품 확대나 다른 사업부 적용 같은 다음 계획을 남겼습니다.',
     },
   ],
-  courses: ['/courses/project', '/courses/claude', '/courses/vibe-coding'],
+  courses: ['/courses/manufacturing', '/courses/project', '/courses/claude', '/courses/vibe-coding'],
   related: ['hansae', 'cosmax', 'nexon-korea'],
   card: { line: '비개발 직무 20여 명이 각자 업무 도구를 만들었습니다.', stat: { n: '22건', label: '최종 산출물' } },
 } satisfies Case

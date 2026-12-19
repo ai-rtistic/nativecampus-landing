@@ -217,6 +217,57 @@ function Roles({ r }: { r: NonNullable<Course['roles']> }) {
   )
 }
 
+/** 실제로 만든 결과물의 전후 — 값은 링크한 사례 페이지에 있다 */
+function Results({ r }: { r: NonNullable<Course['results']> }) {
+  return (
+    <section className="cd-sec" aria-labelledby="results-title">
+      <div className="cd-sec__head">
+        <h2 id="results-title" className="cd-sec__h">{r.title}</h2>
+        <p className="cd-sec__sub">{r.note}</p>
+      </div>
+      <ul className="results">
+        {r.rows.map((x) => (
+          <li key={x.company + x.task}>
+            <span className="results__who">{x.company}</span>
+            <b className="results__task">{x.task}</b>
+            <p className="results__ba">
+              <span>
+                <small>전</small> {x.before}
+              </span>
+              <strong>
+                <small>후</small> {x.after}
+              </strong>
+            </p>
+            <a className="arrow caption" href={x.href} aria-label={`${x.company} 사례 보기`}>
+              사례 보기
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+/** 교육 전에 확인하는 것 — 질문과 그 답에 따라 바꾸는 것 */
+function Prep({ p }: { p: NonNullable<Course['prep']> }) {
+  return (
+    <section className="cd-sec" aria-labelledby="prep-title">
+      <div className="cd-sec__head">
+        <h2 id="prep-title" className="cd-sec__h">{p.title}</h2>
+        <p className="cd-sec__sub">{p.note}</p>
+      </div>
+      <ul className="rules">
+        {p.rows.map((x) => (
+          <li key={x.ask}>
+            <b>{x.ask}</b>
+            <span>{x.why}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 /** 과제를 데이터 사정으로 나눈 기록 — 막대 길이가 과제 수 */
 function DataCheck({ d }: { d: NonNullable<Course['dataCheck']> }) {
   const max = Math.max(...d.rows.map((x) => x.n))
@@ -315,6 +366,8 @@ export function CourseDetail({ c }: { c: Course }) {
           </section>
 
           {c.roles ? <Roles r={c.roles} /> : null}
+          {c.results ? <Results r={c.results} /> : null}
+          {c.prep ? <Prep p={c.prep} /> : null}
           {c.dataCheck ? <DataCheck d={c.dataCheck} /> : null}
           {c.rules ? <Rules r={c.rules} /> : null}
 
