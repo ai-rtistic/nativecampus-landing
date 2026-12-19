@@ -185,6 +185,89 @@ function Tutors() {
   )
 }
 
+/** 직무별 실습 예시 — 넓은 화면은 표, 좁은 화면은 직무마다 한 묶음 */
+function Roles({ r }: { r: NonNullable<Course['roles']> }) {
+  return (
+    <section className="cd-sec" aria-labelledby="roles-title">
+      <div className="cd-sec__head">
+        <h2 id="roles-title" className="cd-sec__h">{r.title}</h2>
+        <p className="cd-sec__sub">{r.note}</p>
+      </div>
+      <table className="roles">
+        <thead>
+          <tr>
+            <th scope="col">직무</th>
+            <th scope="col">손이 많이 가는 일</th>
+            <th scope="col">실습</th>
+            <th scope="col">남는 것</th>
+          </tr>
+        </thead>
+        <tbody>
+          {r.rows.map((x) => (
+            <tr key={x.role}>
+              <th scope="row">{x.role}</th>
+              <td data-label="손이 많이 가는 일">{x.now}</td>
+              <td data-label="실습">{x.practice}</td>
+              <td data-label="남는 것">{x.output}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  )
+}
+
+/** 과제를 데이터 사정으로 나눈 기록 — 막대 길이가 과제 수 */
+function DataCheck({ d }: { d: NonNullable<Course['dataCheck']> }) {
+  const max = Math.max(...d.rows.map((x) => x.n))
+  return (
+    <section className="cd-sec" aria-labelledby="data-title">
+      <div className="cd-sec__head">
+        <h2 id="data-title" className="cd-sec__h">{d.title}</h2>
+        <p className="cd-sec__sub">{d.note}</p>
+      </div>
+      <ul className="dcheck">
+        {d.rows.map((x) => (
+          <li key={x.label}>
+            <b>{x.label}</b>
+            <span className="dcheck__bar">
+              <i style={{ width: `${(x.n / max) * 100}%` }} aria-hidden="true" />
+              <span>{x.n}개</span>
+            </span>
+            <span className="dcheck__todo">{x.todo}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="cd-sec__note">
+        <a className="arrow" href={d.href}>{d.source}</a>
+      </p>
+    </section>
+  )
+}
+
+/** 업종 규정과 실습 — 원문 링크를 같이 둔다 */
+function Rules({ r }: { r: NonNullable<Course['rules']> }) {
+  return (
+    <section className="cd-sec" aria-labelledby="rules-title">
+      <div className="cd-sec__head">
+        <h2 id="rules-title" className="cd-sec__h">{r.title}</h2>
+        <p className="cd-sec__sub">{r.note}</p>
+      </div>
+      <ul className="rules">
+        {r.rows.map((x) => (
+          <li key={x.rule}>
+            <b>{x.rule}</b>
+            <span>{x.practice}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="cd-sec__note">
+        출처 · <a href={r.href} target="_blank" rel="noopener noreferrer">{r.source}</a>. 귀사에 적용되는 범위는 준법 · 보안 부서에서 확인해 주세요.
+      </p>
+    </section>
+  )
+}
+
 export function CourseDetail({ c }: { c: Course }) {
   const modules = c.moduleIds.map((id) => findModule(id)!).filter(Boolean)
   // 아래 '더하기'에 나오는 모듈은 위 목록에서 뺀다 — 같은 모듈이 두 번 보이고 시간 합계가 과정 길이를 넘던 문제 (2026-12-06 HR 관점 점검)
@@ -230,6 +313,10 @@ export function CourseDetail({ c }: { c: Course }) {
               ))}
             </ul>
           </section>
+
+          {c.roles ? <Roles r={c.roles} /> : null}
+          {c.dataCheck ? <DataCheck d={c.dataCheck} /> : null}
+          {c.rules ? <Rules r={c.rules} /> : null}
 
           {c.day ? (
             <>

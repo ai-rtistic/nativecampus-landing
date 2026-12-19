@@ -879,6 +879,33 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 .cd-sec__h { font-size: clamp(26px, 3.2vw, 36px); font-weight: 650; line-height: 1.2; letter-spacing: -.028em; text-wrap: balance; }
 .cd-sec__sub { font-size: 17px; line-height: 1.65; color: var(--ink-muted); }
 .cd-sec__note { font-size: 14px; color: var(--ink-muted); }
+.cd-sec__note a:not(.arrow) { color: var(--native-blue); text-decoration: underline; text-underline-offset: 3px; }
+/* 직무별 실습 · 데이터 나누기 · 업종 규정 (2026-12-19 금융권 보강) */
+.roles { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); font-size: 16px; line-height: 1.6; }
+.roles th, .roles td { text-align: left; vertical-align: top; padding: 16px 20px 16px 0; border-bottom: 1px solid var(--line); }
+.roles thead th { padding-block: 12px; font-size: 13px; font-weight: 600; color: var(--ink-muted); }
+.roles tbody th { width: 9.5em; font-weight: 650; }
+.roles td:nth-child(2) { width: 24%; color: var(--ink-muted); }
+.roles td:last-child { width: 20%; padding-right: 0; }
+@media (max-width: 860px) {
+  .roles, .roles tbody, .roles tr, .roles tbody th, .roles td { display: block; width: auto; }
+  .roles thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .roles tr { display: grid; gap: 10px; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+  .roles tbody th { padding: 0; border: 0; font-size: 19px; }
+  .roles td, .roles td:nth-child(2), .roles td:last-child { width: auto; padding: 0; border: 0; display: grid; grid-template-columns: 7.6em minmax(0, 1fr); gap: 10px; }
+  .roles td::before { content: attr(data-label); font-size: 13px; line-height: 1.95; color: var(--ink-muted); }
+}
+.dcheck, .rules { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.dcheck li { display: grid; grid-template-columns: 13em minmax(0, 1fr) 20em; gap: var(--space-3); align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.55; }
+.dcheck b, .rules b { font-weight: 650; }
+.dcheck__bar { display: flex; align-items: center; gap: 10px; padding-right: 3.2em; }
+.dcheck__bar i { flex: none; height: 14px; border-radius: 4px; background: var(--native-blue); }
+.dcheck__bar span { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dcheck__todo { color: var(--ink-muted); }
+.rules li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-4); padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.6; }
+@media (max-width: 860px) {
+  .dcheck li, .rules li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+}
 
 .fits-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .fits-grid li { padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface-soft); font-size: 17px; font-weight: 500; line-height: 1.5; display: grid; gap: 10px; align-content: start; }

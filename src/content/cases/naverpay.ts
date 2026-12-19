@@ -241,7 +241,7 @@ export default {
       a: '2기 수강생은 결제 기획, 제휴, 인사, 법무, 정산, CS, 재무, 마케팅 등 대부분 비개발 직무였습니다. 개발 환경은 사전 준비 기간에 설치했고 막히는 지점은 기술 튜터가 바로 풀었습니다.',
     },
   ],
-  courses: ['/courses/project', '/courses/vibe-coding', '/courses/ai-agent'],
+  courses: ['/courses/finance', '/courses/project', '/courses/vibe-coding', '/courses/ai-agent'],
   related: ['hanwha-solutions', 'nexon-korea', 'sk-es'],
   card: { line: '두 기수가 각자의 현업 과제를 끝까지 풀었습니다.', stat: { n: '46명', label: '두 기수' } },
 } satisfies Case

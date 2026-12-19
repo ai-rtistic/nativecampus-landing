@@ -50,10 +50,24 @@ describe('과정 페이지', () => {
   })
 })
 
+describe('데이터 나누기 · 업종 규정 근거 (2026-12-19)', () => {
+  const withData = COURSES.filter((c) => c.dataCheck)
+  it.each(withData.map((c) => [c.slug, c.dataCheck!] as const))('%s — 나눈 숫자는 링크한 사례 페이지에 있고 합계가 맞다', (_slug, d) => {
+    const k = CASES.find((x) => `/cases/${x.slug}` === d.href)!
+    const source = JSON.stringify(k.sections)
+    for (const r of d.rows) expect(source, `${r.label} ${r.n}개`).toContain(`${r.n}개`)
+    expect(d.note).toContain(`${d.rows.reduce((n, r) => n + r.n, 0)}개`)
+  })
+  it.each(COURSES.filter((c) => c.rules).map((c) => [c.slug, c.rules!] as const))('%s — 규정은 정부 원문을 링크한다', (_slug, r) => {
+    expect(new URL(r.href).hostname.endsWith('.go.kr')).toBe(true)
+  })
+})
+
 describe.runIf(hasSource)('과정 페이지 사실 검사 (유쳐 원본 대조)', () => {
   it.each(SLUGS)('%s — 숫자와 회사 이름은 원본에 있다', (slug) => {
     const c = COURSES.find((x) => x.slug === slug)!
-    const text = JSON.stringify({ ...c, slug: '', related: [], moduleIds: [] })
+    // 데이터 나누기(dataCheck)는 링크한 사례 페이지와, 규정(rules)은 정부 원문 링크로 따로 본다 (2026-12-19)
+    const text = JSON.stringify({ ...c, slug: '', related: [], moduleIds: [], dataCheck: undefined, rules: undefined })
     expect([...new Set(numbersIn(text))].filter((n) => !SOURCE.includes(n))).toEqual([])
     expect(c.cases.map((k) => k.company).filter((name) => !SOURCE.includes(name))).toEqual([])
   })

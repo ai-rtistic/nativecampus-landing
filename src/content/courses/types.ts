@@ -26,6 +26,12 @@ export type Course = {
   faq: { q: string; a: string }[]
   /** 한눈에 — 기간·대상·인원·방식 (원본 과정표 줄) */
   facts?: { label: string; value: string }[]
+  /** 직무별 실습 예시 — 전부 구성 예시다(운영 실적 아님). 카탈로그 모듈에 있는 실습만, 가상 데이터·공개 자료로 (2026-12-19 금융권 보강) */
+  roles?: { title: string; note: string; rows: { role: string; now: string; practice: string; output: string }[] }
+  /** 과제를 데이터 사정으로 나눈 실제 기록 — 사례 페이지에 있는 숫자만 */
+  dataCheck?: { title: string; note: string; rows: { label: string; n: number; todo: string }[]; source: string; href: string }
+  /** 업종 규정과 실습 — 공식 문서로 확인한 것만, 확인한 날과 원문 링크를 같이 적는다 */
+  rules?: { title: string; note: string; rows: { rule: string; practice: string }[]; source: string; href: string }
   /** 하루 시간표 예시 — learn 칸은 과정표 모듈(시간이 과정표와 같다), team은 팀 과제 */
   day?: { title: string; note: string; blocks: { module?: string; label?: string; hours: number; kind: 'learn' | 'team'; text?: string }[] }
   /** 며칠 더 하면 붙는 모듈과 그 예 */

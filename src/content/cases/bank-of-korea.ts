@@ -192,7 +192,7 @@ export default {
       a: '개념을 먼저 설명하고 작업 규칙 문서를 받은 에이전트가 자료 요약부터 장별 본문까지 단계별 파일을 남기게 했습니다. 문체와 그래프 모양은 별도 지침으로 고정했습니다.',
     },
   ],
-  courses: ['/courses/new-hire', '/courses/ai-agent'],
+  courses: ['/courses/finance', '/courses/new-hire', '/courses/ai-agent'],
   related: ['lig-nex1', 'samsung-ds', 'cosmax'],
   card: { line: '신입 행원이 공개 통계로 보고서를 쓰기까지.', stat: { n: '28시간', label: '4일 과정' } },
 } satisfies Case
