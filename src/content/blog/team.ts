@@ -56,6 +56,12 @@ export const TEAMS: Record<string, Team> = {
     title: '팀이 함께 AI를 업무에 쓰고 싶다면',
     text: '네이티브캠퍼스의 기업 교육에서는 팀의 검토 기준을 ChatGPT 프로젝트에 담아 업무 전용 AI를 만들어 봅니다.',
   },
+  'ai-training-plan-2027': {
+    href: '/courses/all-employees',
+    course: '전 직원 AI 교육',
+    title: '우리 회사 인원으로 시간표를 짜려면',
+    text: '대상 인원과 교육장 좌석 수, 팀별로 자주 쓰는 파일을 알려 주세요. 차수를 나누고 실습에 필요한 시간을 정리해 드립니다.',
+  },
   'ai-training-vendor-questions': {
     href: '/courses',
     course: '기업 교육 과정',

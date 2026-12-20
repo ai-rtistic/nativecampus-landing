@@ -371,6 +371,22 @@ export function CourseDetail({ c }: { c: Course }) {
           {c.dataCheck ? <DataCheck d={c.dataCheck} /> : null}
           {c.rules ? <Rules r={c.rules} /> : null}
 
+          {(!c.day || c.plansTitle) && (
+            <section className="cd-sec" aria-labelledby="plans-title">
+              <div className="cd-sec__head">
+                <h2 id="plans-title" className="cd-sec__h">{c.plansTitle ?? '구성 예시'}</h2>
+              </div>
+              <ul className="nc-facts">
+                {c.plans.map((p) => (
+                  <li key={p.name}>
+                    <span>{p.name}</span>
+                    <span>{p.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {c.day ? (
             <>
               <DayPlan day={c.day} />
@@ -391,22 +407,6 @@ export function CourseDetail({ c }: { c: Course }) {
           )}
 
           {c.extend ? <Extend ext={c.extend} day={c.day} /> : null}
-
-          {c.day ? null : (
-            <section className="cd-sec" aria-labelledby="plans-title">
-              <div className="cd-sec__head">
-                <h2 id="plans-title" className="cd-sec__h">구성 예시</h2>
-              </div>
-              <ul className="nc-facts">
-                {c.plans.map((p) => (
-                  <li key={p.name}>
-                    <span>{p.name}</span>
-                    <span>{p.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
 
           {rest.length > 0 && c.day ? (
             <section className="cd-sec" aria-labelledby="more-title">

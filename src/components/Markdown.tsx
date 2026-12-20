@@ -31,7 +31,7 @@ export function Inlines({ xs }: { xs: Inline[] }): ReactNode {
 }
 
 /** 코드 상자 — 프롬프트를 그대로 복사해 붙여 넣게 '복사' 버튼을 단다. 클립보드가 막힌 브라우저에서는 글을 선택해 둔다 */
-function CodeBlock({ code }: { code: string }) {
+export function CodeBlock({ code }: { code: string }) {
   const [done, setDone] = useState(false)
   const ref = useRef<HTMLElement>(null)
   const copy = async () => {

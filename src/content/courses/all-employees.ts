@@ -4,10 +4,10 @@ import type { Course } from './types'
 export default {
   slug: 'all-employees',
   kind: 'audience',
-  title: '전 직원 AI 교육 — 수백 명을 같은 기준으로, 차수를 나눠 | 네이티브캠퍼스',
+  title: '전 직원 AI 교육 — 반나절·하루·이틀 커리큘럼 | 네이티브캠퍼스',
   description:
     '전 직원 AI 교육을 반나절에서 2일 사이로 짭니다. 보안 수칙, 프롬프트, 문서 작성, AI 에이전트 실습까지 한 기준으로 맞춥니다. 한 차수는 40명이 기준이고 더 많으면 차수를 나눕니다.',
-  h1: '전 직원 AI 교육, 모두 같은 출발선에서',
+  h1: '전 직원 AI 교육',
   kicker: '전 직원 · 반나절~2일 · 차수 운영',
   answer:
     '네이티브캠퍼스의 전 직원 AI 교육은 모든 직원이 같은 기준으로 생성형 AI를 쓰게 하는 과정입니다. 반나절에서 2일까지 짭니다. 한 차수는 40명이 기준이며 인원이 많으면 같은 내용을 차수로 나눠 반복합니다. LIG D&A · 셀트리온 · 삼성전자 DS부문 임직원 교육을 맡았습니다.',
@@ -18,9 +18,10 @@ export default {
     '사내 자료를 외부 AI에 넣지 않는 기준부터 세워야 할 때',
   ],
   moduleIds: ['genai-basics', 'ai-policy', 'prompt-engineering', 'custom-ai-gems', 'ai-writing', 'deep-research', 'agent-workspace', 'agent-first-result'],
+  plansTitle: '전 직원 교육은 며칠이 적당할까요?',
   plans: [
-    { name: '반나절(4시간)', detail: 'AI 원리와 보안 수칙을 먼저 봅니다. 이어서 사내 활용 기준을 정하고 프롬프트를 2시간 실습합니다.' },
-    { name: '1일(7시간)', detail: '반나절 구성에 내 업무 전용 AI 만들기와 메일 · 회의록 작성 실습을 더합니다.' },
+    { name: '반나절(4시간)', detail: '공통 사용 기준을 정하는 게 목표라면 반나절로 시작합니다. AI 원리와 보안 수칙을 익히고 프롬프트를 2시간 실습합니다.' },
+    { name: '1일(7시간)', detail: '메일과 회의록을 직접 작성해 보려면 하루를 권합니다. 오후에는 우리 팀의 작성 기준을 담은 업무 전용 AI를 만듭니다.' },
     { name: '2일', detail: '첫날 구성 뒤에 AI 에이전트를 다룹니다. 작업 폴더 정리부터 뉴스 브리핑 대시보드까지 직접 만듭니다.' },
   ],
   cases: [

@@ -4,13 +4,22 @@ import type { Course } from './types'
 export default {
   slug: 'ai-agent',
   kind: 'topic',
-  title: 'AI 에이전트 교육 — 반복 업무를 에이전트에게 맡기는 실습 | 네이티브캠퍼스',
+  title: 'AI 에이전트 교육 — 엑셀 취합 실습과 기업별 결과물 | 네이티브캠퍼스',
   description:
     'AI 에이전트 교육. 챗봇과 에이전트의 차이부터 업무지시서, Skills, MCP 연결, 멀티에이전트, Agent SDK까지 실습합니다. 넥슨코리아·LIG D&A·SK E&S에서 에이전트 과정을 운영했습니다.',
   h1: 'AI 에이전트 교육',
   kicker: '에이전트 입문 · 멀티에이전트 · Agent SDK',
   answer:
     '네이티브캠퍼스의 AI 에이전트 교육은 파일을 읽고 일을 마무리하는 AI를 업무에 붙이는 과정입니다. 1일 7시간에서 2일 동안 업무지시서와 Skills로 반복 업무 하나를 맡기고 결과를 검증하는 법까지 익힙니다. 넥슨코리아, LIG D&A, SK E&S에서 에이전트 과정을 운영했습니다.',
+  results: {
+    title: 'AI 에이전트 교육에서 만든 결과물',
+    note: '두 회사의 실습에는 가상 파일과 공개 자료를 썼습니다. 지점별 매출을 합칠 때는 같은 주문이 여러 파일에 있어도 한 번만 집계되는지 확인했습니다.',
+    rows: [
+      { company: 'LIG D&A', task: '지점별 매출 취합', before: '지점 5곳 매출 파일', after: '표준 시트 하나', href: '/cases/lig-nex1' },
+      { company: '한세실업', task: '원가 자료 정리', before: '테크팩 PDF', after: '코스팅 시트 한 행', href: '/cases/hansae' },
+      { company: 'LIG D&A', task: '뉴스 리서치', before: '공개 뉴스', after: '출처가 달린 기사 시트와 Word 보고서', href: '/cases/lig-nex1' },
+    ],
+  },
   fits: [
     '챗봇 답을 복사해 엑셀에 붙이는 일이 매일 반복될 때',
     '같은 양식과 기준을 AI에게 매번 다시 설명하고 있을 때',

@@ -41,8 +41,8 @@ export type Route = HeadInfo & {
 const home: Route = {
   path: '/',
   // 탭에서 잘리지 않게 짧게, 이름은 한글로 (2026-12-03 오너). 숫자는 description과 첫 화면에 있다
-  title: '검증된 AI 기업교육 - 네이티브캠퍼스',
-  description: '6,000명 이상이 수료한 AI 기업교육. 귀사 업무를 먼저 듣고 커리큘럼을 짜고 회사 업무를 본뜬 예제로 실습합니다. 전 직원·신입·직무·리더·프로젝트형.',
+  title: '기업 AI 교육 | 네이티브캠퍼스',
+  description: '네이티브캠퍼스의 기업 AI 교육은 전 직원 생성형 AI 기초부터 직무별 업무 자동화, AI 에이전트 실습까지 다룹니다. 6,000명 이상이 수료한 교육의 커리큘럼과 기업 사례, 견적 기준을 확인하세요.',
   jsonLd: [faqLd(faq.items)],
   sources: ['src/content/home.ts', 'src/sections'],
   render: () => <Home />,

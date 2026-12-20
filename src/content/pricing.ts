@@ -7,9 +7,11 @@ import { CAPACITY, MIN_BILLABLE_HOURS_PER_DAY, TRAINEES_PER_TUTOR, BASE_CLASS_SI
 import { tutorsFor } from '../lib/cohorts'
 import type { QuoteInput } from '../lib/quote'
 
+export const dayExample = { headcount: 30, days: 1, hoursPerDay: 7, mode: 'onsite', cohorts: null } satisfies QuoteInput
+
 export const pricingCopy = {
-  title: '기업 AI 교육 비용 — 비용이 정해지는 방식 | 네이티브캠퍼스',
-  description: '기업 AI 교육 비용은 교육 시간, 인원에 따라 붙는 기술 튜터 수, 출강 여부로 정해집니다. 인원·시간별 구성 예시와 따로 붙는 항목, 품의 서류를 정리했습니다. 금액은 문의 후 견적서로 드립니다.',
+  title: '기업 AI 교육 비용 — 30명 하루 출강 견적 예시와 요청서 | 네이티브캠퍼스',
+  description: '기업 AI 교육 비용은 교육 시간, 인원에 따라 붙는 기술 튜터 수, 출강 여부로 정해집니다. 30명 하루 출강 예시와 추가 비용 항목을 보고 견적 요청문을 복사해 쓰세요. 금액은 문의 후 견적서로 드립니다.',
   h1: '기업 AI 교육 비용은 이렇게 정해집니다',
   eyebrow: '교육 비용',
   answer: `네이티브캠퍼스의 기업 AI 교육 비용은 교육 시간, 인원에 따라 붙는 기술 튜터 수, 출강인지 비대면인지로 정해집니다. 출강은 하루 최소 ${MIN_BILLABLE_HOURS_PER_DAY}시간으로 계산하고 한 차수는 ${CAPACITY.lecture}명을 기준으로 합니다. 금액은 조건을 알려 주시면 견적서로 드립니다.`,
@@ -29,7 +31,7 @@ export const pricingCopy = {
   examples: [
     { label: '15명 · 반나절', q: { headcount: 15, days: 1, hoursPerDay: 4, mode: 'onsite', cohorts: null } },
     { label: '30명 · 2시간 특강', q: { headcount: 30, days: 1, hoursPerDay: 2, mode: 'onsite', cohorts: null } },
-    { label: '30명 · 하루', q: { headcount: 30, days: 1, hoursPerDay: 7, mode: 'onsite', cohorts: null } },
+    { label: '30명 · 하루', q: dayExample },
     { label: '40명 · 하루', q: { headcount: 40, days: 1, hoursPerDay: 8, mode: 'onsite', cohorts: null } },
     { label: '40명 · 이틀', q: { headcount: 40, days: 2, hoursPerDay: 7, mode: 'onsite', cohorts: null } },
     { label: '15명 · 비대면 반나절', q: { headcount: 15, days: 1, hoursPerDay: 4, mode: 'remote', cohorts: null } },

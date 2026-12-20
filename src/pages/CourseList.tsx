@@ -5,10 +5,10 @@ import { COURSES } from '../content/courses'
 import { CATALOG } from '../data/catalog'
 
 export const courseListCopy = {
-  title: 'AI 기업교육 과정 — 대상별·주제별 커리큘럼 | 네이티브캠퍼스',
+  title: '기업 AI 교육 커리큘럼 — 전 직원·직무별·리더 과정 | 네이티브캠퍼스',
   description: '전 직원, 신입, 직무별, 리더, 프로젝트형 AI 교육과 AI 에이전트·클로드·챗GPT·바이브코딩·코덱스·LLM 위키 교육, 제조업·금융권 과정, 부산·경남과 대전·충청 출강. 귀사 업무에 맞춰 다시 짜는 출발점입니다.',
-  h1: '과정표는 메뉴가 아닙니다.',
-  lede: '출발점입니다. 누구를 가르칠지, 어떤 도구를 쓸지에서 시작해 귀사에 맞게 다시 짭니다.',
+  h1: '기업 AI 교육 커리큘럼',
+  lede: '전 직원이 공통으로 배울 과정과 각 부서의 업무를 실습할 과정을 골라 보세요. 교육 시간과 실습 도구는 회사 상황에 맞게 조정합니다.',
 }
 
 export function CourseList() {
@@ -23,9 +23,14 @@ export function CourseList() {
       <div className="wrap">
         <Crumbs items={[{ name: '과정', path: '/courses' }]} />
         <header className="spec-hero">
-          <p className="eyebrow">AI 기업교육 과정</p>
+          <p className="eyebrow">대상별 · 주제별 과정</p>
           <h1 className="title">{courseListCopy.h1}</h1>
           <p className="subtitle muted">{courseListCopy.lede}</p>
+          <nav className="links-row" aria-label="교육 기획 자료">
+            <a className="arrow" href="/blog/ai-training-plan-2027">전 직원 교육 계획안</a>
+            <a className="arrow" href="/blog/ai-training-vendor-questions">교육 업체 비교표</a>
+            <a className="arrow" href="/pricing">인원별 견적 기준</a>
+          </nav>
         </header>
       </div>
       {groups.map((g, i) => (

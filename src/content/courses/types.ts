@@ -20,6 +20,8 @@ export type Course = {
   /** 카탈로그 모듈 id — 주로 넣는 순서대로 (4~8) */
   moduleIds: string[]
   /** 구성 예시 (2~3) */
+  /** 하루 시간표 위에서 기간별 구성을 비교할 때 사용 */
+  plansTitle?: string
   plans: { name: string; detail: string }[]
   /** 운영 사례 — 사례 페이지가 있으면 href. 대기업만 실명, 과정명 금지 */
   cases: { company: string; text: string; href?: string }[]

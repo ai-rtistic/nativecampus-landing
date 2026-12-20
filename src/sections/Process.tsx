@@ -22,6 +22,11 @@ export function Process() {
             </li>
           ))}
         </ol>
+        <nav className="links-row" aria-label="기업 교육 준비 자료">
+          <a className="arrow" href="/blog/ai-training-plan-2027">2027년 교육 계획안</a>
+          <a className="arrow" href="/blog/ai-training-vendor-questions">교육 업체 비교표</a>
+          <a className="arrow" href="/pricing">교육 비용과 견적 예시</a>
+        </nav>
       </div>
     </section>
   )
