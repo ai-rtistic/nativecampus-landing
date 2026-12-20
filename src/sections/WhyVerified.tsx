@@ -1,14 +1,9 @@
 import type { CSSProperties } from 'react'
 import { why } from '../content/home'
 import { CASES } from '../content/cases'
-import { ScrollWords } from '../components/ScrollWords'
 import { PhotoScene } from './PhotoScene'
 import { RepeatTimeline } from './RepeatTimeline'
 
-/**
- * 왜 검증됐는가 — 주장('검증된') 바로 다음에 증거. 나열하지 않고 한 장에 하나씩:
- * 제목 → 실제 현장 사진이 넘어가며 숫자 셋 → 다시 부른 기록(달력) → 맡긴 곳과 한 교육(멈춘 목록).
- */
 /** 목록의 회사 이름 → 사례 주소. 목록은 '삼성전자 DS'처럼 줄여 쓰므로 앞부분이 같으면 같은 회사로 본다 */
 const CASE_SLUG: Record<string, string> = Object.fromEntries(
   why.ledger.flatMap(([org]) => {
@@ -20,12 +15,6 @@ const CASE_SLUG: Record<string, string> = Object.fromEntries(
 export function WhyVerified() {
   return (
     <>
-      <section id="why" className="why-head" aria-labelledby="why-title">
-        <div className="wrap">
-          <p className="eyebrow">{why.eyebrow}</p>
-          <ScrollWords as="h2" id="why-title" lines={why.lines} />
-        </div>
-      </section>
       <PhotoScene />
       <RepeatTimeline />
       <section className="section section--soft ledger" aria-labelledby="ledger-title">

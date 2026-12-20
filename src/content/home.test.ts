@@ -1,6 +1,8 @@
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import { audiences, faq, hero, how, proof } from './home'
+import { audiences, faq, hero, how, proof, why } from './home'
+import { PhotoScene } from '../sections/PhotoScene'
+import { createElement } from 'react'
 import { ROUTES } from '../routes'
 import { COURSES } from './courses'
 import { glyphsFor } from '../lib/hangul'
@@ -24,6 +26,17 @@ describe('설계 방식 — 커서가 쳐 넣는 마지막 문장', () => {
   })
   it('제목은 휴대폰에서 "우리 회사 / 업무로"로 갈라지지 않는다 — 셋을 붙는 공백으로 묶는다', () => {
     expect(how.title).toContain('우리 회사 업무로')
+  })
+})
+
+describe('교육 현장 갤러리', () => {
+  it('스크롤 효과 없이 첫 렌더에 사진 세 장과 원본 링크를 모두 담는다', () => {
+    const html = renderToString(createElement(PhotoScene))
+    expect(html).not.toContain('data-fx')
+    expect(html.match(/<img /g)).toHaveLength(3)
+    for (const photo of why.scenes) expect(html).toContain(`href="${photo.src}"`)
+    expect(html).toContain(why.headline.count)
+    expect(html).toContain(why.sceneNote)
   })
 })
 

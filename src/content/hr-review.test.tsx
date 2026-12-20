@@ -63,7 +63,7 @@ describe('프로젝트형 — 1:1 코칭은 강사와 기술 튜터가 함께', 
 
 describe("'자기 업무로 실습' — 실습은 업무를 본뜬 예제(가상 데이터)라는 FAQ와 맞춘다", () => {
   it('홈 숫자 띠 · 수업 방식 문장 · 브랜드 한 줄', () => {
-    for (const s of [...why.scenes.map((i) => i.line), how.capAfter, how.aria]) {
+    for (const s of [...Object.values(why.headline), how.capAfter, how.aria]) {
       expect(s).not.toMatch(/업무로 실습/)
     }
   })

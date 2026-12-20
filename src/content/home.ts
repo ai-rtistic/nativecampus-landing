@@ -111,17 +111,13 @@ export const made = {
  * 사실 출처: 유쳐 content.ts stats, cases.ts(반복 운영·기간), instructor.ts history(회사·과정 성격, 과정명은 쓰지 않는다).
  */
 export const why = {
-  eyebrow: '왜 검증됐다고 말하는가',
-  /** 스크롤에 맞춰 단어가 하나씩 진해진다 */
-  lines: ['검증은 숫자로 말하겠습니다.'],
-  /**
-   * 사진 장면 — 실제 교육 현장 사진(얼굴 가림)이 스크롤에 맞춰 넘어가고, 사진마다 사실 하나.
-   * 사진은 유쳐 public/assets/cases/case-1~3 (실제 현장). 사진에 회사 이름을 붙이지 않는다 — 업종 꼬리표만.
-   */
+  period: '2024–2026',
+  headline: { subject: '기업·기관', count: '50곳 이상', action: 'AI 교육을 맡겼습니다.' },
+  // 실제 교육 현장. 회사명은 표시하지 않고 업종만 안내한다.
   scenes: [
-    { src: '/images/field/field-2.webp', pos: '50% 72%', tag: '제조 · 대기업', big: '50곳 이상', line: '2024~2026년, 기업과 기관이 교육을 맡겼습니다.' },
-    { src: '/images/field/field-1.webp', tag: 'IT · 핀테크', big: '6,000명', line: '이 자리에 앉아 자기 업무를 본뜬 예제로 실습했습니다.' },
-    { src: '/images/field/field-3.webp', tag: '금융 · 공공', big: '4.8 / 5', line: '그래서, 다음 교육도 맡겼습니다.' },
+    { src: '/images/field/field-2.webp', tag: '제조 · 대기업', height: 1200 },
+    { src: '/images/field/field-1.webp', tag: 'IT · 핀테크', height: 900 },
+    { src: '/images/field/field-3.webp', tag: '금융 · 공공', height: 1200 },
   ],
   sceneNote: '실제 교육 현장입니다. 얼굴과 화면은 가렸습니다.',
   /**
@@ -131,7 +127,6 @@ export const why = {
   repeat: {
     /** 만족도와 이어진 교육을 함께 (2026-12-03 오너: 높은 만족도 → 추가·심화 교육으로 이어진 사례가 문구에 들어가야 한다) */
     title: '한 번 맡긴 회사가, 다음 교육도 맡겼습니다.',
-    /** 4.8은 바로 앞 사진 장면 마지막 장('그래서, 다음 교육도 맡겼습니다.')이 맡는다 — 같은 숫자를 잇달아 두 번 쓰지 않는다 */
     sub: '다음 기수로 다시 열거나, 직무·에이전트·프로젝트 심화 과정으로 이어졌습니다.',
     axis: { from: '2025-06', to: '2026-12' },
     rows: [

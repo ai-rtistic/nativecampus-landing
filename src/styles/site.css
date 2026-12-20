@@ -337,13 +337,6 @@ button.nc-chip { font: inherit; font-size: 14px; cursor: pointer; }
   .marquee__row[aria-hidden] { display: none; }
 }
 
-/* 단어가 하나씩 진해지는 문장 */
-.words { --p: 1; margin: var(--space-2) 0 0; max-width: 16em; font-size: clamp(32px, 5vw, 64px); font-weight: 650; letter-spacing: -.035em; line-height: 1.16; }
-.fx .words { --p: 0; }
-.words__line { display: block; }
-/* 문장이 화면 가운데를 지나는 동안(진행률 .05~.6) 단어 n개가 차례로 켜진다 */
-.words__w { opacity: calc(.16 + .84 * clamp(0, (var(--p) - .05) / .55 * (var(--n) + 2) - var(--i), 1)); }
-
 .ledger__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-3); border-top: 1px solid var(--line); }
 .ledger__grid li { border-bottom: 1px solid var(--line); transition-delay: calc(var(--d, 0) * 40ms); }
 .ledger__grid li, .ledger__grid a { display: flex; align-items: baseline; gap: 10px; padding: 16px 0; min-width: 0; }
@@ -461,45 +454,51 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 /* 가장 긴 문구('우리 업무에 딱 맞는')가 320px 폰에서도 한 줄에 들어가게 화면 너비에 맞춰 줄인다 */
 .hero__title { font-size: clamp(34px, 11.4vw, 96px); }
 
-/* ══ 왜 검증됐는가 — 증거를 한 장에 하나씩 (2026-12-03) ══ */
-.why-head { padding: var(--space-16) 0 var(--space-6); }
-@media (max-width: 720px) { .why-head { padding: var(--space-12) 0 var(--space-4); } }
-
-/* 사진 장면 — 둥근 틀 안에서 실제 현장 사진이 스크롤에 맞춰 넘어간다. 화면 전체를 덮지 않는다 */
-.shots { --p: 1; }
-.fx .shots { --p: 0; }
-.shots .pin__in { padding: 0 0 var(--space-8); }
-.shots__frame { display: grid; gap: var(--space-2); }
-.shots__item { position: relative; margin: 0; overflow: hidden; display: grid; align-items: end; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); isolation: isolate; color: var(--on-stage); background: var(--stage); }
-.shots__item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); }
-.shots__item::after { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--stage) 46%, transparent); }
-.shots__item figcaption { position: relative; z-index: 1; padding: var(--space-6); display: grid; gap: 6px; }
-.shots__big { font-size: clamp(40px, 6.4vw, 88px); font-weight: 650; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; }
-.shots__line { font-size: clamp(17px, 1.8vw, 22px); font-weight: 500; letter-spacing: -.015em; max-width: 24em; }
-.shots__where { position: absolute; top: 18px; left: 18px; z-index: 1; padding: 4px 12px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--stage) 55%, transparent); color: var(--on-stage); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.shots__note { margin-top: var(--space-2); }
-@media (max-width: 720px) { .shots__item { aspect-ratio: 1; } .shots__item img { object-position: var(--pos-m, 50% 85%); } .shots__item figcaption { padding: var(--space-3); } }
-/* 고정 장면: 틀 안에 사진을 겹쳐 놓고, 진행률에 따라 다음 사진이 겹쳐 떠오른다(교차 페이드).
-   사진마다: 선명하게 보인다 → 스크롤하면 살짝 어두워지며 숫자가 올라온다 → 숫자가 빠지고 다음 사진이 떠오른다.
-   --t는 -0.3에서 시작한다(첫 사진을 잠깐 그대로 보여 주되 빈 화면이 길지 않게). */
-.fx .pin--always { height: calc(100vh + var(--n) * 40vh); }
-.fx .pin--always .pin__in { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 60px 0 0; box-sizing: border-box; display: grid; align-items: center; }
-.fx .shots__frame { position: relative; display: block; height: min(64vh, 600px); border-radius: var(--radius-lg); overflow: hidden; background: var(--stage); }
-.fx .shots__item {
-  position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0;
-  --t: calc(var(--p) * (var(--n) - .7) - .3);
-  --d: calc(var(--t) - var(--k));
-  --rv: clamp(0, (var(--d) + .62) / .3, 1);
-  --in: clamp(0, (var(--d) + .24) / .24, 1);
-  --out: clamp(0, (var(--d) - .16) / .2, 1);
-  opacity: var(--rv);
+/* 교육 현장 — 스크롤 고정 없이 세 장을 한 번에 보여 준다. */
+.shots { padding: clamp(52px, 5vw, 78px) 0 var(--space-4); text-align: center; }
+.shots__period { margin-bottom: var(--space-2); font-size: clamp(15px, 1.35vw, 19px); font-weight: 600; line-height: 1.45; letter-spacing: -.02em; }
+.shots__title { font-size: clamp(40px, 4.2vw, 60px); font-weight: 680; line-height: 1.13; letter-spacing: -.047em; }
+.shots__grid { display: grid; grid-template-columns: 1fr 1.54fr 1fr; gap: clamp(12px, 1.3vw, 20px); margin-top: clamp(32px, 3.3vw, 48px); }
+.shots__item { position: relative; overflow: hidden; height: clamp(235px, 23vw, 330px); border-radius: 22px; background: var(--surface-soft); }
+.shots__item img { width: 100%; height: 100%; object-fit: cover; object-position: 63% 59%; }
+/* 첫 사진은 천장을 덜어 내고 수강생 쪽을 보여 준다. */
+.shots__item:first-child img { object-position: 50% 100%; transform-origin: 50% 100%; scale: 1.66; }
+.shots__item:last-child img { object-position: 46% 67%; }
+.shots__note { margin-top: 19px; letter-spacing: -.01em; }
+.shots__plus { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: var(--surface); background: rgb(16 16 18 / 72%); backdrop-filter: blur(12px); }
+.shots__item .shots__plus { position: absolute; right: 14px; bottom: 14px; }
+.shots__plus::before, .shots__plus::after { content: ''; grid-area: 1 / 1; width: 44%; height: 2px; border-radius: 2px; background: currentColor; }
+.shots__plus::after { transform: rotate(90deg); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shots__item img { transition: transform .5s cubic-bezier(.2, .75, .25, 1); }
+  .shots__item:hover img { transform: scale(1.04); }
 }
-.fx .shots__item:first-child { --rv: 1; }
-.fx .shots__item:last-child { --out: 0; }
-.fx .shots__item::after { display: none; }
-.fx .shots__item img { filter: brightness(calc(1 - .5 * var(--in))); transform: scale(calc(1.06 - .06 * var(--rv) + .02 * var(--in))); }
-.fx .shots__item figcaption { opacity: calc(var(--in) * (1 - var(--out))); transform: translateY(calc((1 - var(--in)) * 24px - var(--out) * 16px)); }
-@media (max-width: 720px) { .fx .shots__frame { aspect-ratio: auto; height: min(72svh, 640px); } }
+@media (max-width: 700px) {
+  .shots { padding: 46px 0 var(--space-2); }
+  .shots__period { font-size: 14px; margin-bottom: 12px; }
+  .shots__title { font-size: clamp(24px, 7.5vw, 37px); line-height: 1.18; }
+  .shots__grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+  .shots__item { height: 33vw; border-radius: 15px; }
+  .shots__item:first-child img { scale: 1.56; }
+  .shots__item:nth-child(2) { grid-column: 1 / -1; grid-row: 1; height: 49vw; }
+  .shots__item .shots__plus { width: 27px; height: 27px; right: 9px; bottom: 9px; }
+  .shots__note { margin-top: var(--space-2); font-size: 12px; }
+}
+
+/* 사진 확대 */
+html:has(.shots__viewer[open]) { overflow: hidden; }
+.shots__viewer { margin: auto; max-width: 92vw; max-height: 95dvh; padding: 0; border: 0; border-radius: 20px; color: var(--on-stage); background: #18181b; }
+.shots__viewer::backdrop { background: rgb(0 0 0 / 80%); backdrop-filter: blur(16px); }
+.shots__viewer img { display: block; margin: auto; max-width: 92vw; max-height: calc(95dvh - 72px); object-fit: contain; }
+.shots__viewer button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; cursor: pointer; }
+.shots__close { position: absolute; top: 12px; right: 12px; }
+.shots__close .shots__plus { width: 38px; height: 38px; transform: rotate(45deg); }
+.shots__controls { display: flex; align-items: center; gap: 8px; padding: 14px 16px; font-size: 15px; }
+.shots__controls span { margin-right: auto; }
+.shots__controls button { background: #343436; }
+.shots__controls button::before { content: ''; width: 10px; height: 10px; border: solid currentColor; border-width: 2px 2px 0 0; transform: translateX(-2px) rotate(45deg); }
+.shots__controls button:first-of-type::before { transform: translateX(2px) rotate(-135deg); }
+.shots__controls button:hover { background: #48484b; }
 
 /* 다시 부른 기록 — 같은 시간축 위의 달력 */
 .repeat { --p: 1; --fill: clamp(0, (var(--p) - .1) / .6, 1); }
@@ -572,10 +571,6 @@ html:not(.fx) .flow__cap--before { visibility: hidden; }
 /* 2차 검토 반영 */
 /* 폰: 설계 방식 그림이 접히며 구역 높이가 줄면 아래 앵커(#quote 등)가 지나쳐 멈춘다 — 폰에서는 접지 않고 지우기만 한다 */
 @media (max-width: 720px) { .fx .how { --fold: 0; } .fx .flow__cap--before { visibility: hidden; } }
-/* 사진 장면: 앞 사진의 현장 꼬리표는 숫자와 함께 빠진다(다음 꼬리표와 겹치지 않게) */
-.fx .shots__where { opacity: calc(1 - var(--out)); }
-/* 폰: 가로 사진을 세로 틀에 넣으면 천장이 반이다 — 아래쪽(사람)을 기준으로 당겨 본다 */
-@media (max-width: 720px) { .fx .shots__item img { transform-origin: 50% 90%; transform: scale(calc(1.34 - .06 * var(--rv) + .02 * var(--in))); } }
 /* 줄어든 시간: 줄기 전에는 교육 후 막대를 회색으로 — 첫 화면이 '변화 없음'으로 읽히지 않게 */
 .saved { --started: clamp(0, (var(--p) - .18) * 30, 1); }
 .saved__bar--after .saved__fill { background: color-mix(in srgb, var(--native-blue) calc(var(--started) * 100%), color-mix(in srgb, var(--ink) 22%, transparent)); }
