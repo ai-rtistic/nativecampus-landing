@@ -33,7 +33,7 @@ const target = {
   scope: "nativecampus.com's pages",
   what: 'native campus 사이트 글자만 담은',
   root: `  --font-sans: 'Native Campus Sans', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;`,
-  files: () => walk('src', 'fonts.css'),
+  files: () => [...walk('src', 'fonts.css'), ...walk('sample-src/web', 'fonts.css')],
 }
 const OUT_FONT = target.font
 const OUT_CSS = target.css

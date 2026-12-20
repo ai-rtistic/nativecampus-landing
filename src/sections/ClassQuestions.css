@@ -1,0 +1,30 @@
+.cq{border-bottom:1px solid var(--line);word-break:keep-all}
+.cq-layout{display:grid;grid-template-columns: 4.9fr 7.1fr;gap:3%;align-items:center}
+.cq-intro .title{margin:16px 0 24px;line-height:1.14;letter-spacing:-.04em;font-size:clamp(32px,3.9vw,54px)}
+.cq-intro .subtitle{font-size:clamp(17px,1.45vw,20px);line-height:1.6;max-width:21em;text-wrap:pretty}
+.cq-intro .nc-btn{margin-top:32px;gap:12px}
+.cq-visual{text-align:center;container-type:inline-size}
+.cq-screen{margin:auto;width:88%;border:1.55cqw solid #171719;outline:1px solid #a6a7ab;border-radius:3.2cqw 3.2cqw 0 0;overflow:hidden}
+.cq-screen a{display:block;position:relative;aspect-ratio:1350/740;background:var(--surface-soft)}
+.cq-screen iframe{position:absolute;inset:0;width:1350px;height:740px;border:0;transform:scale(var(--scale,0));transform-origin:left top;pointer-events:none}
+.cq-days{display:flex;align-items:center;justify-content:center;gap:4px}
+.cq-days button{font-size:clamp(13px,2.35cqw,16px);padding:6px 2.2cqw;border-radius:30px;color:var(--ink-muted);font-weight:500;cursor:pointer;min-height:36px}
+
+.cq-days button[aria-pressed=true]{color:var(--on-blue);background:var(--native-blue)}
+.cq-days button[aria-pressed=false]:hover{background:var(--surface-soft);color:var(--ink)}
+.cq-foot{height:2.6cqw;background:#c6c8ce;border-bottom: .7cqw solid #9fa1a7;border-radius:.35cqw .35cqw 5cqw 5cqw / .35cqw .35cqw 2cqw 2cqw;margin-bottom:20px}
+.cq-foot:before{display:block;content:'';margin:auto;width:15%;height:1.1cqw;background:#8b8d94;border-radius:0 0 10px 10px}
+@media(max-width:840px){
+ .cq-layout{grid-template-columns:1fr;gap:32px;max-width:670px}
+ .cq-intro .title{font-size:clamp(28px,8.5vw,44px);margin:10px 0 16px}
+ .cq-intro .nc-btn{margin-top:20px}
+}
+@media(max-width:520px){
+ .cq{padding:40px 0}
+ .cq-intro .subtitle{font-size:16px}
+ .cq-screen{width:96%;border-radius:16px 16px 0 0}
+ .cq-days button{padding-inline:clamp(5px,2vw,10px)}
+}
+.cq-days .cq-play{display:grid;place-items:center;padding:0;width:36px;height:36px;background:var(--surface-soft)}
+.cq-days .cq-play:hover{color:var(--native-blue)}
+@media(prefers-reduced-motion:reduce){.cq-days .cq-play{display:none}}

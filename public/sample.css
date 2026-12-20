@@ -1,0 +1,33 @@
+#dock button[aria-disabled="true"]{color:#808692;cursor:help}
+#world[data-tool=move] .it{cursor:zoom-in}
+#world[data-tool=move] .ln path{cursor:default}
+#world[data-tool=move] .it:has(.tx):hover{outline-offset:2px}
+#info{cursor:pointer}
+#loginPanel{width:min(328px,90vw);padding:18px 20px;line-height:1.6;font-size:14px}
+#loginPanel strong{font-size:17px}
+#loginPanel p{margin:8px 0 12px;color:var(--on-sky)}
+#loginPanel button{border-radius:12px;background:var(--soft);font-weight:600;min-height:42px;width:100%}
+#loginPanel button:hover{background:var(--blue-soft);color:var(--blue)}
+#big .reading{padding:32px;border-radius:18px;font-size:clamp(24px,3.8vw,54px);max-width:min(90vw,1000px);white-space:pre-wrap;background:white;line-height:1.38}
+#big img{background:white}
+#people{font-size:13px}
+#clearInk{font-weight:550;white-space:nowrap;padding:0 13px;height:40px;border-radius:20px;background:#ffffffad}
+#clearInk:hover{background:white}
+@media(max-width:940px){#people{display:none}}
+@media(max-width:740px){#clearInk{display:none}}
+@media(max-height:559px) and (max-width:740px){#dock{max-width:calc(100vw - 24px);overflow:auto}#dock button{flex:none}}
+#classroom ~ #dock.side{right:16px;left:auto;top:calc(50% + 30px);bottom:auto;transform:translateY(-50%);flex-direction:column}
+#classroom ~ #dock.side button{width:58px;height:clamp(42px,calc((100dvh - 140px) / 10),54px)}
+#dock.side hr{width:32px;height:1px;margin:4px 0}
+#opt.side{transform:translateX(-100%);flex-direction:column;max-height:calc(100dvh - 96px);overflow:auto}
+#opt.side hr{width:24px;height:1px;margin:4px 0}
+#opt.side button{flex-shrink:0}
+#loginPanel .location{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:14px;margin:6px 0 16px}
+#loginPanel .location button{min-height:35px;font-size:13px}
+#loginPanel .location button[aria-pressed=true]{background:white;color:var(--blue)}
+@media (max-width:740px),(max-height:559px){#loginPanel .layoutChoice{display:none}}
+@media (min-width:741px) and (min-height:560px){#classroom ~ #pages{bottom:16px;justify-content:safe center}}
+.lesson-pointer{position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:999;will-change:transform}
+.lesson-pointer svg{display:block;width:48px;height:52px}
+.lesson-pointer span{display:block;position:absolute;left:31px;top:36px;border-radius:14px;font-size:30px;font-weight:650;line-height:1.25;color:#0b1426;padding:6px 16px;white-space:nowrap}
+.lesson-caret{display:inline-block;width:4px;height:1.08em;vertical-align:-.16em;margin-right:-4px}

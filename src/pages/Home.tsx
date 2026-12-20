@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Page } from '../components/Page'
+import { ClassQuestions } from '../sections/ClassQuestions'
 import { Hero } from '../sections/Hero'
 import { ProofStrip } from '../sections/ProofStrip'
 import { WhyVerified } from '../sections/WhyVerified'
@@ -32,6 +33,7 @@ export function Home() {
       <AudienceBento />
       <TimeSaved />
       <MadeGrid />
+      <ClassQuestions />
       <Field />
       <Process />
       <QuoteCalendar onSend={setCarry} />
