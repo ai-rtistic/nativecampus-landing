@@ -200,6 +200,17 @@ describe('글 안 기업 교육 안내 (2026-12-17)', () => {
       expect(html.match(/여는 글\./g)?.length).toBe(1)
     }
   })
+  it('중간 안내는 정한 소제목 바로 앞에 한 번, 본문은 그대로 이어진다', () => {
+    const withMid = POSTS.filter((x) => TEAMS[x.slug]?.mid)
+    expect(withMid.length).toBeGreaterThan(0)
+    for (const post of withMid) {
+      const html = renderToString(<BlogPost p={post} others={[]} />)
+      expect(html.match(/class="post-team-mid"/g)?.length, `${post.slug}: '${TEAMS[post.slug].mid!.before}' 소제목이 없다`).toBe(1)
+      const next = html.slice(html.indexOf('class="post-team-mid"')).match(/<h2[^>]*>(.*?)<\/h2>/)![1]
+      expect(next.replace(/<[^>]+>/g, '').startsWith(TEAMS[post.slug].mid!.before)).toBe(true)
+      expect(html.match(/class="post__h2"/g)?.length).toBe(post.blocks.filter((b) => b.t === 'h2').length)
+    }
+  })
   it('올린 글마다 안내를 따로 적었고, 링크는 있는 과정 주소다', () => {
     const paths = ROUTES.map((r) => r.path)
     for (const post of POSTS) expect(Object.keys(TEAMS), post.slug).toContain(post.slug)

@@ -268,6 +268,25 @@ function Prep({ p }: { p: NonNullable<Course['prep']> }) {
   )
 }
 
+/** 문의 전에 혼자 해 볼 수 있는 공개 실습 */
+function Tryout({ t }: { t: NonNullable<Course['tryout']> }) {
+  return (
+    <section className="cd-sec" aria-labelledby="try-title">
+      <div className="cd-sec__head">
+        <h2 id="try-title" className="cd-sec__h">{t.title}</h2>
+        <p className="cd-sec__sub">{t.text}</p>
+      </div>
+      <p className="links-row" style={{ marginTop: 0 }}>
+        {t.links.map((l) => (
+          <a key={l.href} className="arrow" href={l.href}>
+            {l.label}
+          </a>
+        ))}
+      </p>
+    </section>
+  )
+}
+
 /** 과제를 데이터 사정으로 나눈 기록 — 막대 길이가 과제 수 */
 function DataCheck({ d }: { d: NonNullable<Course['dataCheck']> }) {
   const max = Math.max(...d.rows.map((x) => x.n))
@@ -423,6 +442,8 @@ export function CourseDetail({ c }: { c: Course }) {
               </ul>
             </section>
           ) : null}
+
+          {c.tryout ? <Tryout t={c.tryout} /> : null}
 
           <Tutors />
 

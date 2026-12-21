@@ -32,10 +32,12 @@ export type Course = {
   roles?: { title: string; note: string; rows: { role: string; now: string; practice: string; output: string }[] }
   /** 실제로 만든 결과물의 전후 — 링크한 사례 페이지에 있는 값만, 기준을 note에 적는다 (2026-12-19 제조업 보강) */
   results?: { title: string; note: string; rows: { company: string; task: string; before: string; after: string; href: string }[] }
-  /** 교육 전에 확인하는 것 */
+  /** 교육 전에 확인하는 것 · 먼저 정하는 것 */
   prep?: { title: string; note: string; rows: { ask: string; why: string }[] }
   /** 과제를 데이터 사정으로 나눈 실제 기록 — 사례 페이지에 있는 숫자만 */
   dataCheck?: { title: string; note: string; rows: { label: string; n: number; todo: string }[]; source: string; href: string }
+  /** 문의 전에 혼자 해 볼 수 있는 공개 실습 글 (2026-12-22 바이브코딩) */
+  tryout?: { title: string; text: string; links: { label: string; href: string }[] }
   /** 업종 규정과 실습 — 공식 문서로 확인한 것만, 확인한 날과 원문 링크를 같이 적는다 */
   rules?: { title: string; note: string; rows: { rule: string; practice: string }[]; source: string; href: string }
   /** 하루 시간표 예시 — learn 칸은 과정표 모듈(시간이 과정표와 같다), team은 팀 과제 */

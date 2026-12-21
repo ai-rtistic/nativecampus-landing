@@ -11,6 +11,10 @@ export type Team = {
   course: string
   title: string
   text: string
+  /** 내려받기 아래 한 줄의 앞부분 — 없으면 '회사 팀이 함께 배우려면' */
+  line?: string
+  /** 긴 글 중간 안내 — before로 시작하는 소제목 바로 앞에 한 번 (2026-12-22: 끝까지 읽지 않는 사람이 많다). 글에서 그 소제목이 바뀌면 테스트가 알려 준다 */
+  mid?: { before: string; text: string }
 }
 
 const AGENT = { href: '/courses/ai-agent', course: 'AI 에이전트 교육' }
@@ -26,13 +30,19 @@ export const DEFAULT_TEAM: Team = {
 export const TEAMS: Record<string, Team> = {
   'vibe-coding-market': {
     href: '/courses/vibe-coding',
-    course: '바이브코딩 교육',
+    course: '바이브코딩 기업 교육',
+    line: '우리 팀 엑셀로 함께 만들어 보려면',
     title: '우리 팀이 쓰는 엑셀로 실습하려면',
     text: '네이티브캠퍼스의 기업 교육에서는 팀에서 자주 쓰는 장부를 예로 들어 누가 어떤 칸을 바꾸는지 살펴봅니다. 그 순서에 맞춰 화면을 만들고 동료와 역할을 바꿔 가며 시험합니다.',
   },
   'vibe-coding-practice': {
     href: '/courses/vibe-coding',
-    course: '바이브코딩 교육',
+    course: '바이브코딩 기업 교육',
+    line: '우리 팀 엑셀로 함께 실습하려면',
+    mid: {
+      before: '실습 3.',
+      text: '매달 엑셀을 합쳐 보고서를 만드는 팀이라면 방금 한 실습을 우리 회사 양식으로 해 볼 수 있습니다. 한화솔루션에서는 한 영업 담당자의 월 집계가 2시간 30분에서 20분으로 줄었습니다(참가자 보고서 기준).',
+    },
     title: '이 실습을 팀과 함께 해 보고 싶다면',
     text: '네이티브캠퍼스의 기업 교육에서는 엑셀 취합 도구나 대시보드처럼 팀이 매달 쓰는 도구를 직접 만듭니다. 코딩을 해 본 적 없는 분도 참여합니다.',
   },

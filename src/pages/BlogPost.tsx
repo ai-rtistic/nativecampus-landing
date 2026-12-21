@@ -2,20 +2,22 @@ import { Page } from '../components/Page'
 import { Crumbs } from '../components/Crumbs'
 import { CtaBand } from '../components/CtaBand'
 import { Markdown } from '../components/Markdown'
-import { TeamBox, TeamLine } from '../components/TeamCourse'
+import { TeamBox, TeamLine, TeamMid } from '../components/TeamCourse'
 import { PostToc, PostTocBox } from '../components/PostToc'
 import { Updated } from '../components/PageMeta'
 import { koreanDate } from '../lib/pageDates'
 import { tocOf } from '../lib/toc'
 import { plain, type Block } from '../lib/markdown'
 import { FAQ_HEADING, POSTS, type Post } from '../content/blog'
+import { teamOf } from '../content/blog/team'
 
-/** 본문을 교육 안내가 들어갈 두 자리에서 나눈다: 첫 내려받기 뒤, '자주 묻는 질문' 앞(없으면 맨 끝) */
-function splitBody(blocks: Block[]) {
+/** 본문을 교육 안내가 들어갈 자리에서 나눈다: 첫 내려받기 뒤, (정해 둔 글만) 중간 소제목 앞, '자주 묻는 질문' 앞(없으면 맨 끝) */
+function splitBody(blocks: Block[], midBefore?: string) {
   const file = blocks.findIndex((b) => b.t === 'file') + 1
   const faq = blocks.findIndex((b) => b.t === 'h2' && plain(b.text) === FAQ_HEADING)
   const end = faq < 0 ? blocks.length : faq
-  return { top: blocks.slice(0, file), main: blocks.slice(file, end), rest: blocks.slice(end) }
+  const mid = midBefore ? blocks.findIndex((b, i) => i >= file && i < end && b.t === 'h2' && plain(b.text).startsWith(midBefore)) : -1
+  return { top: blocks.slice(0, file), main: blocks.slice(file, mid < 0 ? end : mid), after: mid < 0 ? [] : blocks.slice(mid, end), rest: blocks.slice(end) }
 }
 
 /**
@@ -26,7 +28,7 @@ export function BlogPost({ p, others = POSTS }: { p: Post; others?: Post[] }) {
   const more = others.filter((o) => o.slug !== p.slug).slice(0, 3)
   const toc = tocOf(p.blocks)
   const downloadFirst = Boolean(p.ogImage && p.blocks[0]?.t === 'file')
-  const { top, main, rest } = splitBody(p.blocks)
+  const { top, main, after, rest } = splitBody(p.blocks, teamOf(p.slug).mid?.before)
   return (
     <Page tone="paper" current="/blog">
       <div className="wrap">
@@ -69,6 +71,12 @@ export function BlogPost({ p, others = POSTS }: { p: Post; others?: Post[] }) {
               </>
             )}
             <Markdown blocks={main} />
+            {after.length > 0 && (
+              <>
+                <TeamMid slug={p.slug} />
+                <Markdown blocks={after} />
+              </>
+            )}
             <TeamBox slug={p.slug} />
             <Markdown blocks={rest} />
           </div>

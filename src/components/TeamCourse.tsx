@@ -5,11 +5,25 @@ export function TeamLine({ slug }: { slug: string }) {
   const t = teamOf(slug)
   return (
     <p className="post-team-line">
-      회사 팀이 함께 배우려면{' '}
+      {t.line ?? '회사 팀이 함께 배우려면'}{' '}
       <a href={t.href} data-cta={`blog-${slug}-line`}>
         {t.course} 보기
       </a>
     </p>
+  )
+}
+
+/** 긴 글 중간, 업무 실습이 끝난 자리 — 방금 한 실습과 이어지는 말로 한 번 */
+export function TeamMid({ slug }: { slug: string }) {
+  const t = teamOf(slug)
+  if (!t.mid) return null
+  return (
+    <aside className="post-team-mid" aria-label="기업 교육 안내">
+      <p>{t.mid.text}</p>
+      <a className="arrow" href={t.href} data-cta={`blog-${slug}-mid`}>
+        {t.course} 보기
+      </a>
+    </aside>
   )
 }
 
