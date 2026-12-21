@@ -24,6 +24,12 @@ export const DEFAULT_TEAM: Team = {
 }
 
 export const TEAMS: Record<string, Team> = {
+  'vibe-coding-market': {
+    href: '/courses/vibe-coding',
+    course: '바이브코딩 교육',
+    title: '우리 팀이 쓰는 엑셀로 실습하려면',
+    text: '네이티브캠퍼스의 기업 교육에서는 팀에서 자주 쓰는 장부를 예로 들어 누가 어떤 칸을 바꾸는지 살펴봅니다. 그 순서에 맞춰 화면을 만들고 동료와 역할을 바꿔 가며 시험합니다.',
+  },
   'vibe-coding-practice': {
     href: '/courses/vibe-coding',
     course: '바이브코딩 교육',
