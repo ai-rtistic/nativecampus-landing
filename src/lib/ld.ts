@@ -33,7 +33,7 @@ export const orgLd = (): object => ({
   telephone: COMPANY.tel,
   email: COMPANY.email,
   address: postalAddress(COMPANY.address),
-  parentOrganization: { '@type': 'Organization', name: '네이티브컴퍼니' },
+  parentOrganization: { '@type': 'Organization', name: COMPANY.name, url: COMPANY.url },
 })
 
 export const websiteLd = (): object => ({

@@ -8,7 +8,7 @@ describe('구조화 데이터', () => {
     expect(o.name).toBe('네이티브캠퍼스')
     expect(o.alternateName).toBe('native campus')
     expect(o.url).toBe('https://nativecampus.com')
-    expect(o.parentOrganization.name).toBe('네이티브컴퍼니')
+    expect(o.parentOrganization).toEqual({ '@type': 'Organization', name: '네이티브컴퍼니', url: 'https://nativecompany.kr' })
     expect(o.logo).toBe('https://nativecampus.com/icon-512.png')
     expect(o.image).toBe('https://nativecampus.com/og/default.png')
     expect(o.address).toEqual({ '@type': 'PostalAddress', streetAddress: '원효로 115', addressLocality: '용산구', addressRegion: '서울특별시', addressCountry: 'KR' })

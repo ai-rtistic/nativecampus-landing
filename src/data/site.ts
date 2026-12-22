@@ -16,6 +16,8 @@ export const BRAND_DEF = '네이티브캠퍼스는 네이티브컴퍼니의 기�
 export const COMPANY = {
   /** 사업자등록 상호 (2026-12-07 아이솔→네이티브컴퍼니 정정 완료). 개인정보처리방침·llms.txt 등 법적 상호 자리에 쓴다 */
   name: '네이티브컴퍼니',
+  /** 회사 사이트 — 푸터 소개 문장의 링크와 구조화 데이터 parentOrganization이 쓴다 (2026-12-22 오너) */
+  url: 'https://nativecompany.kr',
   /** 푸터 사업자 줄 — 예전 거래처가 알아보도록 '(구 아이솔)'을 당분간 남긴다 (2026-12-07 오너) */
   nameWithFormer: '네이티브컴퍼니(구 아이솔)',
   ceo: '이재준',

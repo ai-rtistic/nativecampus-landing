@@ -32,4 +32,9 @@ describe('상호 — 법적 상호는 네이티브컴퍼니', () => {
   it('푸터 사업자 줄은 (구 아이솔)을 남긴다', () => {
     expect(text(renderToString(<Footer />))).toContain('네이티브컴퍼니(구 아이솔) · 대표')
   })
+  it('푸터 소개 문장의 네이티브컴퍼니는 회사 사이트로 간다 — 푸터에 한 번만 (2026-12-22 오너)', () => {
+    const html = renderToString(<Footer />).replace(/<!-- -->/g, '')
+    expect(html).toContain('네이티브캠퍼스는 <a href="https://nativecompany.kr" target="_blank" rel="noopener">네이티브컴퍼니</a>의 기업 AI 교육 브랜드입니다.')
+    expect(html.match(/https:\/\/nativecompany\.kr/g)).toHaveLength(1)
+  })
 })

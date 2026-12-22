@@ -1164,7 +1164,9 @@ html:has(.shots__viewer[open]) { overflow: hidden; }
   .hero__shots figcaption.hero__shotnote { top: calc(84% + 14px); bottom: auto; margin: 0; }
 }
 .instructor__pick { max-width: 30em; font-size: 16px; line-height: 1.55; color: var(--on-stage); }
-.footer__biz a { color: inherit; text-underline-offset: 3px; }
+.footer__biz a, .footer__about a { color: inherit; text-underline-offset: 3px; }
+.footer__about a { text-decoration: underline; }
+.footer__about a:hover { color: var(--native-blue); }
 .contact__carried b { font-weight: 650; }
 
 /* 폰 메뉴 — 비용을 넣고 강사도 보인다. 자리가 모자라 블로그만 뺀다(바닥글에 있다) */

@@ -46,6 +46,9 @@ const COLUMNS = [
   },
 ]
 
+/** 브랜드 정의 문장은 한 곳(BRAND_DEF)에 두고, 회사 이름에만 링크를 건다 */
+const [ABOUT_BEFORE, ABOUT_AFTER] = BRAND_DEF.split(COMPANY.name)
+
 export function Footer() {
   return (
     <footer className="footer">
@@ -67,7 +70,11 @@ export function Footer() {
             ))}
           </div>
         </div>
-        <p className="footer__about caption">{BRAND_DEF}</p>
+        <p className="footer__about caption">
+          {ABOUT_BEFORE}
+          <a href={COMPANY.url} target="_blank" rel="noopener">{COMPANY.name}</a>
+          {ABOUT_AFTER}
+        </p>
         <p className="footer__biz caption">
           {COMPANY.nameWithFormer} · 대표 {COMPANY.ceo} · 사업자등록번호 {COMPANY.bizId} · {COMPANY.address} · <a href={`tel:${COMPANY.tel}`}>{COMPANY.tel}</a> · {COMPANY.email}
         </p>

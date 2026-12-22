@@ -103,7 +103,7 @@ describe('프리렌더 산출물', () => {
   })
 
   it('브랜드 정의 문장이 모든 페이지 본문(푸터)에 있다', () => {
-    for (const r of ROUTES) expect(read(r.path)).toContain('네이티브캠퍼스는 네이티브컴퍼니의 기업 AI 교육 브랜드입니다.')
+    for (const r of ROUTES) expect(read(r.path).replace(/<!-- -->|<\/?a\b[^>]*>/g, '')).toContain('네이티브캠퍼스는 네이티브컴퍼니의 기업 AI 교육 브랜드입니다.')
   })
 
   it('404는 noindex', () => {
