@@ -187,6 +187,7 @@ function Tutors() {
 
 /** 직무별 실습 예시 — 넓은 화면은 표, 좁은 화면은 직무마다 한 묶음 */
 function Roles({ r }: { r: NonNullable<Course['roles']> }) {
+  const [first, second] = r.head ?? ['직무', '손이 많이 가는 일']
   return (
     <section className="cd-sec" aria-labelledby="roles-title">
       <div className="cd-sec__head">
@@ -196,8 +197,8 @@ function Roles({ r }: { r: NonNullable<Course['roles']> }) {
       <table className="roles">
         <thead>
           <tr>
-            <th scope="col">직무</th>
-            <th scope="col">손이 많이 가는 일</th>
+            <th scope="col">{first}</th>
+            <th scope="col">{second}</th>
             <th scope="col">실습</th>
             <th scope="col">남는 것</th>
           </tr>
@@ -206,7 +207,7 @@ function Roles({ r }: { r: NonNullable<Course['roles']> }) {
           {r.rows.map((x) => (
             <tr key={x.role}>
               <th scope="row">{x.role}</th>
-              <td data-label="손이 많이 가는 일">{x.now}</td>
+              <td data-label={second}>{x.now}</td>
               <td data-label="실습">{x.practice}</td>
               <td data-label="남는 것">{x.output}</td>
             </tr>

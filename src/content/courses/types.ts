@@ -29,7 +29,8 @@ export type Course = {
   /** 한눈에 — 기간·대상·인원·방식 (원본 과정표 줄) */
   facts?: { label: string; value: string }[]
   /** 직무별 실습 예시 — 전부 구성 예시다(운영 실적 아님). 카탈로그 모듈에 있는 실습만, 가상 데이터·공개 자료로 (2026-12-19 금융권 보강) */
-  roles?: { title: string; note: string; rows: { role: string; now: string; practice: string; output: string }[] }
+  /** head — 첫 두 칸의 이름을 바꿀 때 (신입사원은 '직무' 대신 '첫 달 업무') */
+  roles?: { title: string; note: string; head?: [string, string]; rows: { role: string; now: string; practice: string; output: string }[] }
   /** 실제로 만든 결과물의 전후 — 링크한 사례 페이지에 있는 값만, 기준을 note에 적는다 (2026-12-19 제조업 보강) */
   results?: { title: string; note: string; rows: { company: string; task: string; before: string; after: string; href: string }[] }
   /** 교육 전에 확인하는 것 · 먼저 정하는 것 */
