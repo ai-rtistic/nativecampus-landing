@@ -23,8 +23,9 @@ describe('견적 · 일정 한 구역', () => {
     expect(home).not.toContain('qh__memo')
     expect(home).not.toContain('항목 복사하기')
   })
-  it('달력 안내는 날짜 고르기만 — 일정이 있어 닫힌 날은 없다 (2026-12-06)', () => {
-    expect(quote.calendarNote).toBe('날짜를 3개까지 고르세요.')
+  it('달력 안내는 날짜 고르기와 준비 기간 — 닫힌 날은 없다 (2026-12-06, 준비 기간은 2026-12-22)', () => {
+    expect(quote.calendarNote).toContain('날짜를 3개까지 고르세요.')
+    expect(quote.calendarNote).toContain('2~3주')
   })
   it('금액 대신 견적서로 보낸다는 안내가 있다 (2026-12-05)', () => {
     expect(home).toContain(quote.priceNote)
@@ -34,8 +35,8 @@ describe('견적 · 일정 한 구역', () => {
     expect(home).not.toContain('qh__cohorts')
     expect(quote.overCap).toContain('40명')
   })
-  it('첫 화면 버튼은 이 구역으로 온다 — 위 메뉴에는 견적 대신 블로그 (2026-12-13)', () => {
+  it('첫 화면 버튼은 이 구역으로 온다 — 위 메뉴에는 견적 대신 비용 설명 페이지 (2026-12-22)', () => {
     expect(hero.secondary.href).toBe('#quote')
-    expect(LINKS.map((n) => n.label)).toEqual(['과정', '사례', '강사', '블로그'])
+    expect(LINKS.map((n) => n.label)).toEqual(['과정', '사례', '비용', '강사', '블로그'])
   })
 })

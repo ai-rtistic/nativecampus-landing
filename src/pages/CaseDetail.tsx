@@ -1,6 +1,6 @@
 import { Page } from "../components/Page";
 import { Crumbs } from "../components/Crumbs";
-import { CtaBand } from "../components/CtaBand";
+import { Contact } from "../sections/Contact";
 import { FaqList } from "../sections/Faq";
 import { CASE_CARDS, type Case } from "../content/cases";
 import { COURSE_LINKS } from "../content/courses/links";
@@ -12,7 +12,7 @@ export function CaseDetail({ c }: { c: Case }) {
     .map((s) => CASE_CARDS.find((x) => x.slug === s)!)
     .filter(Boolean);
   return (
-    <Page tone="paper" current="/cases">
+    <Page tone="paper" current="/cases" contact="#contact">
       <article>
         <div className="wrap">
           <Crumbs
@@ -179,10 +179,10 @@ export function CaseDetail({ c }: { c: Case }) {
         </section>
       </article>
 
-      <CtaBand
+      <Contact
+        topic={`${c.company} 사례`}
         title="비슷한 교육이 필요하신가요."
         sub="대상과 업무를 알려 주시면, 귀사에 맞춰 짜서 답합니다."
-        cta={`case-${c.slug}`}
       />
 
       <section

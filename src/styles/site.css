@@ -1154,3 +1154,45 @@ html:has(.shots__viewer[open]) { overflow: hidden; }
 .po-modal__box { background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-4); width: min(360px, 100%); box-sizing: border-box; display: grid; gap: var(--space-3); }
 .po-modal__box p { font-size: 18px; font-weight: 600; }
 .po-modal__actions { display: flex; justify-content: flex-end; gap: var(--space-1); }
+
+/* ── 2026-12-22 점검 반영 ─────────────────────── */
+/* 첫 화면 안내는 단추 바로 밑이 아니라 그림 아래에 — 누르기 직전에 '가상입니다'가 먼저 읽히지 않게 */
+/* 가운데 화면의 아래 끝이 그림 자리의 84% */
+.hero__shots figcaption.hero__shotnote { top: calc(84% + 20px); bottom: auto; margin: 0; }
+@media (max-width: 720px) {
+  .hero__shots { margin: var(--space-4) auto 36px; }
+  .hero__shots figcaption.hero__shotnote { top: calc(84% + 14px); bottom: auto; margin: 0; }
+}
+.instructor__pick { max-width: 30em; font-size: 16px; line-height: 1.55; color: var(--on-stage); }
+.footer__biz a { color: inherit; text-underline-offset: 3px; }
+.contact__carried b { font-weight: 650; }
+
+/* 폰 메뉴 — 비용을 넣고 강사도 보인다. 자리가 모자라 블로그만 뺀다(바닥글에 있다) */
+@media (max-width: 640px) {
+  .nav__links a:nth-child(3) { display: inline-flex; }
+  .nav__links a:nth-child(5) { display: none; }
+  .nav__links a { padding: 8px 6px; }
+  .nav__logo img { height: 16px; }
+}
+@media (max-width: 375px) { .nav__links a { padding: 8px 4px; font-size: 13px; } .nav__logo img { height: 14px; } .nav__cta { padding: 0 10px; } }
+
+/* 폰 메인 길이 줄이기 — 과정 카드는 이름 · 설명 · 시간 · 운영한 곳만, 실적과 결과물은 두 줄로 */
+@media (max-width: 720px) {
+  .picks { gap: 10px; }
+  .pick:not(.pick--featured) { row-gap: 12px; padding: 20px; border-radius: 18px; }
+  .pick:not(.pick--featured) .pick__name { font-size: 20px; }
+  .pick:not(.pick--featured) .pick__line { font-size: 15px; }
+  .pick:not(.pick--featured) .pick__spec { gap: 4px; padding-top: 12px; }
+  .pick:not(.pick--featured) .pick__spec div:nth-child(2), .pick:not(.pick--featured) .pick__more { display: none; }
+  .ledger__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-2); }
+  .ledger__grid li, .ledger__grid a { flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 0; }
+  .ledger__grid li:has(a) { padding: 0; }
+  .ledger__grid b { font-size: 15px; }
+  .ledger__grid a b { color: var(--native-blue); }
+  .ledger__grid span { font-size: 13px; line-height: 1.4; }
+  .ledger__grid .ledger__more { display: none; }
+  #made .made-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3) 14px; }
+  #made .made-card img { border-radius: 10px; }
+  #made .made-card__line { font-size: 14px; }
+  #made .made-card__stat { font-size: 13px; }
+}

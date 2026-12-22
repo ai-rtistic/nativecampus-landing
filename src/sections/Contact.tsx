@@ -21,7 +21,15 @@ function useLastCta() {
   return ref
 }
 
-export function Contact({ carry }: { carry: Carry | null }) {
+type Props = {
+  carry?: Carry | null
+  /** 과정 · 사례 페이지에 붙을 때 — 무엇을 보다가 문의했는지. 양식 위에 보여 주고 문의 내용 첫 줄로 같이 보낸다 */
+  topic?: string
+  title?: string
+  sub?: string
+}
+
+export function Contact({ carry = null, topic, title = copy.title, sub = copy.sub }: Props) {
   const [f, setF] = useState({ company: '', name: '', email: '', size: '', when: '', note: '' })
   const [agree, setAgree] = useState(false)
   const [hp, setHp] = useState('') // 허니팟 — 사람은 못 보는 칸. 채워져 오면 입구가 스팸으로 거른다
@@ -45,7 +53,7 @@ export function Contact({ carry }: { carry: Carry | null }) {
     const data: Inquiry = {
       ...f,
       // 끝에 [유입 경로] 한 줄 — 검색·블로그·AI·광고 중 어디서 온 문의인지
-      note: [buildNote(f.note, carry?.quote ?? null, carry?.days ?? []), visitSourceLine()].filter(Boolean).join('\n'),
+      note: [topic ? `${copy.topicNote}: ${topic}` : '', buildNote(f.note, carry?.quote ?? null, carry?.days ?? []), visitSourceLine()].filter(Boolean).join('\n'),
       source: `${location.pathname} · ${cta.current}`,
     }
     // 받았으면 /thanks로 옮긴다 — 옮겨 가는 동안은 '받았습니다' 안내가 보인다
@@ -59,11 +67,16 @@ export function Contact({ carry }: { carry: Carry | null }) {
       <div className="wrap">
         <div className="stage-scene__in reveal contact__head">
           <h2 id="contact-title" className="stage-title">
-            {copy.title}
+            {title}
           </h2>
-          <p className="stage-sub">{copy.sub}</p>
+          <p className="stage-sub">{sub}</p>
         </div>
         <form className="contact__form" onSubmit={onSubmit}>
+          {topic ? (
+            <p className="body-sm contact__carried">
+              {copy.topicLabel} · <b>{topic}</b>
+            </p>
+          ) : null}
           {carry?.quote ? <p className="body-sm contact__carried">{copy.carried}</p> : null}
           <div className="contact__grid">
             <Field label={copy.fields.company} placeholder={copy.placeholders.company} value={f.company} onChange={set('company')} maxLength={INPUT_MAX.company} required autoComplete="organization" />

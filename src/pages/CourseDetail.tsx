@@ -1,6 +1,7 @@
 import { Page } from '../components/Page'
 import { Crumbs } from '../components/Crumbs'
-import { CtaBand } from '../components/CtaBand'
+import { Contact } from '../sections/Contact'
+import { CourseShots } from '../sections/CourseShots'
 import { FaqList } from '../sections/Faq'
 import { ModuleCard } from '../sections/CatalogExplorer'
 import { findModule, type CatalogModule } from '../data/catalog'
@@ -347,7 +348,7 @@ export function CourseDetail({ c }: { c: Course }) {
   const shown = new Set([...(c.day?.blocks.map((b) => b.module) ?? []), ...(c.extend?.moduleIds ?? [])])
   const rest = modules.filter((m) => !shown.has(m.id))
   return (
-    <Page tone="paper" current="/courses">
+    <Page tone="paper" current="/courses" contact="#contact">
       <article>
         <div className="wrap">
           <Crumbs items={[{ name: '과정', path: '/courses' }, { name: COURSE_LINKS[`/courses/${c.slug}`] ?? c.h1, path: `/courses/${c.slug}` }]} />
@@ -384,6 +385,8 @@ export function CourseDetail({ c }: { c: Course }) {
               ))}
             </ul>
           </section>
+
+          <CourseShots c={c} />
 
           {c.roles ? <Roles r={c.roles} /> : null}
           {c.results ? <Results r={c.results} /> : null}
@@ -493,7 +496,7 @@ export function CourseDetail({ c }: { c: Course }) {
           </section>
         </div>
       </article>
-      <CtaBand title="과정표는 출발점입니다." sub="귀사에 맞게 다시 짭니다." cta={`course-${c.slug}`} />
+      <Contact topic={COURSE_LINKS[`/courses/${c.slug}`] ?? c.h1} title="과정표는 출발점입니다." sub="대상과 업무를 알려 주시면, 귀사에 맞게 다시 짜서 답합니다." />
     </Page>
   )
 }

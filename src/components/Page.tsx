@@ -5,7 +5,7 @@ import { Nav } from './Nav'
 import { Footer } from './Footer'
 
 /** 모든 페이지의 틀 — 본문 바로가기, 머리줄, 본문, 푸터 */
-export function Page({ tone, current, children }: { tone: 'stage' | 'paper'; current?: string; children: ReactNode }) {
+export function Page({ tone, current, contact, children }: { tone: 'stage' | 'paper'; current?: string; contact?: string; children: ReactNode }) {
   useEffect(() => {
     const stopReveal = startReveal()
     const stopFx = startScrollFx()
@@ -19,7 +19,7 @@ export function Page({ tone, current, children }: { tone: 'stage' | 'paper'; cur
       <a className="skip-link" href="#main">
         본문 바로가기
       </a>
-      <Nav tone={tone} current={current} />
+      <Nav tone={tone} current={current} contact={contact} />
       <main id="main">{children}</main>
       <Footer />
     </>

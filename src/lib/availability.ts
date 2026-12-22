@@ -63,6 +63,9 @@ export function monthCells(month: string): (string | null)[] {
 export const openDayCount = (month: string, availability: Availability) =>
   monthCells(month).filter((day) => day && dayStatus(day, availability) === 'open').length
 
+/** 준비에 걸리는 2주를 뺀 기간 — 달력을 처음 펼 달을 정할 때만 쓴다. 날짜를 닫지는 않는다 */
+export const leadFrom = (availability: Availability): Availability => ({ ...availability, from: toDay(new Date(toDate(availability.from).getTime() + 14 * 86_400_000)) })
+
 /** 가장 빠른 고를 수 있는 날 */
 export function firstOpenDay(availability: Availability): string | null {
   for (let t = toDate(availability.from).getTime(); t <= toDate(availability.to).getTime(); t += 86_400_000) {

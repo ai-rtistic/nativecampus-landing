@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { quote as copy } from '../content/home'
 import { quoteFor, LIMITS, type QuoteInput } from '../lib/quote'
-import { dayStatus, firstOpenDay, formatDay, monthCells, monthOf, shiftMonth, todayInKorea, windowFrom, type Availability } from '../lib/availability'
+import { dayStatus, firstOpenDay, formatDay, leadFrom, monthCells, monthOf, shiftMonth, todayInKorea, windowFrom, type Availability } from '../lib/availability'
 
 export type Carry = { quote: QuoteInput | null; days: string[] }
 
@@ -121,8 +121,8 @@ function InlineNumber(props: { label: string; value: string; max: number; onChan
 }
 
 function Calendar({ availability, picked, onPick }: { availability: Availability; picked: string[]; onPick: (days: string[]) => void }) {
-  const first = firstOpenDay(availability) ?? availability.from
-  const [month, setMonth] = useState(monthOf(first))
+  // 준비에 보통 2주 넘게 걸려, 2주 뒤가 든 달부터 보여 준다. 그 앞의 날도 이전 달로 가면 고를 수 있다 (2026-12-22)
+  const [month, setMonth] = useState(monthOf(firstOpenDay(leadFrom(availability)) ?? availability.from))
   const minMonth = monthOf(availability.from)
   const maxMonth = monthOf(availability.to)
   const toggle = (day: string) => {

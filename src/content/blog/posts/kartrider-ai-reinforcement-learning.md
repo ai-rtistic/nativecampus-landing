@@ -24,7 +24,7 @@ ogImage: 02-og.jpg
 
 화제가 된 코스는 '빌리지 고가의 질주'입니다. 고가도로 위를 두 바퀴 도는 코스이고 사람 최고 기록은 1분 34.38초입니다. 2026년 11월 25일 중국 영상 사이트 빌리빌리에 한 AI가 이 코스를 1분 32.336초에 도는 영상이 올라왔습니다. 2초 넘게 앞선 기록입니다.
 
-![빌리지 고가의 질주 출발선입니다. 빌리빌리 浅度学习_ 님의 1분 32.336초 주행 영상에서 가져왔습니다(BV1wdyzz5Eo6).](02-capture-start.png "빌리지 고가의 질주 출발선입니다. 빌리빌리 浅度学习_ 님의 1분 32.336초 주행 영상에서 가져왔습니다(BV1wdyzz5Eo6).")
+![빌리지 고가의 질주 출발선입니다. 빌리빌리 浅度学习_ 님의 1분 32.336초 주행 영상에서 가져왔습니다(BV1wdyzz5Eo6).](02-capture-start.webp "빌리지 고가의 질주 출발선입니다. 빌리빌리 浅度学习_ 님의 1분 32.336초 주행 영상에서 가져왔습니다(BV1wdyzz5Eo6).")
 
 2초가 별거 아닌 것 같지만 이런 기록 경기는 0.01초 단위로 순위가 갈립니다. 고수들은 0.1초를 줄이려고 같은 코스를 수없이 다시 달립니다. 영상을 올린 분은 이 AI를 20시간 학습시켰다고 적었습니다. 카트라이더가 나온 지 20년이 넘었으니 20년 넘게 다듬어 온 기록을 20시간 학습으로 넘은 셈입니다. 리액션 영상 제목에는 '인간의 한계를 2초 넘었다'는 말까지 붙었습니다.
 
@@ -201,10 +201,10 @@ Kart Sim에는 코스를 골라 몇 시간 학습시키는 기능이 있습니�
 - 카트라이더 AI·사람 기록 색인 ([AI-Human-KartRider-Records](https://github.com/AnxietyYoungPoet/AI-Human-KartRider-Records))
 - Kart Sim 오픈소스 프로젝트 ([kbl13350/KartSim](https://github.com/kbl13350/KartSim))
 - Kart Sim 학습 패널 설명서 ([kart-train guide](https://github.com/kbl13350/KartSim/blob/main/kart-train/docs/guide.md)), 원작 함수 비교 커밋 ([a691a52](https://github.com/kbl13350/KartSim/commit/a691a52))
-- 신경망 크기, 키 조합, 학습 설정: r2-lee/KartSim-AI ([docs/training.md](https://github.com/r2-lee/KartSim-AI/blob/main/docs/training.md))
+- 신경망 크기, 키 조합, 학습 설정: r2-lee/KartSim-AI 저장소의 docs/training.md (지금은 비공개)
 - 슈퍼 스타트 실험: ryan910707/kartai ([DECISIONS.md](https://github.com/ryan910707/kartai/blob/main/DECISIONS.md))
 - 4분 학습 완주율: parkyesong5029/kartrider-ppo-ai ([GitHub](https://github.com/parkyesong5029/kartrider-ppo-ai))
-- 유령 차 거리 실험: r2-lee/KartSim-AI 학습 기록 ([docs/results.md](https://github.com/r2-lee/KartSim-AI/blob/main/docs/results.md))
+- 유령 차 거리 실험: r2-lee/KartSim-AI 학습 기록 docs/results.md (지금은 비공개)
 - 사람 손 조작 제한 실험: Black·Lotus, 빌리빌리 ([BV1n7kSzAESY](https://www.bilibili.com/video/BV1n7kSzAESY), [BV1qwkZzLETS](https://www.bilibili.com/video/BV1qwkZzLETS))
 - 점프대 앞 벽 충돌 라인: skyuzo, 빌리빌리 ([BV1ZtkhzkEXG](https://www.bilibili.com/video/BV1ZtkhzkEXG))
 - 실제 게임 기록 1분 34.21초: 5tar1ight, 빌리빌리 ([BV1oekhzBE5H](https://www.bilibili.com/video/BV1oekhzBE5H))

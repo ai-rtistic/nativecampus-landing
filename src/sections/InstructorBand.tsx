@@ -10,6 +10,7 @@ export function InstructorBand() {
             {instructor.title}
           </h2>
           <p className="stage-sub">{instructor.sub}</p>
+          <p className="instructor__pick">{instructor.pick}</p>
           <p className="instructor__name">
             <b>{instructor.name}</b> <span>{instructor.role}</span>
           </p>
