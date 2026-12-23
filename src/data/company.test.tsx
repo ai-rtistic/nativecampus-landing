@@ -1,7 +1,6 @@
 /**
  * 상호 정정 (2026-12-07 오너) — 사업자등록 상호가 '네이티브컴퍼니'가 됐다.
- * 법적 상호가 들어가는 곳(개인정보처리방침·llms.txt)은 '네이티브컴퍼니'만 쓰고,
- * 푸터 사업자 줄은 예전 거래처가 알아보도록 '(구 아이솔)'을 당분간 남긴다.
+ * 개인정보처리방침·llms.txt·푸터 사업자 줄 모두 '네이티브컴퍼니'만 쓴다. 푸터의 '(구 아이솔)'은 2026-12-23에 뺐다 (오너).
  */
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
@@ -17,9 +16,7 @@ describe('상호 — 법적 상호는 네이티브컴퍼니', () => {
     expect(COMPANY.name).toBe('네이티브컴퍼니')
   })
   it('개인정보처리방침의 처리자는 네이티브컴퍼니이고 아이솔이 없다', () => {
-    // 페이지에 딸린 푸터(구 아이솔 표기)는 빼고 방침 본문만 본다
-    const all = text(renderToString(<Privacy />))
-    const t = all.slice(0, all.indexOf('9. 방침의 변경'))
+    const t = text(renderToString(<Privacy />))
     expect(t).toContain('개인정보 보호책임자')
     expect(t).toContain('네이티브컴퍼니(이하 "회사")')
     expect(t).not.toContain('아이솔')
@@ -29,8 +26,10 @@ describe('상호 — 법적 상호는 네이티브컴퍼니', () => {
     expect(t).toContain('- 운영: 네이티브컴퍼니 · 대표')
     expect(t).not.toContain('아이솔')
   })
-  it('푸터 사업자 줄은 (구 아이솔)을 남긴다', () => {
-    expect(text(renderToString(<Footer />))).toContain('네이티브컴퍼니(구 아이솔) · 대표')
+  it('푸터 사업자 줄은 네이티브컴퍼니만 쓰고 나머지 사업자 정보는 그대로다', () => {
+    const t = text(renderToString(<Footer />))
+    expect(t).toContain('네이티브컴퍼니 · 대표 이재준 · 사업자등록번호 766-17-02203 · 서울특별시 용산구 원효로 115')
+    expect(t).not.toContain('아이솔')
   })
   it('푸터 소개 문장의 네이티브컴퍼니는 회사 사이트로 간다 — 푸터에 한 번만 (2026-12-22 오너)', () => {
     const html = renderToString(<Footer />).replace(/<!-- -->/g, '')

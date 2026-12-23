@@ -18,8 +18,6 @@ export const COMPANY = {
   name: '네이티브컴퍼니',
   /** 회사 사이트 — 푸터 소개 문장의 링크와 구조화 데이터 parentOrganization이 쓴다 (2026-12-22 오너) */
   url: 'https://nativecompany.kr',
-  /** 푸터 사업자 줄 — 예전 거래처가 알아보도록 '(구 아이솔)'을 당분간 남긴다 (2026-12-07 오너) */
-  nameWithFormer: '네이티브컴퍼니(구 아이솔)',
   ceo: '이재준',
   bizId: '766-17-02203',
   address: '서울특별시 용산구 원효로 115',
