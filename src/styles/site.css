@@ -502,8 +502,6 @@ html:has(.shots__viewer[open]) { overflow: hidden; }
 .shots__controls button:hover { background: #48484b; }
 
 /* 다시 부른 기록 — 같은 시간축 위의 달력 */
-.repeat { --p: 1; --fill: clamp(0, (var(--p) - .1) / .6, 1); }
-.fx .repeat { --p: 0; }
 .tl { --label: 380px; display: grid; }
 .tl__axis { display: grid; grid-template-columns: var(--label) minmax(0, 1fr); padding-bottom: var(--space-1); border-bottom: 1px solid var(--line); }
 .tl__years { position: relative; height: 22px; font-size: 13px; font-weight: 500; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
@@ -515,8 +513,10 @@ html:has(.shots__viewer[open]) { overflow: hidden; }
 .tl__fact { grid-row: span 2; font-size: 28px; font-weight: 650; letter-spacing: -.03em; color: var(--native-blue); }
 .tl__co { font-weight: 600; }
 .tl__row:hover .tl__co { text-decoration: underline; text-underline-offset: 3px; }
-/* 달 칸 눈금 위에 교육한 달을 찍는다. 스크롤하면 왼쪽부터 드러난다 */
-.tl__track { position: relative; height: 28px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / var(--months))); clip-path: inset(0 calc((1 - var(--fill)) * 100%) 0 0); }
+/* 달 칸 눈금 위에 교육한 달을 찍는다. 줄이 화면에 들어오면 왼쪽부터 끝까지 한 번 드러난다 */
+.tl__track { position: relative; height: 28px; background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / var(--months))); }
+.js .draw .tl__track { clip-path: inset(0 100% 0 0); transition: clip-path 1.1s cubic-bezier(.3, .1, .2, 1); }
+.js .draw.is-in .tl__track { clip-path: inset(0); }
 .tl__mark { position: absolute; top: 5px; bottom: 5px; box-sizing: border-box; border-radius: var(--radius-pill); background: var(--native-blue); border: 2px solid var(--surface); }
 @media (max-width: 860px) {
   .tl { --label: 0px; }

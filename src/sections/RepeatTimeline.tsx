@@ -3,14 +3,14 @@ import { why } from '../content/home'
 import { markBox, monthCount, quarterTicks, yearTicks } from '../lib/timeline'
 
 /**
- * 다시 부른 기록 — 같은 시간축 위에 회사별로 교육한 달을 그린다. 스크롤하면 왼쪽부터 채워진다(data-fx="through").
+ * 다시 부른 기록 — 같은 시간축 위에 회사별로 교육한 달을 그린다. 줄이 화면에 들어오면 왼쪽부터 끝까지 한 번 그려지고 그대로 남는다(.draw, lib/reveal).
  * '다시 불렀다'는 말 대신 달력을 보여 준다.
  */
 export function RepeatTimeline() {
   const { repeat } = why
   const ticks = yearTicks(repeat.axis)
   return (
-    <section className="section repeat" data-fx="through" aria-labelledby="repeat-title">
+    <section className="section repeat" aria-labelledby="repeat-title">
       <div className="wrap">
         <div className="section-head">
           <h2 id="repeat-title" className="title">
@@ -35,7 +35,7 @@ export function RepeatTimeline() {
             </div>
           </div>
           {repeat.rows.map((r) => (
-            <a key={r.company} className="tl__row" href={r.href}>
+            <a key={r.company} className="tl__row draw" href={r.href}>
               <span className="tl__label">
                 <span className="tl__fact">{r.fact}</span>
                 <span className="tl__co">{r.company}</span>
