@@ -62,6 +62,12 @@ export const TEAMS: Record<string, Team> = {
     title: '팀이 함께 확인하는 방법을 익히고 싶다면',
     text: '네이티브캠퍼스의 기업 교육에서는 반복 업무 하나를 에이전트에게 맡기고, 나온 결과를 검증하는 법까지 실습합니다.',
   },
+  'ai-blog-workflow': {
+    ...AGENT,
+    line: '우리 팀 업무로 함께 실습하려면',
+    title: '팀의 반복 업무로 해 보고 싶다면',
+    text: '네이티브캠퍼스의 기업 교육에서는 업무지시서를 직접 쓰고 반복 업무 하나를 에이전트에게 맡겨 봅니다.',
+  },
   'chatgpt-skydive': {
     ...CHATGPT,
     title: '팀이 함께 챗GPT를 업무에 쓰고 싶다면',
