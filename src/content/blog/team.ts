@@ -28,6 +28,12 @@ export const DEFAULT_TEAM: Team = {
 }
 
 export const TEAMS: Record<string, Team> = {
+  'chatgpt-company-ppt': {
+    ...CHATGPT,
+    line: '우리 회사 양식으로 함께 만들어 보려면',
+    title: '우리 회사 PPT 양식으로 실습하려면',
+    text: '네이티브캠퍼스의 기업 교육에서는 팀에서 자주 만드는 보고서를 예로 들어 스킬을 만들고, 구성안을 읽고 고치는 과정까지 함께 해 봅니다.',
+  },
   'vibe-coding-market': {
     href: '/courses/vibe-coding',
     course: '바이브코딩 기업 교육',
