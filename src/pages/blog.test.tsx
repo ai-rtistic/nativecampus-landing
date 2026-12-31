@@ -116,6 +116,14 @@ describe('글 화면', () => {
   })
 })
 
+describe('교육 담당자에게 보낼 글 (2026-12-31)', () => {
+  it('바이브코딩 글에만 복사 버튼이 있다', () => {
+    const real = (slug: string) => renderToString(<BlogPost p={POSTS.find((x) => x.slug === slug)!} />)
+    expect(real('vibe-coding-practice')).toContain('교육 담당자에게 보낼 글 복사')
+    expect(real('kartrider-ai-reinforcement-learning')).not.toContain('교육 담당자에게 보낼 글 복사')
+  })
+})
+
 describe('목록 화면', () => {
   const html = renderToString(<BlogList posts={posts} />)
   it('글마다 제목·설명·날짜와 글 주소 링크, 새 글이 위', () => {

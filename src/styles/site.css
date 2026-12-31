@@ -751,6 +751,8 @@ html:has(.shots__viewer[open]) { overflow: hidden; }
 .post-team__title { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.4; letter-spacing: -.02em; }
 .post-team__text { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ink-muted); }
 .post-team__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); margin: var(--space-1) 0 0; }
+.post-team__share { margin: var(--space-1) 0 0; font-size: 15px; line-height: 1.6; color: var(--ink-muted); }
+.post-team__share button { padding: 0; border: 0; background: none; font: inherit; color: var(--native-blue); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .post-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space-3); }
 .post-card { height: 100%; box-sizing: border-box; display: grid; gap: 10px; align-content: start; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface); color: var(--ink); text-decoration: none; transition: transform .2s ease; }
 .post-card:hover { transform: translateY(-2px); }

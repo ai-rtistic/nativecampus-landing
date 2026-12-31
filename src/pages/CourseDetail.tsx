@@ -270,6 +270,36 @@ function Prep({ p }: { p: NonNullable<Course['prep']> }) {
   )
 }
 
+/** 회사가 쓰는 AI 도구별 실습 — 그 도구의 과정 페이지가 있으면 링크 */
+function Tools({ t }: { t: NonNullable<Course['tools']> }) {
+  return (
+    <section className="cd-sec" aria-labelledby="tools-title">
+      <div className="cd-sec__head">
+        <h2 id="tools-title" className="cd-sec__h">{t.title}</h2>
+        <p className="cd-sec__sub">{t.note}</p>
+      </div>
+      <ul className="rules">
+        {t.rows.map((x) => (
+          <li key={x.ask}>
+            <b>{x.ask}</b>
+            <span>
+              {x.why}
+              {x.href ? (
+                <>
+                  {' '}
+                  <a className="arrow" href={x.href}>
+                    {nameOf(x.href)}
+                  </a>
+                </>
+              ) : null}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
 /** 문의 전에 혼자 해 볼 수 있는 공개 실습 */
 function Tryout({ t }: { t: NonNullable<Course['tryout']> }) {
   return (
@@ -390,6 +420,7 @@ export function CourseDetail({ c }: { c: Course }) {
 
           {c.roles ? <Roles r={c.roles} /> : null}
           {c.results ? <Results r={c.results} /> : null}
+          {c.tools ? <Tools t={c.tools} /> : null}
           {c.prep ? <Prep p={c.prep} /> : null}
           {c.dataCheck ? <DataCheck d={c.dataCheck} /> : null}
           {c.rules ? <Rules r={c.rules} /> : null}

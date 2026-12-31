@@ -15,10 +15,15 @@ export type Team = {
   line?: string
   /** 긴 글 중간 안내 — before로 시작하는 소제목 바로 앞에 한 번 (2026-12-22: 끝까지 읽지 않는 사람이 많다). 글에서 그 소제목이 바뀌면 테스트가 알려 준다 */
   mid?: { before: string; text: string }
+  /** 회사에 교육을 건의할 때 보낼 글 — 버튼을 누르면 이 글과 과정 주소가 복사된다 (2026-12-31: 실습하러 온 사람과 교육을 정하는 사람이 다르다) */
+  share?: string
 }
 
 const AGENT = { href: '/courses/ai-agent', course: 'AI 에이전트 교육' }
 const CHATGPT = { href: '/courses/chatgpt', course: '챗GPT 교육' }
+
+const VIBE_SHARE =
+  '우리 팀도 바이브코딩 교육을 받아 보면 좋겠습니다. 코딩을 모르는 직원이 엑셀 취합 도구나 대시보드처럼 매달 쓰는 업무 도구를 직접 만들어 보는 교육입니다. 직무별 실습과 시간표는 아래에 있습니다.'
 
 export const DEFAULT_TEAM: Team = {
   href: '/courses',
@@ -40,6 +45,7 @@ export const TEAMS: Record<string, Team> = {
     line: '우리 팀 엑셀로 함께 만들어 보려면',
     title: '우리 팀이 쓰는 엑셀로 실습하려면',
     text: '네이티브캠퍼스의 기업 교육에서는 팀에서 자주 쓰는 장부를 예로 들어 누가 어떤 칸을 바꾸는지 살펴봅니다. 그 순서에 맞춰 화면을 만들고 동료와 역할을 바꿔 가며 시험합니다.',
+    share: VIBE_SHARE,
   },
   'vibe-coding-practice': {
     href: '/courses/vibe-coding',
@@ -51,6 +57,7 @@ export const TEAMS: Record<string, Team> = {
     },
     title: '이 실습을 팀과 함께 해 보고 싶다면',
     text: '네이티브캠퍼스의 기업 교육에서는 엑셀 취합 도구나 대시보드처럼 팀이 매달 쓰는 도구를 직접 만듭니다. 코딩을 해 본 적 없는 분도 참여합니다.',
+    share: VIBE_SHARE,
   },
   'llm-wiki-practice': {
     href: '/courses/llm-wiki',

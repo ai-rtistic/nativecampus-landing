@@ -48,7 +48,7 @@ function TocList({ items, active, onPick }: { items: TocItem[]; active: string; 
 }
 
 /** 클립보드 API가 막힌 브라우저(카카오톡 안 브라우저 등)용 예전 방식 */
-function copyByTextarea(text: string): boolean {
+export function copyByTextarea(text: string): boolean {
   const ta = document.createElement('textarea')
   ta.value = text
   ta.setAttribute('readonly', '')

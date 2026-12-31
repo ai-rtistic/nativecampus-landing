@@ -1,4 +1,32 @@
+import { useState } from 'react'
 import { teamOf } from '../content/blog/team'
+import { copyByTextarea } from './PostToc'
+
+/** 교육 담당자에게 보낼 글 복사 — 실습하러 온 사람이 회사에 건의할 때 (2026-12-31). 주소의 utm으로 이 길로 온 문의를 알아본다 */
+function TeamShare({ slug, href, text }: { slug: string; href: string; text: string }) {
+  const [copied, setCopied] = useState(false)
+  const copy = async () => {
+    const all = `${text}\n${location.origin}${href}?utm_source=share&utm_medium=blog&utm_campaign=${slug}`
+    let ok = false
+    try {
+      await navigator.clipboard.writeText(all)
+      ok = true
+    } catch {
+      ok = copyByTextarea(all)
+    }
+    if (!ok) return // 복사가 막힌 브라우저 — 버튼 글자를 바꾸지 않는다
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+  return (
+    <p className="post-team__share">
+      회사에 건의해 보고 싶다면{' '}
+      <button type="button" onClick={copy} aria-live="polite">
+        {copied ? '복사했습니다' : '교육 담당자에게 보낼 글 복사'}
+      </button>
+    </p>
+  )
+}
 
 /** 첫 내려받기 바로 아래 한 줄 — 실습을 받으러 온 회사 담당자에게 교육이 있다는 것만 알린다 */
 export function TeamLine({ slug }: { slug: string }) {
@@ -42,6 +70,7 @@ export function TeamBox({ slug }: { slug: string }) {
           교육 문의하기
         </a>
       </p>
+      {t.share ? <TeamShare slug={slug} href={t.href} text={t.share} /> : null}
     </aside>
   )
 }

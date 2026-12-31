@@ -33,6 +33,8 @@ export type Course = {
   roles?: { title: string; note: string; head?: [string, string]; rows: { role: string; now: string; practice: string; output: string }[] }
   /** 실제로 만든 결과물의 전후 — 링크한 사례 페이지에 있는 값만, 기준을 note에 적는다 (2026-12-19 제조업 보강) */
   results?: { title: string; note: string; rows: { company: string; task: string; before: string; after: string; href: string }[] }
+  /** 회사가 쓰는 AI 도구별 실습 — 운영 기록은 사례 페이지에 있는 것만 (2026-12-31 바이브코딩) */
+  tools?: { title: string; note: string; rows: { ask: string; why: string; href?: string }[] }
   /** 교육 전에 확인하는 것 · 먼저 정하는 것 */
   prep?: { title: string; note: string; rows: { ask: string; why: string }[] }
   /** 과제를 데이터 사정으로 나눈 실제 기록 — 사례 페이지에 있는 숫자만 */
