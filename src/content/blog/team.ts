@@ -33,6 +33,13 @@ export const DEFAULT_TEAM: Team = {
 }
 
 export const TEAMS: Record<string, Team> = {
+  'claude-job-skills': {
+    href: '/courses/job-specific',
+    course: '직무별 AI 교육',
+    line: '우리 팀 업무로 함께 실습하려면',
+    title: '우리 팀이 자주 하는 일로 실습하려면',
+    text: '네이티브캠퍼스의 기업 교육에서는 팀이 매주 되풀이하는 일을 예로 들어 스킬을 고르고, 회사 기준을 넣고, 결과를 확인하는 과정까지 함께 해 봅니다.',
+  },
   'chatgpt-company-ppt': {
     ...CHATGPT,
     line: '우리 회사 양식으로 함께 만들어 보려면',
